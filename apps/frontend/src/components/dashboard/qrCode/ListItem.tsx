@@ -20,6 +20,8 @@ import {
 } from '@/components/ui/context-menu';
 import { cn, formatDate } from '@/lib/utils';
 import { useGetViewsFromShortCodeQuery } from '@/lib/api/url-shortener';
+import { useCustomDomainLookup } from '@/lib/api/custom-domain';
+import { ShortUrlAliasDialog } from '../shortUrl/alias/ShortUrlAliasDialog';
 import { isDynamic, type TQrCodeWithRelationsResponseDto, type TShortUrl } from '@shared/schemas';
 import { Skeleton } from '@/components/ui/skeleton';
 import { RenderContent } from './content-renderers/RenderContent';
@@ -95,6 +97,8 @@ export const QrCodeListItem = ({
 	const t = useTranslations();
 	const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 	const [nameDialogOpen, setNameDialogOpen] = useState(false);
+	const [aliasOpen, setAliasOpen] = useState(false);
+	const { domain: customDomain } = useCustomDomainLookup(qr.shortUrl?.customDomainId);
 
 	const { isDeleting, handleToggle, handleDuplicate, handleDelete, handleUpdateName } =
 		useQrCodeMutations(qr);
@@ -125,6 +129,7 @@ export const QrCodeListItem = ({
 		onSaveAsTemplate: () => setTemplateNameDialogOpen(true),
 		onDuplicate: handleDuplicate,
 		onDelete: () => setShowDeleteConfirm(true),
+		onSetAlias: customDomain ? () => setAliasOpen(true) : undefined,
 		showContentFileDownload,
 		contentFileLabel,
 		isConfigDefault,
@@ -239,6 +244,15 @@ export const QrCodeListItem = ({
 				shareDialogOpen={shareDialogOpen}
 				setShareDialogOpen={setShareDialogOpen}
 			/>
+			{qr.shortUrl && customDomain && (
+				<ShortUrlAliasDialog
+					open={aliasOpen}
+					onOpenChange={setAliasOpen}
+					shortCode={qr.shortUrl.shortCode}
+					currentAlias={qr.shortUrl.alias}
+					customDomain={customDomain}
+				/>
+			)}
 		</ContextMenu>
 	);
 };

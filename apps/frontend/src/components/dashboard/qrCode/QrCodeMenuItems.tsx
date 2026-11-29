@@ -25,6 +25,8 @@ export interface QrCodeMenuItemsActionProps {
 	onSaveAsTemplate: () => void;
 	onDuplicate: () => void;
 	onDelete: () => void;
+	/** Only where the QR code's short URL runs over a custom domain, the one place an alias works. */
+	onSetAlias?: () => void;
 	showContentFileDownload: boolean;
 	contentFileLabel: string;
 	isConfigDefault: boolean;
@@ -44,6 +46,7 @@ export const QrCodeMenuItems = ({
 	onSaveAsTemplate,
 	onDuplicate,
 	onDelete,
+	onSetAlias,
 	showContentFileDownload,
 	contentFileLabel,
 	isConfigDefault,
@@ -87,6 +90,12 @@ export const QrCodeMenuItems = ({
 					{t('qrCode.actionsMenu.edit')}
 				</Link>
 			</Item>
+
+			{onSetAlias && (
+				<Item onClick={() => onSetAlias()} className="cursor-pointer">
+					{qr.shortUrl?.alias ? t('shortUrl.alias.menuChange') : t('shortUrl.alias.menuSet')}
+				</Item>
+			)}
 
 			<Sub>
 				<SubTrigger>{t('qrCode.download.downloadBtn')}</SubTrigger>
