@@ -11,6 +11,7 @@ import {
 	ChatBubbleBottomCenterTextIcon,
 	CubeIcon,
 	DocumentIcon,
+	QrCodeIcon,
 	WifiIcon,
 } from '@heroicons/react/24/outline';
 import type { TQrCodeContentType, TQrCodeWithRelationsResponseDto } from '@shared/schemas';
@@ -36,7 +37,12 @@ export const CONTENT_TYPES: Record<
 	product: { label: 'Product', icon: CubeIcon },
 };
 
+// The API ships new content types before installed plugin releases know them.
+export function getContentType(type: string) {
+	return CONTENT_TYPES[type as TQrCodeContentType] ?? { label: 'QR code', icon: QrCodeIcon };
+}
+
 export function isDynamicQrCode(qr: TQrCodeWithRelationsResponseDto): boolean {
 	const data = qr.content.data as { isDynamic?: boolean } | string;
-	return qr.shortUrl !== null && typeof data === 'object' && data.isDynamic === true;
+	return qr.shortUrl !== null && typeof data === 'object' && data?.isDynamic === true;
 }

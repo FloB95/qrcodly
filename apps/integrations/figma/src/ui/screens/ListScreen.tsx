@@ -9,7 +9,7 @@ import {
 import type { TQrCodeWithRelationsResponseDto, TTagResponseDto } from '@shared/schemas';
 import type { InsertFormat } from '../../shared/messages';
 import { ApiError, QrcodlyApi } from '../lib/api-client';
-import { CONTENT_TYPES, isDynamicQrCode } from '../lib/content-types';
+import { getContentType, isDynamicQrCode } from '../lib/content-types';
 import { insertQrCode } from '../lib/insert';
 import { BrandHeader } from '../components/Logo';
 import { PlacementHint } from '../components/PlacementHint';
@@ -252,7 +252,7 @@ export function ListScreen({
 					<>
 						<div className="grid">
 							{qrCodes.map((qr) => {
-								const type = CONTENT_TYPES[qr.content.type];
+								const type = getContentType(qr.content.type);
 								const inserting = insertingId === qr.id;
 								return (
 									<button
