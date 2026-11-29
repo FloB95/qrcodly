@@ -99,14 +99,12 @@ const UpdateQrCodeBtn = ({ qrCode }: { qrCode: UpdateBtnDto }) => {
 						});
 
 						void queryClient.refetchQueries({ queryKey: qrCodeQueryKeys.listQrCodes });
-						// hosted pages hold manufacturer addresses and files: only their summary goes out
+						// content holds personal data (IBANs, passwords, addresses): only a summary goes out
 						posthog.capture('qr-code-updated', {
 							name: qrCode.name,
 							config: qrCode.config,
 							contentType: qrCode.content.type,
-							...(isHostedPageContent(qrCode.content)
-								? hostedTrackingProps(qrCode.content)
-								: { content: qrCode.content }),
+							...hostedTrackingProps(qrCode.content),
 						});
 					},
 					onError: (e: Error) => {
@@ -129,7 +127,7 @@ const UpdateQrCodeBtn = ({ qrCode }: { qrCode: UpdateBtnDto }) => {
 						posthog.capture('error:qr-code-updated', {
 							name: qrCode.name,
 							config: qrCode.config,
-							content: qrCode.content,
+							contentType: qrCode.content.type,
 							message: error.message,
 							fieldErrors: error?.fieldErrors,
 						});

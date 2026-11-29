@@ -81,7 +81,7 @@ export const useQrCodeMutations = (qr: TQrCodeWithRelationsResponseDto) => {
 			onSuccess: () => {
 				toastId.dismiss();
 				setIsDeleting(false);
-				posthog.capture('qr-code-deleted', { id: qr.id, content: qr.content });
+				posthog.capture('qr-code-deleted', { id: qr.id, contentType: qr.content.type });
 			},
 			onError: (error) => {
 				Sentry.captureException(error);

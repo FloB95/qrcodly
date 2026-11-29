@@ -86,7 +86,7 @@ export function CreateShortUrlDialog({ trigger }: CreateShortUrlDialogProps) {
 				...(hasAlias && { alias: alias.value }),
 			});
 			posthog.capture('short-url-created', {
-				destinationUrl: data.destinationUrl,
+				destinationDomain: new URL(data.destinationUrl).hostname,
 			});
 			if (hasAlias) posthog.capture('short-url-alias:set', { source: 'create', isChange: false });
 			toast({ title: t('create.success'), description: t('create.successDescription') });
