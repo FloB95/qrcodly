@@ -65,7 +65,7 @@ export default async function Page({ params }: DefaultPageParams) {
 			url: 'https://www.qrcodly.de',
 		},
 		featureList: tMeta.raw('structuredData.features'),
-		screenshot: 'https://www.qrcodly.de/og-image.webp',
+		screenshot: `https://www.qrcodly.de/og/${locale}.jpg`,
 	};
 
 	return (

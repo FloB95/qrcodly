@@ -40,7 +40,7 @@ export default function Layout({ children }: LayoutProps<'/docs'>) {
 					property="og:description"
 					content="Official QRcodly documentation for generating and managing QR codes via API. Learn how to create, customize, and integrate QR codes into your applications."
 				/>
-				<meta property="og:image" content="https://www.qrcodly.de/og-image.webp" />
+				<meta property="og:image" content="https://www.qrcodly.de/og/en.jpg" />
 
 				{/* Favicons */}
 				<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />

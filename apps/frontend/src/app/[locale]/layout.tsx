@@ -65,7 +65,7 @@ export async function generateMetadata({
 			url: baseUrl,
 			images: [
 				{
-					url: `${baseUrl}/og-image.webp`,
+					url: `${baseUrl}/og/${locale}.jpg`,
 					width: 1200,
 					height: 630,
 					alt: 'QRcodly - Free QR Code Generator',
@@ -76,7 +76,7 @@ export async function generateMetadata({
 		},
 		twitter: {
 			card: 'summary_large_image',
-			images: [`${baseUrl}/og-image.webp`],
+			images: [`${baseUrl}/og/${locale}.jpg`],
 		},
 		icons: {
 			apple: '/apple-touch-icon.png',
