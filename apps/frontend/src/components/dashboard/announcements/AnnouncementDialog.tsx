@@ -34,7 +34,7 @@ export function AnnouncementDialog({ announcement, open, onOpenChange }: Announc
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-[560px]">
+			<DialogContent className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto p-0 sm:max-w-[560px]">
 				<div className="relative h-60 overflow-hidden border-b bg-slate-50">
 					<Preview />
 				</div>
