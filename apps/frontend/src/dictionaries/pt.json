@@ -335,6 +335,8 @@
 		"toolsLabel": "Ferramentas gratuitas",
 		"scannerLink": "Leitor de códigos QR",
 		"scannerDesc": "Leia qualquer código QR no seu browser",
+		"girocodeLink": "Gerador de QR code EPC",
+		"girocodeDesc": "Crie um código QR para transferências",
 		"solutionsBtn": "Soluções",
 		"resourcesBtn": "Recursos",
 		"byIndustryLabel": "Por setor",
@@ -389,7 +391,8 @@
 		"termsOfService": "Termos de serviço",
 		"contact": "Contato",
 		"qrCodeCopyright": "QR code é uma marca registrada da DENSO WAVE INCORPORATED. Todas as outras marcas pertencem aos seus respectivos titulares.",
-		"scanner": "Leitor de códigos QR"
+		"scanner": "Leitor de códigos QR",
+		"girocode": "Gerador de QR code EPC"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -1437,8 +1440,8 @@
 		"subtitle": "Tudo o que você precisa saber sobre QR codes e o QRcodly.",
 		"question1": "O que é um QR code?",
 		"answer1": "Um QR code (Quick Response Code) é um código de barras bidimensional inteligente que pode armazenar vários tipos de informações, como links de websites, textos ou dados de contato. Ele pode ser facilmente capturado e decodificado usando um smartphone ou um leitor dedicado.",
-		"question2": "Como eu crio um QR code?",
-		"answer2": "Com o qrcodly.de, você pode criar seu QR code personalizado em pouco tempo: basta inserir o conteúdo desejado e baixar seu código recém-gerado diretamente. Rápido e simples!",
+		"question2": "Como eu crio um QR code a partir de um link?",
+		"answer2": "Cole o link no gerador no topo da página – o QR code aparece na hora na pré-visualização. Ajuste cores, formato e logo e baixe em PNG, SVG, JPEG ou WebP. Para QR codes estáticos você não precisa de conta.",
 		"question3": "Qual é a diferença entre QR codes estáticos e dinâmicos?",
 		"answer3": "QR codes estáticos contêm informações fixas que não podem ser alteradas após a criação. QR codes dinâmicos, por outro lado, oferecem máxima flexibilidade: você pode ajustar o conteúdo vinculado a qualquer momento após a criação e também se beneficiar de estatísticas de leitura, com análises detalhadas no plano Pro.",
 		"question4": "Criar QR codes é gratuito?",
@@ -2511,7 +2514,7 @@
 		"hero": {
 			"badge": "NOVO",
 			"audience": "Para fabricantes de máquinas, aparelhos e ferramentas",
-			"title": "O manual de instruções agora está no código QR.",
+			"title": "O manual de instruções digital agora está no código QR.",
 			"subtitle": "A partir de 20 de janeiro de 2027, os manuais de instruções podem ser disponibilizados em formato digital. O QRcodly transforma-os numa página por modelo – em várias línguas, com versões anteriores e um botão para pedir cópia em papel.",
 			"cta": "Experimentar agora",
 			"secondary": "Como funciona",
@@ -2620,7 +2623,11 @@
 			"q4": "Preciso de um código por máquina?",
 			"a4": "Não, basta um código por modelo – o regulamento exige um manual que corresponda ao modelo.",
 			"q5": "Quanto custa?",
-			"a5": "As páginas de produto fazem parte do QRcodly Pro, sem taxa de adesão. Os preços atuais estão na nossa página de preços."
+			"a5": "As páginas de produto fazem parte do QRcodly Pro, sem taxa de adesão. Os preços atuais estão na nossa página de preços.",
+			"q6": "A partir de quando se aplica o Regulamento Máquinas e o que acontece às máquinas mais antigas?",
+			"a6": "O Regulamento (UE) 2023/1230 relativo às máquinas aplica-se a partir de 20 de janeiro de 2027 e substitui a Diretiva 2006/42/CE. As máquinas colocadas no mercado ao abrigo da diretiva antes dessa data podem continuar a ser vendidas (art. 52.º). As regras sobre instruções digitais aplicam-se, portanto, às máquinas colocadas no mercado a partir de 20 de janeiro de 2027.",
+			"q7": "Durante quanto tempo as instruções digitais têm de estar online?",
+			"a7": "Durante o tempo de vida previsto da máquina e, no mínimo, dez anos após a sua colocação no mercado (art. 10.º, n.º 7). Com o QRcodly, a página fica online enquanto o seu plano Pro estiver ativo – tenha isso em conta."
 		},
 		"cta": {
 			"title": "Pronto para 20 de janeiro?",
@@ -4396,6 +4403,71 @@
 			"title": "Crie o seu próprio código QR",
 			"subtitle": "Crie em segundos um código QR gratuito com o seu logótipo e as suas cores – para ligações, Wi-Fi, contactos e muito mais.",
 			"ctaLabel": "Criar um código QR grátis"
+		}
+	},
+	"girocodeTool": {
+		"metaTitle": "Gerador de códigos QR EPC – QR grátis para transferências SEPA",
+		"metaDescription": "Crie gratuitamente um código QR EPC: introduza beneficiário, IBAN, montante e descritivo e descarregue o código para faturas ou campanhas de donativos.",
+		"breadcrumb": "Gerador de códigos QR EPC",
+		"hero": {
+			"title": "Crie um código QR EPC para transferências",
+			"subtitle": "Introduza beneficiário, IBAN e montante e descarregue o seu código QR EPC. Quem o ler com a app do banco recebe a transferência já preenchida."
+		},
+		"trust": {
+			"item1": "Grátis, sem registo",
+			"item2": "Norma EPC para transferências SEPA",
+			"item3": "Download em PNG, SVG, JPEG ou WebP"
+		},
+		"steps": {
+			"title": "O seu código QR EPC em três passos",
+			"subtitle": "Sem conta e sem instalar nada.",
+			"step1": {
+				"title": "Introduza beneficiário e IBAN",
+				"description": "Bastam o nome do beneficiário e o IBAN. Para transferências dentro do Espaço Económico Europeu não precisa do BIC."
+			},
+			"step2": {
+				"title": "Acrescente montante e descritivo",
+				"description": "Introduza o montante e, como descritivo, por exemplo o número da fatura. Se deixar o montante em branco, quem paga introduz o valor."
+			},
+			"step3": {
+				"title": "Descarregue e utilize",
+				"description": "Descarregue o código QR EPC e coloque-o na fatura, carta ou campanha de donativos."
+			}
+		},
+		"tips": {
+			"title": "Dicas para códigos QR EPC em faturas",
+			"tip1": {
+				"title": "O número da fatura como descritivo",
+				"description": "Assim associa cada pagamento de imediato. O descritivo pode ter até 140 caracteres."
+			},
+			"tip2": {
+				"title": "Indique sempre o montante",
+				"description": "Se o montante estiver no código, ninguém se engana a escrevê-lo. Deixá-lo em branco só faz sentido para donativos."
+			},
+			"tip3": {
+				"title": "Imprima com tamanho suficiente",
+				"description": "Preveja cerca de 3 × 3 cm e deixe uma margem branca à volta do código, para que qualquer câmara o leia."
+			},
+			"tip4": {
+				"title": "Teste antes de enviar",
+				"description": "Leia o código uma vez com a sua própria app bancária e confirme que beneficiário, IBAN e montante estão corretos."
+			}
+		},
+		"faq": {
+			"title": "Perguntas frequentes sobre o código QR EPC",
+			"viewAll": "Ver todas as FAQ",
+			"q1": "O que é um código QR EPC?",
+			"a1": "Um código QR EPC é um código QR baseado na norma do Conselho Europeu de Pagamentos (EPC). Contém tudo o que uma transferência SEPA precisa: beneficiário, IBAN, montante e descritivo. Ao lê-lo com uma app bancária, basta verificar e confirmar a transferência.",
+			"q2": "Que apps bancárias leem códigos QR EPC?",
+			"a2": "Muitas apps bancárias na Alemanha, na Áustria e noutros países SEPA conseguem ler códigos QR de pagamento, muitas vezes na opção «Digitalizar». Normalmente vê logo no formulário de transferência se a sua app o suporta.",
+			"q3": "Preciso do BIC?",
+			"a3": "Não. Para transferências dentro do Espaço Económico Europeu basta o IBAN, por isso o campo BIC é opcional.",
+			"q4": "Posso deixar o montante em aberto?",
+			"a4": "Sim. Sem montante, quem paga introduz o valor – prático para donativos ou contribuições voluntárias. Nas faturas convém indicar sempre o montante.",
+			"q5": "O código QR EPC custa alguma coisa ou expira?",
+			"a5": "Não. O código QR EPC é um código QR estático: todos os dados estão no próprio código. É gratuito, nunca expira e funciona sem conta no QRcodly. Em contrapartida, não pode ser alterado – para uma nova fatura cria um novo código.",
+			"q6": "Há limites para o montante e o texto?",
+			"a6": "Os códigos QR EPC destinam-se a transferências em euros. O montante pode ir até 999 999 999,99 €, o nome do beneficiário até 70 caracteres e o descritivo até 140."
 		}
 	},
 	"hostedPage": {

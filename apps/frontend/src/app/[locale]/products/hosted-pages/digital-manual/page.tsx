@@ -27,7 +27,7 @@ const PAGE_PATH = 'products/hosted-pages/digital-manual';
 const NAMESPACE = 'productsDigitalManual';
 /** Opens the generator on a product page, with the machine template as the preview example */
 const CREATE_HREF = '/?type=product&sample=machineManual#generator';
-const FAQ_COUNT = 5;
+const FAQ_COUNT = 7;
 const LAW_ROWS = 6;
 const COMPARE_ROWS = 5;
 

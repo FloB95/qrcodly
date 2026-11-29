@@ -335,6 +335,8 @@
 		"toolsLabel": "Darmowe narzędzia",
 		"scannerLink": "Skaner kodów QR",
 		"scannerDesc": "Odczytaj dowolny kod QR w przeglądarce",
+		"girocodeLink": "Generator kodów QR EPC",
+		"girocodeDesc": "Utwórz kod QR do przelewów",
 		"solutionsBtn": "Rozwiązania",
 		"resourcesBtn": "Zasoby",
 		"byIndustryLabel": "Według branży",
@@ -389,7 +391,8 @@
 		"termsOfService": "Regulamin",
 		"contact": "Kontakt",
 		"qrCodeCopyright": "QR code is a registered trademark of DENSO WAVE INCORPORATED. All other trademarks belong to their respective owners.",
-		"scanner": "Skaner kodów QR"
+		"scanner": "Skaner kodów QR",
+		"girocode": "Generator kodów QR EPC"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -1437,8 +1440,8 @@
 		"subtitle": "Wszystko, co musisz wiedzieć o kodach QR i QRcodly.",
 		"question1": "Co to jest kod QR?",
 		"answer1": "Kod QR (Quick Response Code) to inteligentny, dwuwymiarowy kod kreskowy, który może przechowywać różne typy informacji, takie jak linki do stron internetowych, tekst lub dane kontaktowe. Można go łatwo przechwycić i rozszyfrować za pomocą smartfona lub dedykowanego skanera.",
-		"question2": "Jak stworzyć kod QR?",
-		"answer2": "Dzięki qrcodly.de stworzysz swój własny kod QR w mgnieniu oka: wystarczy wprowadzić żądaną treść i bezpośrednio pobrać świeżo wygenerowany kod. Szybko i prosto!",
+		"question2": "Jak stworzyć kod QR z linku?",
+		"answer2": "Wklej link do generatora na górze strony – kod QR od razu pojawi się w podglądzie. Dostosuj kolory, kształt i logo, a następnie pobierz kod jako PNG, SVG, JPEG lub WebP. Do statycznych kodów QR nie potrzebujesz konta.",
 		"question3": "Jaka jest różnica między statycznymi a dynamicznymi kodami QR?",
 		"answer3": "Statyczne kody QR zawierają stałe informacje, których nie można zmienić po utworzeniu. Dynamiczne kody QR natomiast oferują maksymalną elastyczność: możesz dostosować połączoną treść w dowolnym momencie po utworzeniu, a także korzystać ze statystyk skanowania, a w planie Pro ze szczegółowej analityki.",
 		"question4": "Czy tworzenie kodów QR jest bezpłatne?",
@@ -2511,7 +2514,7 @@
 		"hero": {
 			"badge": "NOWOŚĆ",
 			"audience": "Dla producentów maszyn, urządzeń i narzędzi",
-			"title": "Instrukcja obsługi jest teraz w kodzie QR.",
+			"title": "Cyfrowa instrukcja obsługi jest teraz w kodzie QR.",
 			"subtitle": "Od 20 stycznia 2027 instrukcje obsługi mogą być udostępniane w formie cyfrowej. QRcodly tworzy z nich jedną stronę na model – wielojęzycznie, z wcześniejszymi wersjami i przyciskiem do zamówienia wersji papierowej.",
 			"cta": "Wypróbuj teraz",
 			"secondary": "Jak to działa",
@@ -2620,7 +2623,11 @@
 			"q4": "Czy potrzebuję kodu dla każdej maszyny?",
 			"a4": "Nie, wystarczy jeden kod na model – rozporządzenie wymaga instrukcji odpowiadającej modelowi.",
 			"q5": "Ile to kosztuje?",
-			"a5": "Strony produktów są częścią QRcodly Pro, bez opłaty wdrożeniowej. Aktualne ceny znajdziesz na naszej stronie z cennikiem."
+			"a5": "Strony produktów są częścią QRcodly Pro, bez opłaty wdrożeniowej. Aktualne ceny znajdziesz na naszej stronie z cennikiem.",
+			"q6": "Od kiedy obowiązuje rozporządzenie maszynowe i co ze starszymi maszynami?",
+			"a6": "Rozporządzenie (UE) 2023/1230 w sprawie maszyn stosuje się od 20 stycznia 2027 r. i zastępuje dyrektywę 2006/42/WE. Maszyny wprowadzone do obrotu zgodnie z dyrektywą przed tą datą mogą być nadal sprzedawane (art. 52). Zasady dotyczące cyfrowej instrukcji obejmują więc maszyny wprowadzane do obrotu od 20 stycznia 2027 r.",
+			"q7": "Jak długo cyfrowa instrukcja musi być dostępna online?",
+			"a7": "Przez przewidywany okres użytkowania maszyny i co najmniej dziesięć lat po jej wprowadzeniu do obrotu (art. 10 ust. 7). W QRcodly strona pozostaje online, dopóki trwa Twój plan Pro – uwzględnij ten okres."
 		},
 		"cta": {
 			"title": "Gotowy na 20 stycznia?",
@@ -4396,6 +4403,71 @@
 			"title": "Stwórz własny kod QR",
 			"subtitle": "Zaprojektuj w kilka sekund darmowy kod QR z logo i kolorami – do linków, Wi-Fi, kontaktów i nie tylko.",
 			"ctaLabel": "Stwórz darmowy kod QR"
+		}
+	},
+	"girocodeTool": {
+		"metaTitle": "Generator kodów QR EPC – darmowy kod QR do przelewów SEPA",
+		"metaDescription": "Utwórz za darmo kod QR EPC: wpisz odbiorcę, IBAN, kwotę i tytuł przelewu, a następnie pobierz kod na faktury lub apele o darowizny.",
+		"breadcrumb": "Generator kodów QR EPC",
+		"hero": {
+			"title": "Utwórz kod QR EPC do przelewów",
+			"subtitle": "Wpisz odbiorcę, IBAN i kwotę, a następnie pobierz swój kod QR EPC. Kto zeskanuje go aplikacją bankową, dostanie już wypełniony przelew."
+		},
+		"trust": {
+			"item1": "Za darmo, bez rejestracji",
+			"item2": "Standard EPC dla przelewów SEPA",
+			"item3": "Pobieranie jako PNG, SVG, JPEG lub WebP"
+		},
+		"steps": {
+			"title": "Twój kod QR EPC w trzech krokach",
+			"subtitle": "Bez konta i bez instalacji.",
+			"step1": {
+				"title": "Wpisz odbiorcę i IBAN",
+				"description": "Wystarczą nazwa odbiorcy i IBAN. Przy przelewach w Europejskim Obszarze Gospodarczym BIC nie jest potrzebny."
+			},
+			"step2": {
+				"title": "Dodaj kwotę i tytuł przelewu",
+				"description": "Wpisz kwotę, a jako tytuł na przykład numer faktury. Jeśli zostawisz kwotę pustą, płatnik wpisze ją sam."
+			},
+			"step3": {
+				"title": "Pobierz i użyj",
+				"description": "Pobierz kod QR EPC i umieść go na fakturze, w liście lub w apelu o darowizny."
+			}
+		},
+		"tips": {
+			"title": "Wskazówki dotyczące kodów QR EPC na fakturach",
+			"tip1": {
+				"title": "Numer faktury jako tytuł przelewu",
+				"description": "Dzięki temu od razu przypiszesz każdą płatność. Tytuł może mieć do 140 znaków."
+			},
+			"tip2": {
+				"title": "Zawsze podawaj kwotę",
+				"description": "Jeśli kwota jest w kodzie, nikt nie pomyli się przy przepisywaniu. Puste pole ma sens tylko przy darowiznach."
+			},
+			"tip3": {
+				"title": "Drukuj w odpowiednim rozmiarze",
+				"description": "Przewidź około 3 × 3 cm i zostaw biały margines wokół kodu, aby każdy aparat w telefonie go odczytał."
+			},
+			"tip4": {
+				"title": "Przetestuj przed wysłaniem",
+				"description": "Zeskanuj kod raz własną aplikacją bankową i sprawdź, czy odbiorca, IBAN i kwota się zgadzają."
+			}
+		},
+		"faq": {
+			"title": "Najczęstsze pytania o kod QR EPC",
+			"viewAll": "Zobacz wszystkie FAQ",
+			"q1": "Czym jest kod QR EPC?",
+			"a1": "Kod QR EPC to kod QR zgodny ze standardem Europejskiej Rady ds. Płatności (EPC). Zawiera wszystko, czego potrzeba do przelewu SEPA: odbiorcę, IBAN, kwotę i tytuł przelewu. Po zeskanowaniu aplikacją bankową wystarczy sprawdzić i zatwierdzić przelew.",
+			"q2": "Które aplikacje bankowe odczytują kody QR EPC?",
+			"a2": "Wiele aplikacji bankowych w Niemczech, Austrii i innych krajach SEPA potrafi skanować kody QR płatności, często w opcji „Skanuj”. Zwykle już w formularzu przelewu widać, czy Twoja aplikacja to obsługuje.",
+			"q3": "Czy potrzebuję kodu BIC?",
+			"a3": "Nie. Przy przelewach w Europejskim Obszarze Gospodarczym wystarczy IBAN, dlatego pole BIC jest opcjonalne.",
+			"q4": "Czy mogę zostawić kwotę otwartą?",
+			"a4": "Tak. Bez kwoty płatnik sam wpisuje sumę – to wygodne przy darowiznach lub dobrowolnych wpłatach. Na fakturach zawsze warto podać kwotę.",
+			"q5": "Czy kod QR EPC coś kosztuje i czy wygasa?",
+			"a5": "Nie. Kod QR EPC to statyczny kod QR: wszystkie dane są zapisane w samym kodzie. Jest darmowy, nigdy nie wygasa i działa bez konta w QRcodly. W zamian nie można go zmienić – do nowej faktury tworzysz nowy kod.",
+			"q6": "Czy są limity kwoty i tekstu?",
+			"a6": "Kody QR EPC są przeznaczone do przelewów w euro. Kwota może wynosić do 999 999 999,99 €, nazwa odbiorcy do 70, a tytuł przelewu do 140 znaków."
 		}
 	},
 	"hostedPage": {

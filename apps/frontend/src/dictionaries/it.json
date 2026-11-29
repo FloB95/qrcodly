@@ -335,6 +335,8 @@
 		"toolsLabel": "Strumenti gratuiti",
 		"scannerLink": "Scanner di codici QR",
 		"scannerDesc": "Leggi qualsiasi codice QR nel browser",
+		"girocodeLink": "Generatore di QR code EPC",
+		"girocodeDesc": "Crea un codice QR per i bonifici",
 		"solutionsBtn": "Soluzioni",
 		"resourcesBtn": "Risorse",
 		"byIndustryLabel": "Per settore",
@@ -389,7 +391,8 @@
 		"termsOfService": "Termini di servizio",
 		"contact": "Contatto",
 		"qrCodeCopyright": "QR code is a registered trademark of DENSO WAVE INCORPORATED. All other trademarks belong to their respective owners.",
-		"scanner": "Scanner di codici QR"
+		"scanner": "Scanner di codici QR",
+		"girocode": "Generatore di QR code EPC"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -1437,8 +1440,8 @@
 		"subtitle": "Tutto quello che devi sapere sui codici QR e QRcodly.",
 		"question1": "Cos'è un codice QR?",
 		"answer1": "Un codice QR (Quick Response Code) è un codice a barre intelligente e bidimensionale che può memorizzare vari tipi di informazioni, come link a siti web, testo o dettagli di contatto. Può essere facilmente catturato e decifrato utilizzando uno smartphone o uno scanner dedicato.",
-		"question2": "Come creo un codice QR?",
-		"answer2": "Con qrcodly.de, puoi creare il tuo codice QR personalizzato in un attimo: inserisci semplicemente il contenuto desiderato e scarica direttamente il codice appena generato. Veloce e semplice!",
+		"question2": "Come creo un codice QR da un link?",
+		"answer2": "Incolla il link nel generatore in alto: il codice QR compare subito nell’anteprima. Personalizza colori, forma e logo e scaricalo in PNG, SVG, JPEG o WebP. Per i codici QR statici non serve un account.",
 		"question3": "Qual è la differenza tra codici QR statici e dinamici?",
 		"answer3": "I codici QR statici contengono informazioni fisse che non possono essere modificate dopo la creazione. I codici QR dinamici, d'altra parte, offrono la massima flessibilità: puoi regolare il contenuto collegato in qualsiasi momento dopo la creazione e beneficiare anche delle statistiche di scansione, con analisi dettagliate nel piano Pro.",
 		"question4": "La creazione di codici QR è gratuita?",
@@ -2511,7 +2514,7 @@
 		"hero": {
 			"badge": "NOVITÀ",
 			"audience": "Per produttori di macchine, apparecchi e utensili",
-			"title": "Le istruzioni per l’uso ora sono nel codice QR.",
+			"title": "Le istruzioni per l’uso digitali ora sono nel codice QR.",
 			"subtitle": "Dal 20 gennaio 2027 le istruzioni per l’uso possono essere fornite in formato digitale. QRcodly ne fa una pagina per modello: multilingue, con le versioni precedenti e un pulsante per richiedere la copia cartacea.",
 			"cta": "Provalo ora",
 			"secondary": "Come funziona",
@@ -2620,7 +2623,11 @@
 			"q4": "Serve un codice per ogni macchina?",
 			"a4": "No, basta un codice per modello: il regolamento chiede istruzioni corrispondenti al modello.",
 			"q5": "Quanto costa?",
-			"a5": "Le pagine prodotto fanno parte di QRcodly Pro, senza costi di attivazione. I prezzi aggiornati sono nella nostra pagina dei prezzi."
+			"a5": "Le pagine prodotto fanno parte di QRcodly Pro, senza costi di attivazione. I prezzi aggiornati sono nella nostra pagina dei prezzi.",
+			"q6": "Da quando si applica il Regolamento macchine e cosa succede alle macchine più vecchie?",
+			"a6": "Il Regolamento (UE) 2023/1230 relativo alle macchine si applica dal 20 gennaio 2027 e sostituisce la Direttiva 2006/42/CE. Le macchine immesse sul mercato secondo la Direttiva prima di tale data possono continuare a essere vendute (art. 52). Le regole sulle istruzioni digitali riguardano quindi le macchine immesse sul mercato dal 20 gennaio 2027.",
+			"q7": "Per quanto tempo le istruzioni digitali devono restare online?",
+			"a7": "Per la durata di vita prevista della macchina e per almeno dieci anni dopo la sua immissione sul mercato (art. 10, paragrafo 7). Con QRcodly la pagina resta online finché il tuo piano Pro è attivo: tienine conto."
 		},
 		"cta": {
 			"title": "Pronto per il 20 gennaio?",
@@ -4396,6 +4403,71 @@
 			"title": "Crea il tuo codice QR",
 			"subtitle": "Crea in pochi secondi un codice QR gratuito con il tuo logo e i tuoi colori: per link, Wi-Fi, contatti e altro.",
 			"ctaLabel": "Crea un codice QR gratis"
+		}
+	},
+	"girocodeTool": {
+		"metaTitle": "Generatore di codici QR EPC – QR gratis per bonifici SEPA",
+		"metaDescription": "Crea gratis un codice QR EPC: inserisci beneficiario, IBAN, importo e causale e scarica il codice per fatture o raccolte fondi.",
+		"breadcrumb": "Generatore di codici QR EPC",
+		"hero": {
+			"title": "Crea un codice QR EPC per i bonifici",
+			"subtitle": "Inserisci beneficiario, IBAN e importo e scarica il tuo codice QR EPC. Chi lo scansiona con l’app della banca trova il bonifico già compilato."
+		},
+		"trust": {
+			"item1": "Gratis, senza registrazione",
+			"item2": "Standard EPC per bonifici SEPA",
+			"item3": "Download in PNG, SVG, JPEG o WebP"
+		},
+		"steps": {
+			"title": "Il tuo codice QR EPC in tre passaggi",
+			"subtitle": "Senza account e senza installare nulla.",
+			"step1": {
+				"title": "Inserisci beneficiario e IBAN",
+				"description": "Bastano il nome del beneficiario e l’IBAN. Per i bonifici nello Spazio economico europeo il BIC non serve."
+			},
+			"step2": {
+				"title": "Aggiungi importo e causale",
+				"description": "Inserisci l’importo e come causale, per esempio, il numero di fattura. Se lasci vuoto l’importo, lo inserisce chi paga."
+			},
+			"step3": {
+				"title": "Scarica e usa",
+				"description": "Scarica il codice QR EPC e inseriscilo in fattura, lettera o raccolta fondi."
+			}
+		},
+		"tips": {
+			"title": "Consigli per i codici QR EPC in fattura",
+			"tip1": {
+				"title": "Il numero di fattura come causale",
+				"description": "Così abbini subito ogni pagamento. La causale può avere fino a 140 caratteri."
+			},
+			"tip2": {
+				"title": "Inserisci sempre l’importo",
+				"description": "Se l’importo è nel codice, nessuno può sbagliare a digitarlo. Lasciarlo vuoto ha senso solo per le donazioni."
+			},
+			"tip3": {
+				"title": "Stampa in formato adeguato",
+				"description": "Prevedi circa 3 × 3 cm e lascia un margine bianco intorno al codice, così ogni fotocamera lo riconosce."
+			},
+			"tip4": {
+				"title": "Prova prima di inviare",
+				"description": "Scansiona il codice una volta con la tua app bancaria e controlla che beneficiario, IBAN e importo siano corretti."
+			}
+		},
+		"faq": {
+			"title": "Domande frequenti sul codice QR EPC",
+			"viewAll": "Vedi tutte le FAQ",
+			"q1": "Che cos’è un codice QR EPC?",
+			"a1": "Un codice QR EPC è un codice QR basato sullo standard dello European Payments Council (EPC). Contiene tutto ciò che serve per un bonifico SEPA: beneficiario, IBAN, importo e causale. Scansionandolo con un’app bancaria, il bonifico va solo controllato e confermato.",
+			"q2": "Quali app bancarie leggono i codici QR EPC?",
+			"a2": "Molte app bancarie in Germania, Austria e altri Paesi SEPA possono scansionare i codici QR di pagamento, spesso con la funzione «Scansiona». Di solito vedi direttamente nel modulo del bonifico se la tua app lo supporta.",
+			"q3": "Mi serve il BIC?",
+			"a3": "No. Per i bonifici all’interno dello Spazio economico europeo basta l’IBAN, per questo il campo BIC è facoltativo.",
+			"q4": "Posso lasciare l’importo libero?",
+			"a4": "Sì. Senza importo, chi paga inserisce la somma da sé – comodo per donazioni o contributi liberi. Nelle fatture conviene inserire sempre l’importo.",
+			"q5": "Il codice QR EPC costa qualcosa e scade?",
+			"a5": "No. Il codice QR EPC è un codice QR statico: tutti i dati sono contenuti nel codice stesso. È gratuito, non scade mai e funziona senza account QRcodly. In compenso non si può modificare: per una nuova fattura crei un nuovo codice.",
+			"q6": "Ci sono limiti per importo e testo?",
+			"a6": "I codici QR EPC sono pensati per bonifici in euro. L’importo può arrivare a 999.999.999,99 €, il nome del beneficiario a 70 caratteri e la causale a 140."
 		}
 	},
 	"hostedPage": {

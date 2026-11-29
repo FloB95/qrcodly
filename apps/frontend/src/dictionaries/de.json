@@ -221,8 +221,8 @@
 		"stat3Label": "Scans & Klicks täglich"
 	},
 	"metadata": {
-		"title": "Kostenloser QR Code Generator & URL-Shortener | QRcodly",
-		"description": "Erstelle kostenlos QR Codes & Kurzlinks online. Eigenes Design, Logo & Vorlagen. URL-Shortener für individuelle Kurzlinks. QR Codes für WiFi, vCards & mehr.",
+		"title": "Kostenloser Open-Source QR Code Generator & URL-Shortener | QRcodly",
+		"description": "Erstelle kostenlos QR Codes und Kurzlinks mit einem Open-Source-Generator: eigenes Design, Logo, Vorlagen und dynamische QR Codes. Ohne Wasserzeichen.",
 		"keywords": "QR Code Generator, QR Code erstellen, QR Code generieren, kostenloser QR Code, QR Code mit Logo, eigener QR Code, dynamischer QR Code, QR Code Generator kostenlos, online QR Code erstellen, QR Code Maker, WiFi QR Code, vCard QR Code, QR Code Analytics, Massen QR Code Generator, URL-Shortener, Link kürzen, Kurzlink, URL kürzen, kostenloser URL-Shortener",
 		"structuredData": {
 			"description": "Kostenloser Online QR Code Generator und URL-Shortener mit eigenem Design, Logo und Vorlagen. Erstelle dynamische QR Codes und individuelle Kurzlinks für URLs, WiFi, vCards und mehr.",
@@ -335,6 +335,8 @@
 		"toolsLabel": "Kostenlose Tools",
 		"scannerLink": "QR-Code-Scanner",
 		"scannerDesc": "Jeden QR-Code direkt im Browser lesen",
+		"girocodeLink": "GiroCode-Generator",
+		"girocodeDesc": "QR-Code für Überweisungen erstellen",
 		"solutionsBtn": "Lösungen",
 		"resourcesBtn": "Ressourcen",
 		"byIndustryLabel": "Nach Branche",
@@ -389,7 +391,8 @@
 		"termsOfService": "AGB",
 		"contact": "Kontakt",
 		"qrCodeCopyright": "QR code is a registered trademark of DENSO WAVE INCORPORATED. All other trademarks belong to their respective owners.",
-		"scanner": "QR-Code-Scanner"
+		"scanner": "QR-Code-Scanner",
+		"girocode": "GiroCode-Generator"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -1437,8 +1440,8 @@
 		"subtitle": "Alles, was du über QR Codes und QRcodly wissen musst.",
 		"question1": "Was ist ein QR Code?",
 		"answer1": "Ein QR Code (Quick Response Code) ist ein smarter, zweidimensionaler Barcode, der unterschiedlichste Informationen wie Website-Links, Texte oder Kontaktdaten speichern kann. Er lässt sich mühelos mit einem Smartphone oder speziellen Scanner erfassen und entschlüsseln.",
-		"question2": "Wie erstelle ich einen QR Code?",
-		"answer2": "Mit qrcodly.de gestaltest du deinen individuellen QR Code im Handumdrehen: Gib einfach den gewünschten Inhalt ein und lade deinen fertig generierten Code direkt herunter. Schnell und unkompliziert!",
+		"question2": "Wie erstelle ich einen QR Code aus einem Link?",
+		"answer2": "Füge den Link oben in den Generator ein – der QR Code erscheint sofort in der Vorschau. Passe Farben, Form und Logo an und lade den Code als PNG, SVG, JPEG oder WebP herunter. Für statische QR Codes brauchst du kein Konto.",
 		"question3": "Was ist der Unterschied zwischen statischen und dynamischen QR Codes?",
 		"answer3": "Statische QR Codes enthalten fest hinterlegte Informationen, die nach der Erstellung nicht mehr veränderbar sind. Dynamische QR Codes bieten hingegen maximale Flexibilität: Du kannst den verlinkten Inhalt jederzeit nachträglich anpassen und profitierst zusätzlich von Scan-Statistiken, mit detaillierten Analysen im Pro-Plan.",
 		"question4": "Ist die Erstellung von QR Codes kostenlos?",
@@ -2172,8 +2175,8 @@
 		}
 	},
 	"productsUrlShortener": {
-		"metaTitle": "URL-Shortener – Links kürzen, branden & tracken",
-		"metaDescription": "Kürze beliebige URLs, nutze eigene gebrandete Domains und verfolge jeden Klick mit Echtzeit-Analysen. Kostenloser URL-Shortener von QRcodly.",
+		"metaTitle": "Link kürzen kostenlos – URL-Shortener aus Deutschland",
+		"metaDescription": "Kürze Links kostenlos und ohne Limit, mit eigener Domain und Klick-Statistik in Echtzeit. Der URL-Shortener von QRcodly – entwickelt und betrieben in Deutschland.",
 		"badge": "URL-Shortener",
 		"hero": {
 			"title": "Links kürzen. Klicks tracken. Schneller wachsen.",
@@ -2511,7 +2514,7 @@
 		"hero": {
 			"badge": "NEU",
 			"audience": "Für Hersteller von Maschinen, Geräten & Werkzeug",
-			"title": "Die Betriebsanleitung steckt jetzt im QR-Code.",
+			"title": "Die digitale Betriebsanleitung steckt jetzt im QR-Code.",
 			"subtitle": "Ab dem 20. Januar 2027 dürfen Betriebsanleitungen digital bereitgestellt werden. QRcodly macht daraus eine Seite pro Modell – mehrsprachig, mit früheren Fassungen und einem Knopf für Papier-Anfragen.",
 			"cta": "Jetzt ausprobieren",
 			"secondary": "So funktioniert's",
@@ -2620,7 +2623,11 @@
 			"q4": "Brauche ich einen Code pro Maschine?",
 			"a4": "Nein, ein Code pro Modell reicht – die Verordnung verlangt eine Anleitung, die zum Modell passt.",
 			"q5": "Was kostet das?",
-			"a5": "Produktseiten sind Teil von QRcodly Pro, ohne Einrichtungsgebühr. Die aktuellen Preise findest du auf unserer Preisseite."
+			"a5": "Produktseiten sind Teil von QRcodly Pro, ohne Einrichtungsgebühr. Die aktuellen Preise findest du auf unserer Preisseite.",
+			"q6": "Ab wann gilt die Maschinenverordnung – und was ist mit älteren Maschinen?",
+			"a6": "Die Maschinenverordnung (EU) 2023/1230 gilt ab dem 20. Januar 2027 und ersetzt dann die Maschinenrichtlinie 2006/42/EG. Maschinen, die vorher nach der Richtlinie in Verkehr gebracht wurden, dürfen weiter verkauft werden (Art. 52). Die Regeln zur digitalen Betriebsanleitung betreffen also Maschinen, die ab dem 20. Januar 2027 in Verkehr gebracht werden.",
+			"q7": "Wie lange muss die digitale Anleitung online bleiben?",
+			"a7": "Während der voraussichtlichen Lebensdauer der Maschine und mindestens zehn Jahre nach dem Inverkehrbringen (Art. 10 Abs. 7). Bei QRcodly bleibt die Seite online, solange dein Pro-Abo läuft – plane diese Zeit also mit ein."
 		},
 		"cta": {
 			"title": "Bereit für den 20. Januar?",
@@ -4396,6 +4403,71 @@
 			"title": "Erstelle deinen eigenen QR-Code",
 			"subtitle": "Gestalte in Sekunden einen kostenlosen QR-Code mit Logo und Farben – für Links, WLAN, Kontakte und mehr.",
 			"ctaLabel": "Kostenlosen QR-Code erstellen"
+		}
+	},
+	"girocodeTool": {
+		"metaTitle": "GiroCode erstellen – kostenloser QR-Code für Überweisungen",
+		"metaDescription": "GiroCode (EPC-QR-Code) kostenlos erstellen: Empfänger, IBAN, Betrag und Verwendungszweck eintragen und den Code für Rechnungen oder Spenden herunterladen.",
+		"breadcrumb": "GiroCode-Generator",
+		"hero": {
+			"title": "GiroCode erstellen – die Überweisung im QR-Code",
+			"subtitle": "Trag Empfänger, IBAN und Betrag ein und lade den fertigen GiroCode herunter. Wer ihn mit der Banking-App scannt, bekommt die Überweisung schon ausgefüllt."
+		},
+		"trust": {
+			"item1": "Kostenlos, ohne Anmeldung",
+			"item2": "Nach EPC-Standard für SEPA-Überweisungen",
+			"item3": "Download als PNG, SVG, JPEG oder WebP"
+		},
+		"steps": {
+			"title": "In drei Schritten zum GiroCode",
+			"subtitle": "Ohne Konto, ohne Installation.",
+			"step1": {
+				"title": "Empfänger und IBAN eintragen",
+				"description": "Name des Zahlungsempfängers und IBAN reichen. Die BIC brauchst du bei Überweisungen im Europäischen Wirtschaftsraum nicht."
+			},
+			"step2": {
+				"title": "Betrag und Verwendungszweck ergänzen",
+				"description": "Trag den Betrag und als Verwendungszweck zum Beispiel die Rechnungsnummer ein. Lässt du den Betrag leer, gibt der Zahler ihn selbst ein."
+			},
+			"step3": {
+				"title": "Herunterladen und einsetzen",
+				"description": "Lade den GiroCode herunter und setz ihn auf Rechnung, Brief oder Spendenaufruf."
+			}
+		},
+		"tips": {
+			"title": "Tipps für GiroCodes auf Rechnungen",
+			"tip1": {
+				"title": "Rechnungsnummer als Verwendungszweck",
+				"description": "So ordnest du jede Zahlung sofort zu. Der Verwendungszweck darf bis zu 140 Zeichen lang sein."
+			},
+			"tip2": {
+				"title": "Betrag mit eintragen",
+				"description": "Steht der Betrag im Code, kann sich beim Abtippen niemand vertun. Leer lassen lohnt sich nur bei Spenden."
+			},
+			"tip3": {
+				"title": "Groß genug drucken",
+				"description": "Plane etwa 3 × 3 cm ein und lass einen weißen Rand um den Code, damit ihn jede Handykamera erkennt."
+			},
+			"tip4": {
+				"title": "Vor dem Versand testen",
+				"description": "Scann den Code einmal mit deiner eigenen Banking-App und prüf, ob Empfänger, IBAN und Betrag stimmen."
+			}
+		},
+		"faq": {
+			"title": "Häufige Fragen zum GiroCode",
+			"viewAll": "Alle FAQs ansehen",
+			"q1": "Was ist ein GiroCode?",
+			"a1": "Ein GiroCode ist ein QR-Code nach dem Standard des European Payments Council (EPC). Er enthält alles für eine SEPA-Überweisung: Empfänger, IBAN, Betrag und Verwendungszweck. Wer ihn mit einer Banking-App scannt, muss die Überweisung nur noch prüfen und freigeben.",
+			"q2": "Welche Banking-Apps lesen GiroCodes?",
+			"a2": "Viele Banking-Apps in Deutschland, Österreich und anderen SEPA-Ländern können Überweisungs-QR-Codes scannen, oft unter „Scannen“ oder „Foto-Überweisung“. Ob deine App das kann, siehst du meist direkt im Überweisungsformular.",
+			"q3": "Brauche ich die BIC?",
+			"a3": "Nein. Bei Überweisungen innerhalb des Europäischen Wirtschaftsraums reicht die IBAN, deshalb ist das Feld BIC optional.",
+			"q4": "Kann ich den Betrag offen lassen?",
+			"a4": "Ja. Ohne Betrag trägt der Zahler die Summe selbst ein – praktisch für Spenden oder freiwillige Beiträge. Auf Rechnungen solltest du den Betrag immer mit eintragen.",
+			"q5": "Kostet der GiroCode etwas, und läuft er ab?",
+			"a5": "Nein. Der GiroCode ist ein statischer QR-Code: Alle Angaben stecken direkt im Code. Er kostet nichts, läuft nie ab und funktioniert ohne Konto bei QRcodly. Ändern lässt er sich dafür nicht – für eine neue Rechnung erstellst du einen neuen Code.",
+			"q6": "Gibt es Grenzen für Betrag und Text?",
+			"a6": "Der GiroCode ist für Überweisungen in Euro gedacht. Der Betrag darf bis 999.999.999,99 € betragen, der Name des Empfängers bis zu 70 und der Verwendungszweck bis zu 140 Zeichen lang sein."
 		}
 	},
 	"hostedPage": {

@@ -18,6 +18,7 @@ import {
 	CubeIcon,
 	DocumentTextIcon,
 	ViewfinderCircleIcon,
+	BanknotesIcon,
 	BookOpenIcon,
 	QuestionMarkCircleIcon,
 	BuildingStorefrontIcon,
@@ -229,6 +230,12 @@ export default function Header({
 			title: t('scannerLink'),
 			description: t('scannerDesc'),
 			icon: <ViewfinderCircleIcon className="h-5 w-5" />,
+		},
+		{
+			href: '/tools/girocode-generator',
+			title: t('girocodeLink'),
+			description: t('girocodeDesc'),
+			icon: <BanknotesIcon className="h-5 w-5" />,
 		},
 		{
 			href: '/docs',

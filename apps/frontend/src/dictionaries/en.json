@@ -221,8 +221,8 @@
 		"stat3Label": "Scans & clicks daily"
 	},
 	"metadata": {
-		"title": "Free QR Code Generator & URL Shortener | QRcodly",
-		"description": "Create free QR codes & short URLs online. Custom designs, logos & templates. URL shortener for branded short links. QR codes for WiFi, vCards & more.",
+		"title": "Free Open-Source QR Code Generator & URL Shortener | QRcodly",
+		"description": "Create QR codes and short links for free with an open-source generator: custom designs, logos, templates and dynamic QR codes. No watermarks.",
 		"keywords": "QR code generator, free QR code, QR code maker, create QR code, QR code with logo, custom QR code, dynamic QR code, QR code generator free, online QR code generator, QR code creator, WiFi QR code, vCard QR code, QR code analytics, bulk QR code generator, URL shortener, link shortener, short URL, shorten URL, custom short links, free URL shortener",
 		"structuredData": {
 			"description": "Free online QR code generator and URL shortener with custom designs, logos, and templates. Create dynamic QR codes and branded short links for URLs, WiFi, vCards, and more.",
@@ -335,6 +335,8 @@
 		"toolsLabel": "Free tools",
 		"scannerLink": "QR Code Scanner",
 		"scannerDesc": "Read any QR code right in your browser",
+		"girocodeLink": "EPC QR Code Generator",
+		"girocodeDesc": "Create a QR code for bank transfers",
 		"solutionsBtn": "Solutions",
 		"resourcesBtn": "Resources",
 		"byIndustryLabel": "By industry",
@@ -389,7 +391,8 @@
 		"termsOfService": "Terms of Service",
 		"contact": "Contact",
 		"qrCodeCopyright": "QR code is a registered trademark of DENSO WAVE INCORPORATED. All other trademarks belong to their respective owners.",
-		"scanner": "QR Code Scanner"
+		"scanner": "QR Code Scanner",
+		"girocode": "EPC QR Code Generator"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -1437,8 +1440,8 @@
 		"subtitle": "Everything you need to know about QR codes and QRcodly.",
 		"question1": "What is a QR code?",
 		"answer1": "A QR code (Quick Response Code) is a smart, two-dimensional barcode that can store various types of information, such as website links, text, or contact details. It can be easily captured and deciphered using a smartphone or a dedicated scanner.",
-		"question2": "How do I create a QR code?",
-		"answer2": "With qrcodly.de, you can create your custom QR code in no time: simply enter the desired content and download your freshly generated code directly. Quick and straightforward!",
+		"question2": "How do I create a QR code from a link?",
+		"answer2": "Paste the link into the generator at the top of the page – the QR code appears in the preview right away. Adjust colors, shape and logo, then download it as PNG, SVG, JPEG or WebP. Static QR codes need no account.",
 		"question3": "What is the difference between static and dynamic QR codes?",
 		"answer3": "Static QR codes contain fixed information that cannot be changed after creation. Dynamic QR codes, on the other hand, offer maximum flexibility: you can adjust the linked content at any time after creation and also benefit from scan statistics, with detailed analytics on the Pro plan.",
 		"question4": "Is creating QR codes free?",
@@ -2511,7 +2514,7 @@
 		"hero": {
 			"badge": "NEW",
 			"audience": "For makers of machines, appliances and tools",
-			"title": "The manual now lives in the QR code.",
+			"title": "The digital manual now lives in the QR code.",
 			"subtitle": "From 20 January 2027, operating instructions may be provided digitally. QRcodly turns them into one page per model – multilingual, with earlier versions and a button for paper copy requests.",
 			"cta": "Try it now",
 			"secondary": "How it works",
@@ -2620,7 +2623,11 @@
 			"q4": "Do I need one code per machine?",
 			"a4": "No, one code per model is enough – the regulation asks for instructions that match the model.",
 			"q5": "What does it cost?",
-			"a5": "Product pages are part of QRcodly Pro, without a setup fee. You find the current prices on our pricing page."
+			"a5": "Product pages are part of QRcodly Pro, without a setup fee. You find the current prices on our pricing page.",
+			"q6": "When does the Machinery Regulation apply – and what about older machines?",
+			"a6": "The Machinery Regulation (EU) 2023/1230 applies from 20 January 2027 and replaces the Machinery Directive 2006/42/EC. Machines placed on the market under the Directive before that date may still be sold (Art. 52). The rules on digital instructions therefore concern machines placed on the market from 20 January 2027.",
+			"q7": "How long must the digital instructions stay online?",
+			"a7": "For the expected lifetime of the machine and at least ten years after it was placed on the market (Art. 10(7)). With QRcodly the page stays online as long as your Pro plan runs – plan for that period."
 		},
 		"cta": {
 			"title": "Ready for 20 January?",
@@ -4396,6 +4403,71 @@
 			"title": "Create your own QR code",
 			"subtitle": "Design a free QR code with your logo and colors in seconds – for links, WiFi, contacts and more.",
 			"ctaLabel": "Create a free QR code"
+		}
+	},
+	"girocodeTool": {
+		"metaTitle": "EPC QR Code Generator – Free QR Code for Bank Transfers",
+		"metaDescription": "Create an EPC QR code (GiroCode) for free: enter recipient, IBAN, amount and reference, then download the code for invoices or donation appeals.",
+		"breadcrumb": "EPC QR Code Generator",
+		"hero": {
+			"title": "Create an EPC QR code for bank transfers",
+			"subtitle": "Enter recipient, IBAN and amount, then download your EPC QR code. Anyone who scans it with their banking app gets the transfer already filled in."
+		},
+		"trust": {
+			"item1": "Free, no sign-up",
+			"item2": "EPC standard for SEPA transfers",
+			"item3": "Download as PNG, SVG, JPEG or WebP"
+		},
+		"steps": {
+			"title": "Your EPC QR code in three steps",
+			"subtitle": "No account, nothing to install.",
+			"step1": {
+				"title": "Enter recipient and IBAN",
+				"description": "The recipient's name and IBAN are enough. You don't need the BIC for transfers within the European Economic Area."
+			},
+			"step2": {
+				"title": "Add amount and reference",
+				"description": "Enter the amount and a reference such as the invoice number. Leave the amount empty and the payer enters it themselves."
+			},
+			"step3": {
+				"title": "Download and use it",
+				"description": "Download the EPC QR code and add it to your invoice, letter or donation appeal."
+			}
+		},
+		"tips": {
+			"title": "Tips for EPC QR codes on invoices",
+			"tip1": {
+				"title": "Use the invoice number as reference",
+				"description": "That way you can match every payment straight away. The reference can be up to 140 characters long."
+			},
+			"tip2": {
+				"title": "Include the amount",
+				"description": "If the amount is in the code, nobody can mistype it. Leaving it empty only makes sense for donations."
+			},
+			"tip3": {
+				"title": "Print it large enough",
+				"description": "Allow about 3 × 3 cm and leave a white margin around the code so every phone camera can read it."
+			},
+			"tip4": {
+				"title": "Test before sending",
+				"description": "Scan the code once with your own banking app and check that recipient, IBAN and amount are correct."
+			}
+		},
+		"faq": {
+			"title": "EPC QR code FAQ",
+			"viewAll": "View all FAQs",
+			"q1": "What is an EPC QR code?",
+			"a1": "An EPC QR code – called GiroCode in Germany – is a QR code based on the standard of the European Payments Council (EPC). It holds everything a SEPA credit transfer needs: recipient, IBAN, amount and reference. Scanned with a banking app, the transfer only has to be checked and approved.",
+			"q2": "Which banking apps can read EPC QR codes?",
+			"a2": "Many banking apps in Germany, Austria and other SEPA countries can scan payment QR codes, often under “Scan” or “Photo transfer”. You can usually see in the transfer form whether your app supports it.",
+			"q3": "Do I need the BIC?",
+			"a3": "No. For transfers within the European Economic Area the IBAN is enough, which is why the BIC field is optional.",
+			"q4": "Can I leave the amount open?",
+			"a4": "Yes. Without an amount the payer enters the sum themselves – handy for donations or voluntary contributions. On invoices you should always include the amount.",
+			"q5": "Does the EPC QR code cost anything, and does it expire?",
+			"a5": "No. The EPC QR code is a static QR code: all details are stored in the code itself. It is free, never expires and works without a QRcodly account. In return it can't be changed – for a new invoice you create a new code.",
+			"q6": "Are there limits for amount and text?",
+			"a6": "EPC QR codes are meant for transfers in euros. The amount can be up to €999,999,999.99, the recipient's name up to 70 and the reference up to 140 characters long."
 		}
 	},
 	"hostedPage": {

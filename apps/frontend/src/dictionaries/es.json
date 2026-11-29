@@ -335,6 +335,8 @@
 		"toolsLabel": "Herramientas gratuitas",
 		"scannerLink": "Escáner de códigos QR",
 		"scannerDesc": "Lee cualquier código QR en tu navegador",
+		"girocodeLink": "Generador de QR EPC",
+		"girocodeDesc": "Crea un código QR para transferencias",
 		"solutionsBtn": "Soluciones",
 		"resourcesBtn": "Recursos",
 		"byIndustryLabel": "Por sector",
@@ -389,7 +391,8 @@
 		"termsOfService": "Términos de servicio",
 		"contact": "Contacto",
 		"qrCodeCopyright": "QR code is a registered trademark of DENSO WAVE INCORPORATED. All other trademarks belong to their respective owners.",
-		"scanner": "Escáner de códigos QR"
+		"scanner": "Escáner de códigos QR",
+		"girocode": "Generador de QR EPC"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -1437,8 +1440,8 @@
 		"subtitle": "Todo lo que necesitas saber sobre códigos QR y QRcodly.",
 		"question1": "¿Qué es un Código QR?",
 		"answer1": "Un Código QR (Código de Respuesta Rápida) es un código de barras inteligente y bidimensional que puede almacenar diversos tipos de información, como enlaces a sitios web, texto o datos de contacto. Se puede capturar y descifrar fácilmente usando un smartphone o un escáner dedicado.",
-		"question2": "¿Cómo creo un Código QR?",
-		"answer2": "Con qrcodly.de, puedes crear tu Código QR personalizado en un abrir y cerrar de ojos: simplemente introduce el contenido deseado y descarga tu código recién generado directamente. ¡Rápido y sencillo!",
+		"question2": "¿Cómo creo un Código QR a partir de un enlace?",
+		"answer2": "Pega el enlace en el generador de arriba: el Código QR aparece al instante en la vista previa. Ajusta colores, forma y logotipo y descárgalo en PNG, SVG, JPEG o WebP. Para los Códigos QR estáticos no necesitas cuenta.",
 		"question3": "¿Cuál es la diferencia entre Códigos QR estáticos y dinámicos?",
 		"answer3": "Los Códigos QR estáticos contienen información fija que no se puede cambiar después de la creación. Los Códigos QR dinámicos, por otro lado, ofrecen la máxima flexibilidad: puedes ajustar el contenido vinculado en cualquier momento después de la creación y también beneficiarte de estadísticas de escaneo, con analíticas detalladas en el plan Pro.",
 		"question4": "¿Es gratuito crear Códigos QR?",
@@ -2511,7 +2514,7 @@
 		"hero": {
 			"badge": "NUEVO",
 			"audience": "Para fabricantes de máquinas, aparatos y herramientas",
-			"title": "El manual de instrucciones ahora está en el código QR.",
+			"title": "El manual de instrucciones digital ahora está en el código QR.",
 			"subtitle": "A partir del 20 de enero de 2027, los manuales de instrucciones pueden facilitarse en formato digital. QRcodly los convierte en una página por modelo, en varios idiomas, con versiones anteriores y un botón para pedir copia en papel.",
 			"cta": "Pruébalo ahora",
 			"secondary": "Cómo funciona",
@@ -2620,7 +2623,11 @@
 			"q4": "¿Necesito un código por máquina?",
 			"a4": "No, basta un código por modelo: el reglamento pide un manual que corresponda al modelo.",
 			"q5": "¿Cuánto cuesta?",
-			"a5": "Las páginas de producto forman parte de QRcodly Pro, sin cuota de alta. Los precios actuales están en nuestra página de precios."
+			"a5": "Las páginas de producto forman parte de QRcodly Pro, sin cuota de alta. Los precios actuales están en nuestra página de precios.",
+			"q6": "¿Desde cuándo se aplica el Reglamento de Máquinas y qué pasa con las máquinas anteriores?",
+			"a6": "El Reglamento (UE) 2023/1230 relativo a las máquinas se aplica a partir del 20 de enero de 2027 y sustituye a la Directiva 2006/42/CE. Las máquinas introducidas en el mercado conforme a la Directiva antes de esa fecha pueden seguir vendiéndose (art. 52). Las normas sobre instrucciones digitales afectan, por tanto, a las máquinas introducidas en el mercado a partir del 20 de enero de 2027.",
+			"q7": "¿Cuánto tiempo deben estar en línea las instrucciones digitales?",
+			"a7": "Durante la vida útil prevista de la máquina y como mínimo diez años después de su introducción en el mercado (art. 10, apartado 7). Con QRcodly, la página sigue en línea mientras tu plan Pro esté activo; tenlo en cuenta para ese periodo."
 		},
 		"cta": {
 			"title": "¿Listo para el 20 de enero?",
@@ -4396,6 +4403,71 @@
 			"title": "Crea tu propio código QR",
 			"subtitle": "Diseña en segundos un código QR gratuito con tu logo y tus colores: para enlaces, WiFi, contactos y más.",
 			"ctaLabel": "Crear un código QR gratis"
+		}
+	},
+	"girocodeTool": {
+		"metaTitle": "Generador de códigos QR EPC – QR gratis para transferencias SEPA",
+		"metaDescription": "Crea gratis un código QR EPC: introduce destinatario, IBAN, importe y concepto y descarga el código para tus facturas o campañas de donación.",
+		"breadcrumb": "Generador de códigos QR EPC",
+		"hero": {
+			"title": "Crea un código QR EPC para transferencias",
+			"subtitle": "Introduce destinatario, IBAN e importe y descarga tu código QR EPC. Quien lo escanee con su app bancaria recibe la transferencia ya rellenada."
+		},
+		"trust": {
+			"item1": "Gratis, sin registro",
+			"item2": "Estándar EPC para transferencias SEPA",
+			"item3": "Descarga en PNG, SVG, JPEG o WebP"
+		},
+		"steps": {
+			"title": "Tu código QR EPC en tres pasos",
+			"subtitle": "Sin cuenta y sin instalar nada.",
+			"step1": {
+				"title": "Introduce destinatario e IBAN",
+				"description": "Basta con el nombre del beneficiario y el IBAN. Para transferencias dentro del Espacio Económico Europeo no necesitas el BIC."
+			},
+			"step2": {
+				"title": "Añade importe y concepto",
+				"description": "Introduce el importe y, como concepto, por ejemplo el número de factura. Si dejas el importe vacío, lo introduce quien paga."
+			},
+			"step3": {
+				"title": "Descárgalo y úsalo",
+				"description": "Descarga el código QR EPC y añádelo a tu factura, carta o campaña de donación."
+			}
+		},
+		"tips": {
+			"title": "Consejos para códigos QR EPC en facturas",
+			"tip1": {
+				"title": "El número de factura como concepto",
+				"description": "Así asignas cada pago al instante. El concepto puede tener hasta 140 caracteres."
+			},
+			"tip2": {
+				"title": "Incluye siempre el importe",
+				"description": "Si el importe está en el código, nadie puede equivocarse al teclearlo. Dejarlo vacío solo tiene sentido para donaciones."
+			},
+			"tip3": {
+				"title": "Imprímelo con tamaño suficiente",
+				"description": "Calcula unos 3 × 3 cm y deja un margen blanco alrededor del código para que cualquier cámara lo lea."
+			},
+			"tip4": {
+				"title": "Pruébalo antes de enviarlo",
+				"description": "Escanea el código una vez con tu propia app bancaria y comprueba que destinatario, IBAN e importe son correctos."
+			}
+		},
+		"faq": {
+			"title": "Preguntas frecuentes sobre el código QR EPC",
+			"viewAll": "Ver todas las preguntas",
+			"q1": "¿Qué es un código QR EPC?",
+			"a1": "Un código QR EPC es un código QR basado en el estándar del Consejo Europeo de Pagos (EPC). Contiene todo lo necesario para una transferencia SEPA: destinatario, IBAN, importe y concepto. Al escanearlo con una app bancaria, solo hay que revisar y confirmar la transferencia.",
+			"q2": "¿Qué apps bancarias leen códigos QR EPC?",
+			"a2": "Muchas apps bancarias de Alemania, Austria y otros países SEPA pueden escanear códigos QR de pago, a menudo con la opción «Escanear». Normalmente ves en el formulario de transferencia si tu app lo admite.",
+			"q3": "¿Necesito el BIC?",
+			"a3": "No. Para transferencias dentro del Espacio Económico Europeo basta con el IBAN; por eso el campo BIC es opcional.",
+			"q4": "¿Puedo dejar el importe abierto?",
+			"a4": "Sí. Sin importe, quien paga introduce la cantidad: práctico para donaciones o aportaciones voluntarias. En facturas conviene incluir siempre el importe.",
+			"q5": "¿El código QR EPC cuesta algo o caduca?",
+			"a5": "No. El código QR EPC es un código QR estático: todos los datos están dentro del propio código. Es gratis, no caduca nunca y funciona sin cuenta en QRcodly. A cambio, no se puede modificar: para una factura nueva creas un código nuevo.",
+			"q6": "¿Hay límites para el importe y el texto?",
+			"a6": "Los códigos QR EPC están pensados para transferencias en euros. El importe puede llegar a 999.999.999,99 €, el nombre del beneficiario a 70 caracteres y el concepto a 140."
 		}
 	},
 	"hostedPage": {

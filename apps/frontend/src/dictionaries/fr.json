@@ -335,6 +335,8 @@
 		"toolsLabel": "Outils gratuits",
 		"scannerLink": "Scanner de QR codes",
 		"scannerDesc": "Lisez n'importe quel QR code dans votre navigateur",
+		"girocodeLink": "Générateur de QR code EPC",
+		"girocodeDesc": "Créez un QR code pour les virements",
 		"solutionsBtn": "Solutions",
 		"resourcesBtn": "Ressources",
 		"byIndustryLabel": "Par secteur",
@@ -389,7 +391,8 @@
 		"termsOfService": "Conditions générales",
 		"contact": "Contact",
 		"qrCodeCopyright": "QR code is a registered trademark of DENSO WAVE INCORPORATED. All other trademarks belong to their respective owners.",
-		"scanner": "Scanner de QR codes"
+		"scanner": "Scanner de QR codes",
+		"girocode": "Générateur de QR code EPC"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -1437,8 +1440,8 @@
 		"subtitle": "Tout ce que vous devez savoir sur les codes QR et QRcodly.",
 		"question1": "Qu'est-ce qu'un Code QR ?",
 		"answer1": "Un Code QR (Quick Response Code) est un code-barres intelligent et bidimensionnel capable de stocker diverses informations, telles que des liens de sites web, du texte ou des coordonnées. Il peut être facilement capturé et déchiffré à l'aide d'un smartphone ou d'un scanner dédié.",
-		"question2": "Comment créer un Code QR ?",
-		"answer2": "Avec qrcodly.de, vous pouvez créer votre Code QR personnalisé en un rien de temps : il vous suffit de saisir le contenu souhaité et de télécharger directement votre code fraîchement généré. Rapide et simple !",
+		"question2": "Comment créer un Code QR à partir d’un lien ?",
+		"answer2": "Collez le lien dans le générateur en haut de la page : le Code QR apparaît aussitôt dans l’aperçu. Ajustez les couleurs, la forme et le logo, puis téléchargez-le en PNG, SVG, JPEG ou WebP. Aucun compte n’est nécessaire pour les Codes QR statiques.",
 		"question3": "Quelle est la différence entre les Codes QR statiques et dynamiques ?",
 		"answer3": "Les Codes QR statiques contiennent des informations fixes qui ne peuvent pas être modifiées après leur création. Les Codes QR dynamiques, en revanche, offrent une flexibilité maximale : vous pouvez ajuster le contenu lié à tout moment après la création et bénéficier également de statistiques de scan, avec des analyses détaillées dans le plan Pro.",
 		"question4": "La création de Codes QR est-elle gratuite ?",
@@ -2511,7 +2514,7 @@
 		"hero": {
 			"badge": "NOUVEAU",
 			"audience": "Pour les fabricants de machines, d’appareils et d’outils",
-			"title": "La notice d’instructions tient désormais dans un code QR.",
+			"title": "La notice d’instructions numérique tient désormais dans un code QR.",
 			"subtitle": "À partir du 20 janvier 2027, les notices d’instructions peuvent être fournies sous forme numérique. QRcodly en fait une page par modèle : multilingue, avec les versions précédentes et un bouton pour demander une version papier.",
 			"cta": "Essayer maintenant",
 			"secondary": "Comment ça marche",
@@ -2620,7 +2623,11 @@
 			"q4": "Faut-il un code par machine ?",
 			"a4": "Non, un code par modèle suffit : le règlement demande une notice correspondant au modèle.",
 			"q5": "Combien ça coûte ?",
-			"a5": "Les pages produit font partie de QRcodly Pro, sans frais de mise en service. Les prix actuels figurent sur notre page tarifs."
+			"a5": "Les pages produit font partie de QRcodly Pro, sans frais de mise en service. Les prix actuels figurent sur notre page tarifs.",
+			"q6": "À partir de quand le règlement Machines s’applique-t-il, et qu’en est-il des machines plus anciennes ?",
+			"a6": "Le règlement (UE) 2023/1230 sur les machines s’applique à partir du 20 janvier 2027 et remplace la directive 2006/42/CE. Les machines mises sur le marché conformément à la directive avant cette date peuvent continuer à être vendues (art. 52). Les règles sur la notice numérique concernent donc les machines mises sur le marché à partir du 20 janvier 2027.",
+			"q7": "Combien de temps la notice numérique doit-elle rester en ligne ?",
+			"a7": "Pendant la durée de vie prévue de la machine et au moins dix ans après sa mise sur le marché (art. 10, paragraphe 7). Avec QRcodly, la page reste en ligne tant que votre offre Pro est active – prévoyez donc cette durée."
 		},
 		"cta": {
 			"title": "Prêt pour le 20 janvier ?",
@@ -4396,6 +4403,71 @@
 			"title": "Créez votre propre QR code",
 			"subtitle": "Créez en quelques secondes un QR code gratuit avec votre logo et vos couleurs – pour des liens, le Wi-Fi, des contacts et plus encore.",
 			"ctaLabel": "Créer un QR code gratuit"
+		}
+	},
+	"girocodeTool": {
+		"metaTitle": "Générateur de QR code EPC – QR code gratuit pour virements SEPA",
+		"metaDescription": "Créez gratuitement un QR code EPC : saisissez bénéficiaire, IBAN, montant et référence, puis téléchargez le code pour vos factures ou appels aux dons.",
+		"breadcrumb": "Générateur de QR code EPC",
+		"hero": {
+			"title": "Créez un QR code EPC pour vos virements",
+			"subtitle": "Saisissez le bénéficiaire, l’IBAN et le montant, puis téléchargez votre QR code EPC. En le scannant avec son application bancaire, le payeur obtient un virement déjà rempli."
+		},
+		"trust": {
+			"item1": "Gratuit, sans inscription",
+			"item2": "Norme EPC pour les virements SEPA",
+			"item3": "Téléchargement en PNG, SVG, JPEG ou WebP"
+		},
+		"steps": {
+			"title": "Votre QR code EPC en trois étapes",
+			"subtitle": "Sans compte, sans installation.",
+			"step1": {
+				"title": "Saisir le bénéficiaire et l’IBAN",
+				"description": "Le nom du bénéficiaire et l’IBAN suffisent. Pour les virements au sein de l’Espace économique européen, le BIC n’est pas nécessaire."
+			},
+			"step2": {
+				"title": "Ajouter montant et référence",
+				"description": "Indiquez le montant et, comme référence, par exemple le numéro de facture. Si vous laissez le montant vide, le payeur le saisit lui-même."
+			},
+			"step3": {
+				"title": "Télécharger et utiliser",
+				"description": "Téléchargez le QR code EPC et ajoutez-le à votre facture, courrier ou appel aux dons."
+			}
+		},
+		"tips": {
+			"title": "Conseils pour les QR codes EPC sur les factures",
+			"tip1": {
+				"title": "Le numéro de facture comme référence",
+				"description": "Vous rapprochez ainsi chaque paiement immédiatement. La référence peut compter jusqu’à 140 caractères."
+			},
+			"tip2": {
+				"title": "Toujours indiquer le montant",
+				"description": "Si le montant figure dans le code, personne ne peut se tromper en le recopiant. Le laisser vide n’a de sens que pour les dons."
+			},
+			"tip3": {
+				"title": "Imprimer en taille suffisante",
+				"description": "Prévoyez environ 3 × 3 cm et laissez une marge blanche autour du code pour que chaque appareil photo le lise."
+			},
+			"tip4": {
+				"title": "Tester avant l’envoi",
+				"description": "Scannez le code une fois avec votre propre application bancaire et vérifiez le bénéficiaire, l’IBAN et le montant."
+			}
+		},
+		"faq": {
+			"title": "Questions fréquentes sur le QR code EPC",
+			"viewAll": "Voir toutes les FAQ",
+			"q1": "Qu’est-ce qu’un QR code EPC ?",
+			"a1": "Un QR code EPC est un QR code basé sur la norme du Conseil européen des paiements (EPC). Il contient tout ce qu’il faut pour un virement SEPA : bénéficiaire, IBAN, montant et référence. Scanné avec une application bancaire, le virement n’a plus qu’à être vérifié et validé.",
+			"q2": "Quelles applications bancaires lisent les QR codes EPC ?",
+			"a2": "De nombreuses applications bancaires en Allemagne, en Autriche et dans d’autres pays SEPA savent scanner les QR codes de paiement, souvent via une option « Scanner ». Le formulaire de virement de votre application vous indique en général si c’est possible.",
+			"q3": "Ai-je besoin du BIC ?",
+			"a3": "Non. Pour les virements au sein de l’Espace économique européen, l’IBAN suffit ; le champ BIC est donc facultatif.",
+			"q4": "Puis-je laisser le montant libre ?",
+			"a4": "Oui. Sans montant, le payeur saisit lui-même la somme – pratique pour les dons ou les contributions libres. Sur une facture, indiquez toujours le montant.",
+			"q5": "Le QR code EPC est-il payant, et expire-t-il ?",
+			"a5": "Non. Le QR code EPC est un QR code statique : toutes les données sont dans le code lui-même. Il est gratuit, n’expire jamais et fonctionne sans compte QRcodly. En contrepartie, il ne peut pas être modifié : pour une nouvelle facture, vous créez un nouveau code.",
+			"q6": "Y a-t-il des limites de montant et de texte ?",
+			"a6": "Les QR codes EPC sont prévus pour les virements en euros. Le montant peut aller jusqu’à 999 999 999,99 €, le nom du bénéficiaire jusqu’à 70 caractères et la référence jusqu’à 140."
 		}
 	},
 	"hostedPage": {

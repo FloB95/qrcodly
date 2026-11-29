@@ -118,6 +118,16 @@ export default function Footer({ hideLanguageNav }: { hideLanguageNav?: boolean 
 							</li>
 							<li>
 								<Link
+									href="/tools/girocode-generator"
+									title={t('girocode')}
+									aria-label={t('girocode')}
+									className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
+								>
+									{t('girocode')}
+								</Link>
+							</li>
+							<li>
+								<Link
 									href="/docs"
 									target="_blank"
 									locale={'en'}

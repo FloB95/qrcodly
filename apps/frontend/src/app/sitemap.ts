@@ -13,6 +13,7 @@ const PAGES = [
 	'products/hosted-pages/pdf',
 	'products/hosted-pages/digital-manual',
 	'tools/qr-code-scanner',
+	'tools/girocode-generator',
 	'faq',
 	'imprint',
 	'privacy-policy',

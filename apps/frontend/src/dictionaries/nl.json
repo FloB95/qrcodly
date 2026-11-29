@@ -335,6 +335,8 @@
 		"toolsLabel": "Gratis tools",
 		"scannerLink": "QR-codescanner",
 		"scannerDesc": "Lees elke QR-code direct in je browser",
+		"girocodeLink": "EPC-QR-codegenerator",
+		"girocodeDesc": "Maak een QR-code voor overboekingen",
 		"solutionsBtn": "Oplossingen",
 		"resourcesBtn": "Bronnen",
 		"byIndustryLabel": "Per branche",
@@ -389,7 +391,8 @@
 		"termsOfService": "Algemene voorwaarden",
 		"contact": "Contact",
 		"qrCodeCopyright": "QR code is a registered trademark of DENSO WAVE INCORPORATED. All other trademarks belong to their respective owners.",
-		"scanner": "QR-codescanner"
+		"scanner": "QR-codescanner",
+		"girocode": "EPC-QR-codegenerator"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -1437,8 +1440,8 @@
 		"subtitle": "Alles wat je moet weten over QR-codes en QRcodly.",
 		"question1": "Wat is een QR-code?",
 		"answer1": "Een QR-code (Quick Response Code) is een slimme, tweedimensionale barcode die verschillende soorten informatie kan opslaan, zoals websitelinks, tekst of contactgegevens. Het kan eenvoudig worden vastgelegd en ontcijferd met een smartphone of een speciale scanner.",
-		"question2": "Hoe maak ik een QR-code aan?",
-		"answer2": "Met qrcodly.de maakt u in een handomdraai uw eigen QR-code: voer eenvoudig de gewenste inhoud in en download direct uw vers gegenereerde code. Snel en ongecompliceerd!",
+		"question2": "Hoe maak ik een QR-code van een link?",
+		"answer2": "Plak de link in de generator bovenaan de pagina – de QR-code verschijnt direct in de preview. Pas kleuren, vorm en logo aan en download de code als PNG, SVG, JPEG of WebP. Voor statische QR-codes heeft u geen account nodig.",
 		"question3": "Wat is het verschil tussen statische en dynamische QR-codes?",
 		"answer3": "Statische QR-codes bevatten vaste informatie die na aanmaak niet meer kan worden gewijzigd. Dynamische QR-codes bieden daarentegen maximale flexibiliteit: u kunt de gekoppelde inhoud op elk moment na aanmaak aanpassen en profiteert bovendien van scanstatistieken, met gedetailleerde analyses in het Pro-abonnement.",
 		"question4": "Is het gratis om QR-codes te maken?",
@@ -2511,7 +2514,7 @@
 		"hero": {
 			"badge": "NIEUW",
 			"audience": "Voor fabrikanten van machines, apparaten en gereedschap",
-			"title": "De gebruiksaanwijzing zit nu in de QR-code.",
+			"title": "De digitale gebruiksaanwijzing zit nu in de QR-code.",
 			"subtitle": "Vanaf 20 januari 2027 mogen gebruiksaanwijzingen digitaal worden aangeboden. QRcodly maakt er één pagina per model van – meertalig, met eerdere versies en een knop om een papieren exemplaar aan te vragen.",
 			"cta": "Nu uitproberen",
 			"secondary": "Zo werkt het",
@@ -2620,7 +2623,11 @@
 			"q4": "Heb ik een code per machine nodig?",
 			"a4": "Nee, één code per model is genoeg – de verordening vraagt om een handleiding die bij het model past.",
 			"q5": "Wat kost het?",
-			"a5": "Productpagina’s horen bij QRcodly Pro, zonder instapkosten. De actuele prijzen vind je op onze prijzenpagina."
+			"a5": "Productpagina’s horen bij QRcodly Pro, zonder instapkosten. De actuele prijzen vind je op onze prijzenpagina.",
+			"q6": "Vanaf wanneer geldt de Machineverordening – en hoe zit het met oudere machines?",
+			"a6": "De Machineverordening (EU) 2023/1230 geldt vanaf 20 januari 2027 en vervangt de Machinerichtlijn 2006/42/EG. Machines die vóór die datum volgens de richtlijn in de handel zijn gebracht, mogen verder worden verkocht (art. 52). De regels voor digitale gebruiksaanwijzingen gelden dus voor machines die vanaf 20 januari 2027 in de handel worden gebracht.",
+			"q7": "Hoe lang moet de digitale gebruiksaanwijzing online blijven?",
+			"a7": "Gedurende de verwachte levensduur van de machine en ten minste tien jaar nadat deze in de handel is gebracht (art. 10, lid 7). Bij QRcodly blijft de pagina online zolang je Pro-abonnement loopt – houd daar rekening mee."
 		},
 		"cta": {
 			"title": "Klaar voor 20 januari?",
@@ -4396,6 +4403,71 @@
 			"title": "Maak je eigen QR-code",
 			"subtitle": "Ontwerp in enkele seconden een gratis QR-code met je logo en kleuren – voor links, wifi, contacten en meer.",
 			"ctaLabel": "Gratis QR-code maken"
+		}
+	},
+	"girocodeTool": {
+		"metaTitle": "EPC-QR-code maken – gratis QR-code voor overboekingen",
+		"metaDescription": "Maak gratis een EPC-QR-code: vul ontvanger, IBAN, bedrag en omschrijving in en download de code voor facturen of donatieoproepen.",
+		"breadcrumb": "EPC-QR-codegenerator",
+		"hero": {
+			"title": "Maak een EPC-QR-code voor overboekingen",
+			"subtitle": "Vul ontvanger, IBAN en bedrag in en download je EPC-QR-code. Wie hem scant met de bankapp, krijgt de overboeking al ingevuld."
+		},
+		"trust": {
+			"item1": "Gratis, zonder registratie",
+			"item2": "EPC-standaard voor SEPA-overboekingen",
+			"item3": "Download als PNG, SVG, JPEG of WebP"
+		},
+		"steps": {
+			"title": "In drie stappen naar je EPC-QR-code",
+			"subtitle": "Zonder account, zonder installatie.",
+			"step1": {
+				"title": "Ontvanger en IBAN invullen",
+				"description": "De naam van de begunstigde en het IBAN zijn genoeg. Voor overboekingen binnen de Europese Economische Ruimte heb je geen BIC nodig."
+			},
+			"step2": {
+				"title": "Bedrag en omschrijving toevoegen",
+				"description": "Vul het bedrag in en als omschrijving bijvoorbeeld het factuurnummer. Laat je het bedrag leeg, dan vult de betaler het zelf in."
+			},
+			"step3": {
+				"title": "Downloaden en gebruiken",
+				"description": "Download de EPC-QR-code en zet hem op je factuur, brief of donatieoproep."
+			}
+		},
+		"tips": {
+			"title": "Tips voor EPC-QR-codes op facturen",
+			"tip1": {
+				"title": "Factuurnummer als omschrijving",
+				"description": "Zo koppel je elke betaling meteen. De omschrijving mag maximaal 140 tekens lang zijn."
+			},
+			"tip2": {
+				"title": "Vul altijd het bedrag in",
+				"description": "Staat het bedrag in de code, dan kan niemand zich vertypen. Leeg laten is alleen zinvol bij donaties."
+			},
+			"tip3": {
+				"title": "Groot genoeg afdrukken",
+				"description": "Reken op ongeveer 3 × 3 cm en laat een witte rand rond de code, zodat elke telefooncamera hem herkent."
+			},
+			"tip4": {
+				"title": "Test voor het versturen",
+				"description": "Scan de code één keer met je eigen bankapp en controleer of ontvanger, IBAN en bedrag kloppen."
+			}
+		},
+		"faq": {
+			"title": "Veelgestelde vragen over de EPC-QR-code",
+			"viewAll": "Alle FAQ's bekijken",
+			"q1": "Wat is een EPC-QR-code?",
+			"a1": "Een EPC-QR-code is een QR-code volgens de standaard van de European Payments Council (EPC). Hij bevat alles voor een SEPA-overboeking: ontvanger, IBAN, bedrag en omschrijving. Wie hem scant met een bankapp, hoeft de overboeking alleen nog te controleren en te bevestigen.",
+			"q2": "Welke bankapps lezen EPC-QR-codes?",
+			"a2": "Veel bankapps in Duitsland, Oostenrijk en andere SEPA-landen kunnen betaal-QR-codes scannen, vaak via een optie ‘Scannen’. In het overboekingsformulier van je app zie je meestal of dat kan.",
+			"q3": "Heb ik de BIC nodig?",
+			"a3": "Nee. Voor overboekingen binnen de Europese Economische Ruimte is het IBAN genoeg, daarom is het veld BIC optioneel.",
+			"q4": "Kan ik het bedrag openlaten?",
+			"a4": "Ja. Zonder bedrag vult de betaler zelf het bedrag in – handig voor donaties of vrijwillige bijdragen. Op facturen vul je het bedrag het best altijd in.",
+			"q5": "Kost de EPC-QR-code iets en verloopt hij?",
+			"a5": "Nee. De EPC-QR-code is een statische QR-code: alle gegevens zitten in de code zelf. Hij is gratis, verloopt nooit en werkt zonder QRcodly-account. Aanpassen kan daarom niet – voor een nieuwe factuur maak je een nieuwe code.",
+			"q6": "Zijn er grenzen voor bedrag en tekst?",
+			"a6": "EPC-QR-codes zijn bedoeld voor overboekingen in euro. Het bedrag mag tot € 999.999.999,99 gaan, de naam van de ontvanger tot 70 en de omschrijving tot 140 tekens."
 		}
 	},
 	"hostedPage": {
