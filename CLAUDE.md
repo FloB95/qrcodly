@@ -71,10 +71,10 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ## Comments (firm rule)
 
-- Short, and only where they add value: explain non-obvious code or a decision about the code.
-- No change notes: never comment why a version was bumped, what an update changed or which
-  library default forced a setting. That belongs in the commit message.
-- When in doubt, leave it out.
+- Only as doc comments on functions, classes and top-level variables/constants, sometimes on a
+  class property – and only where they add value.
+- Never inside function bodies, never on single options or statements.
+- No change notes (why a version or setting changed): that belongs in the commit message.
 
 ## Project Overview
 

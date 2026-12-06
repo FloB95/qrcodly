@@ -100,8 +100,6 @@ export const poolConnection = mysql.createPool({
 	gracefulEnd: true,
 	...(dbCaFile
 		? {
-				// Only the DB's own CA, no hostname check: the certificate names don't cover the HAProxy service.
-				// Getter: mysql2 reads it for every new connection, so a renewed CA is picked up without a restart.
 				ssl: {
 					rejectUnauthorized: true,
 					get ca() {
