@@ -95,6 +95,7 @@ export const poolConnection = mysql.createPool({
 	maxIdle: 10,
 	idleTimeout: 60000,
 	gracefulEnd: true,
+	allowPublicKeyRetrieval: true,
 });
 
 instrumentQueryable(poolConnection);

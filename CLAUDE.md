@@ -69,6 +69,13 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 **These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
 
+## Comments (firm rule)
+
+- Short, and only where they add value: explain non-obvious code or a decision about the code.
+- No change notes: never comment why a version was bumped, what an update changed or which
+  library default forced a setting. That belongs in the commit message.
+- When in doubt, leave it out.
+
 ## Project Overview
 
 QRcodly is a full-stack QR code generator and management platform. It's a pnpm monorepo.
