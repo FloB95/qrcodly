@@ -18,6 +18,7 @@ const server = z
 		DB_NAME: z.string(),
 		TEST_DB_NAME: z.string().default('qrcodly_test'),
 		DB_PORT: z.string(),
+		DB_SSL_CA: z.string().optional(),
 		DB_MIGRATING: z
 			.union([z.boolean(), z.string().transform((val) => val === 'true')])
 			.default(false),

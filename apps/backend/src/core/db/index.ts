@@ -3,6 +3,7 @@ import { drizzle, type MySql2Database } from 'drizzle-orm/mysql2';
 import { env } from '../config/env';
 import * as schema from './schemas';
 import mysql from 'mysql2/promise';
+import { readFileSync } from 'node:fs';
 import { DB_LOGGING } from '../config/constants';
 import { dbQueries, dbQueryDuration, safely } from '../metrics';
 
@@ -95,7 +96,10 @@ export const poolConnection = mysql.createPool({
 	maxIdle: 10,
 	idleTimeout: 60000,
 	gracefulEnd: true,
-	allowPublicKeyRetrieval: true,
+	// Certificate names don't cover the HAProxy service: trust only the DB's own CA, no hostname check
+	...(env.DB_SSL_CA
+		? { ssl: { ca: readFileSync(env.DB_SSL_CA, 'utf8'), rejectUnauthorized: true } }
+		: { allowPublicKeyRetrieval: true }),
 });
 
 instrumentQueryable(poolConnection);
