@@ -3,6 +3,7 @@ import { drizzle, type MySql2Database } from 'drizzle-orm/mysql2';
 import { env } from '../config/env';
 import * as schema from './schemas';
 import mysql from 'mysql2/promise';
+import { readFileSync } from 'node:fs';
 import { DB_LOGGING } from '../config/constants';
 import { dbQueries, dbQueryDuration, safely } from '../metrics';
 
@@ -79,6 +80,8 @@ function instrumentQueryable<T extends object>(queryable: T): T {
 	return queryable;
 }
 
+const dbCaFile = env.DB_SSL_CA;
+
 export const poolConnection = mysql.createPool({
 	host: env.DB_HOST,
 	user: env.DB_USER,
@@ -95,7 +98,16 @@ export const poolConnection = mysql.createPool({
 	maxIdle: 10,
 	idleTimeout: 60000,
 	gracefulEnd: true,
-	allowPublicKeyRetrieval: true,
+	...(dbCaFile
+		? {
+				ssl: {
+					rejectUnauthorized: true,
+					get ca() {
+						return readFileSync(dbCaFile, 'utf8');
+					},
+				},
+			}
+		: { allowPublicKeyRetrieval: true }),
 });
 
 instrumentQueryable(poolConnection);
