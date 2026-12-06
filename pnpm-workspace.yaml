@@ -20,7 +20,7 @@ allowBuilds:
   utf-8-validate: true
 
 catalog:
-  zod: 4.6.6
+  zod: 4.6.7
   '@sentry/node': 10.78.0
   dotenv: 17.4.2
   react: '^19.2.1'
@@ -83,3 +83,7 @@ minimumReleaseAgeExclude:
 
 overrides:
   'eslint-plugin-react-hooks>zod': 'catalog:'
+  # Security fixes the parent packages don't pull in yet (same major version, or drop-in for d3-color)
+  '@scalar/json-magic>undici': '^7.30.3'
+  'd3-color': '^3.1.0'
+  'ws@>=8.0.0 <8.23.0': '^8.23.1'

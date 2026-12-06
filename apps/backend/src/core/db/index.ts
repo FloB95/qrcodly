@@ -95,6 +95,8 @@ export const poolConnection = mysql.createPool({
 	maxIdle: 10,
 	idleTimeout: 60000,
 	gracefulEnd: true,
+	// The DB connection has no TLS; mysql2 >= 3.26 refuses the password login (caching_sha2_password) without this
+	allowPublicKeyRetrieval: true,
 });
 
 instrumentQueryable(poolConnection);
