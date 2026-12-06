@@ -83,7 +83,6 @@ minimumReleaseAgeExclude:
 
 overrides:
   'eslint-plugin-react-hooks>zod': 'catalog:'
-  # Security fixes the parent packages don't pull in yet (same major version, or drop-in for d3-color)
   '@scalar/json-magic>undici': '^7.30.3'
   'd3-color': '^3.1.0'
   'ws@>=8.0.0 <8.23.0': '^8.23.1'
