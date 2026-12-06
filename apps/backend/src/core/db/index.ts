@@ -80,6 +80,8 @@ function instrumentQueryable<T extends object>(queryable: T): T {
 	return queryable;
 }
 
+const dbCaFile = env.DB_SSL_CA;
+
 export const poolConnection = mysql.createPool({
 	host: env.DB_HOST,
 	user: env.DB_USER,
@@ -96,9 +98,17 @@ export const poolConnection = mysql.createPool({
 	maxIdle: 10,
 	idleTimeout: 60000,
 	gracefulEnd: true,
-	// Certificate names don't cover the HAProxy service: trust only the DB's own CA, no hostname check
-	...(env.DB_SSL_CA
-		? { ssl: { ca: readFileSync(env.DB_SSL_CA, 'utf8'), rejectUnauthorized: true } }
+	...(dbCaFile
+		? {
+				// Only the DB's own CA, no hostname check: the certificate names don't cover the HAProxy service.
+				// Getter: mysql2 reads it for every new connection, so a renewed CA is picked up without a restart.
+				ssl: {
+					rejectUnauthorized: true,
+					get ca() {
+						return readFileSync(dbCaFile, 'utf8');
+					},
+				},
+			}
 		: { allowPublicKeyRetrieval: true }),
 });
 
