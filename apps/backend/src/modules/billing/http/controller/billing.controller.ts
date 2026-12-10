@@ -3,74 +3,34 @@ import AbstractController from '@/core/http/controller/abstract.controller';
 import { inject, injectable } from 'tsyringe';
 import { type IHttpRequest } from '@/core/interface/request.interface';
 import { type IHttpResponse } from '@/core/interface/response.interface';
-import { BadRequestError, NotFoundError } from '@/core/error/http';
-import { env } from '@/core/config/env';
-import { Logger } from '@/core/logging';
+import { NotFoundError } from '@/core/error/http';
 import { StripeService } from '../../service/stripe.service';
 import UserSubscriptionRepository from '../../domain/repository/user-subscription.repository';
-import { createClerkClient } from '@clerk/fastify';
-import { CreateCheckoutSessionDto } from '../../domain/dto/create-checkout-session.dto';
+import {
+	CreateCheckoutSessionDto,
+	type TCreateCheckoutSessionDto,
+} from '../../domain/dto/create-checkout-session.dto';
 import { CreatePortalSessionDto } from '../../domain/dto/create-portal-session.dto';
-import { PRO_PRICE_IDS } from '../../config/stripe-prices';
-import { isAllowedRedirect } from '../redirect-guard';
+import { StartProCheckoutUseCase } from '../../useCase/start-pro-checkout.use-case';
 
 @injectable()
 export class BillingController extends AbstractController {
-	private clerkClient: ReturnType<typeof createClerkClient>;
-
 	constructor(
 		@inject(StripeService) private readonly stripeService: StripeService,
 		@inject(UserSubscriptionRepository)
 		private readonly userSubscriptionRepository: UserSubscriptionRepository,
-		@inject(Logger) private readonly logger: Logger,
+		@inject(StartProCheckoutUseCase)
+		private readonly startProCheckoutUseCase: StartProCheckoutUseCase,
 	) {
 		super();
-		this.clerkClient = createClerkClient({ secretKey: env.CLERK_SECRET_KEY });
 	}
 
 	@Post('/checkout-session', { bodySchema: CreateCheckoutSessionDto, schema: { hide: true } })
 	async createCheckoutSession(
-		request: IHttpRequest<{
-			priceId: string;
-			locale?: string;
-			successUrl?: string;
-			cancelUrl?: string;
-		}>,
+		request: IHttpRequest<TCreateCheckoutSessionDto>,
 	): Promise<IHttpResponse<{ url: string }>> {
-		const { priceId, locale, successUrl, cancelUrl } = request.body;
-
-		if (!priceId || !PRO_PRICE_IDS.has(priceId)) {
-			throw new BadRequestError('Invalid price ID');
-		}
-
-		if (!isAllowedRedirect(successUrl) || !isAllowedRedirect(cancelUrl)) {
-			throw new BadRequestError('Invalid redirect URL');
-		}
-
-		try {
-			const user = await this.clerkClient.users.getUser(request.user.id);
-			const email = user.emailAddresses[0]?.emailAddress ?? '';
-			const name = [user.firstName, user.lastName].filter(Boolean).join(' ') || undefined;
-
-			const customer = await this.stripeService.findOrCreateCustomer(request.user.id, email, name);
-
-			const session = await this.stripeService.createCheckoutSession({
-				customerId: customer.id,
-				priceId,
-				successUrl: successUrl || `${env.FRONTEND_URL}/dashboard/settings/billing?checkout=success`,
-				cancelUrl: cancelUrl || `${env.FRONTEND_URL}/plans`,
-				userId: request.user.id,
-				locale,
-			});
-
-			return this.makeApiHttpResponse(200, { url: session.url! });
-		} catch (e) {
-			const err = e instanceof Error ? e : new Error(String(e));
-			this.logger.error('billing.checkout.error', {
-				error: { message: err.message, stack: err.stack, name: err.name },
-			});
-			throw e;
-		}
+		const result = await this.startProCheckoutUseCase.execute(request.user.id, request.body);
+		return this.makeApiHttpResponse(200, result);
 	}
 
 	// Stays open during a pending account deletion: invoices, payment details and cancelling live there.

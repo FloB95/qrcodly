@@ -3,6 +3,10 @@ import Stripe from 'stripe';
 import { env } from '@/core/config/env';
 import { Logger } from '@/core/logging';
 import { trackExternal } from '@/core/metrics';
+import {
+	DOMAIN_ADDON_PRODUCT,
+	SUBSCRIPTION_PRODUCT_METADATA_KEY,
+} from './subscription-product.resolver';
 
 /**
  * Whether the subscription is set to end rather than renew.
@@ -497,6 +501,21 @@ export class StripeService {
 				subscriptions.push(sub);
 			}
 			return subscriptions;
+		});
+	}
+
+	/** Two checkouts left open (another tab, an old link) could otherwise each start a Pro subscription. */
+	async expireOpenProCheckoutSessions(customerId: string): Promise<void> {
+		await trackExternal('stripe', 'checkout.sessions.expire', async () => {
+			for await (const session of this.stripe.checkout.sessions.list({
+				customer: customerId,
+				status: 'open',
+				limit: 100,
+			})) {
+				const product = session.metadata?.[SUBSCRIPTION_PRODUCT_METADATA_KEY];
+				if (product === DOMAIN_ADDON_PRODUCT) continue;
+				await this.stripe.checkout.sessions.expire(session.id);
+			}
 		});
 	}
 

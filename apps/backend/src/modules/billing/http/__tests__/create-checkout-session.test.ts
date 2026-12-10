@@ -1,7 +1,9 @@
 import {
 	getTestContext,
 	cleanupCreatedSubscriptions,
+	createSubscriptionDirectly,
 	BILLING_API_PATH,
+	TEST_USER_PRO_ID,
 	type TestContext,
 } from './utils';
 import { env } from '@/core/config/env';
@@ -92,5 +94,40 @@ describe('POST /billing/checkout-session', () => {
 		const data = JSON.parse(response.payload) as { url: string };
 		expect(data.url).toBeDefined();
 		expect(data.url).toContain('stripe.com');
+	});
+
+	it.each(['active', 'past_due'])(
+		'should return 409 when the user already has a %s Pro subscription',
+		async (status) => {
+			await createSubscriptionDirectly(ctx, TEST_USER_PRO_ID, { status });
+
+			const response = await ctx.testServer.inject({
+				method: 'POST',
+				url: `${BILLING_API_PATH}/checkout-session`,
+				headers: {
+					'Content-Type': 'application/json',
+					Authorization: `Bearer ${ctx.accessTokenPro}`,
+				},
+				payload: { priceId: env.STRIPE_PRO_PRICE_ID_MONTHLY },
+			});
+
+			expect(response).toHaveStatusCode(409);
+		},
+	);
+
+	it('should create checkout session when the previous subscription was canceled', async () => {
+		await createSubscriptionDirectly(ctx, TEST_USER_PRO_ID, { status: 'canceled' });
+
+		const response = await ctx.testServer.inject({
+			method: 'POST',
+			url: `${BILLING_API_PATH}/checkout-session`,
+			headers: {
+				'Content-Type': 'application/json',
+				Authorization: `Bearer ${ctx.accessTokenPro}`,
+			},
+			payload: { priceId: env.STRIPE_PRO_PRICE_ID_MONTHLY },
+		});
+
+		expect(response).toHaveStatusCode(200);
 	});
 });
