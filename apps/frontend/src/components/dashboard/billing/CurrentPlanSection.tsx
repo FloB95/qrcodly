@@ -26,7 +26,8 @@ export function CurrentPlanSection() {
 	const t = useTranslations('settings.billing');
 	const tPlans = useTranslations('plans');
 	const locale = useLocale();
-	const { hasProPlan, isCanceled, isLoading, subscription } = useHasProPlan();
+	const { hasProPlan, isCanceled, hasUnpaidSubscription, isLoading, subscription } =
+		useHasProPlan();
 	const searchParams = useSearchParams();
 	const createCheckoutSession = useCreateCheckoutSession();
 	const billingPortal = useOpenBillingPortal();
@@ -227,7 +228,7 @@ export function CurrentPlanSection() {
 					</ul>
 
 					<div className="pt-4">
-						{hasProPlan ? (
+						{hasProPlan || hasUnpaidSubscription ? (
 							<Button
 								variant="secondary"
 								onClick={handleManageSubscription}

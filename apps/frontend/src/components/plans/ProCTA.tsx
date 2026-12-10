@@ -19,7 +19,7 @@ export const ProCTA = ({
 	planPeriod: 'month' | 'annual';
 }) => {
 	const t = useTranslations('plans');
-	const { hasProPlan, isCanceled } = useHasProPlan();
+	const { hasProPlan, isCanceled, hasUnpaidSubscription } = useHasProPlan();
 	const createCheckoutSession = useCreateCheckoutSession();
 	const billingPortal = useOpenBillingPortal();
 
@@ -61,8 +61,8 @@ export const ProCTA = ({
 		);
 	}
 
-	// Has active Pro subscription - show manage button
-	if (hasProPlan) {
+	// Has a Pro subscription (also with a failed payment) - show manage button
+	if (hasProPlan || hasUnpaidSubscription) {
 		return (
 			<Button variant="secondary" asChild>
 				<Link href="/dashboard/settings/billing">{t('manageSubscription')}</Link>

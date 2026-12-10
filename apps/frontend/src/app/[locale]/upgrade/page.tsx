@@ -22,7 +22,7 @@ function UpgradeRedirect() {
 	const router = useRouter();
 	const searchParams = useSearchParams();
 	const { isLoaded, isSignedIn } = useAuth();
-	const { hasProPlan, isLoading } = useHasProPlan();
+	const { hasProPlan, hasUnpaidSubscription, isLoading } = useHasProPlan();
 	const createCheckoutSession = useCreateCheckoutSession();
 	const startedRef = useRef(false);
 
@@ -40,7 +40,7 @@ function UpgradeRedirect() {
 			return;
 		}
 		if (isLoading) return;
-		if (hasProPlan) {
+		if (hasProPlan || hasUnpaidSubscription) {
 			router.replace('/dashboard/settings/billing');
 			return;
 		}
@@ -62,7 +62,17 @@ function UpgradeRedirect() {
 		sessionStorage.setItem('upgrade_checkout_started', 'true');
 		createCheckoutSession.mutate({ priceId, locale });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isLoaded, isSignedIn, isLoading, hasProPlan, isNewSignup, period, priceId, locale]);
+	}, [
+		isLoaded,
+		isSignedIn,
+		isLoading,
+		hasProPlan,
+		hasUnpaidSubscription,
+		isNewSignup,
+		period,
+		priceId,
+		locale,
+	]);
 
 	return (
 		<div className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
