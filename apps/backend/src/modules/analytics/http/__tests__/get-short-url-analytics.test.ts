@@ -29,12 +29,18 @@ describe('getShortUrlAnalytics', () => {
 		resetFetchMocks();
 	});
 
-	const getAnalyticsRequest = async (shortCode: string, token: string) =>
+	const getAnalyticsRequest = async (shortCode: string, token: string, query = '') =>
 		testServer.inject({
 			method: 'GET',
-			url: `${SHORT_URL_API_PATH}/${shortCode}/analytics`,
+			url: `${SHORT_URL_API_PATH}/${shortCode}/analytics${query}`,
 			headers: { Authorization: `Bearer ${token}` },
 		});
+
+	/** URLs of the pageviews requests the backend sent to Umami */
+	const umamiPageviewsUrls = () =>
+		(global.fetch as jest.Mock).mock.calls
+			.map(([input]) => String(input instanceof Request ? input.url : input))
+			.filter((url) => url.includes('/pageviews'));
 
 	it('should return the summary but lock the details for a free user', async () => {
 		const reserveResponse = await reserveShortUrl(testServer, accessToken);
@@ -74,6 +80,26 @@ describe('getShortUrlAnalytics', () => {
 		expect(analytics.osMetrics).toHaveLength(2);
 		expect(analytics.deviceMetrics).toHaveLength(2);
 		expect(analytics.countryMetrics).toHaveLength(2);
+	});
+
+	it('should serve the time series of the requested range to a pro user', async () => {
+		const reserveResponse = await reserveShortUrl(testServer, accessTokenPro);
+		const shortUrl = JSON.parse(reserveResponse.payload) as TShortUrlResponseDto;
+
+		const response = await getAnalyticsRequest(shortUrl.shortCode, accessTokenPro, '?range=12m');
+		expect(response).toHaveStatusCode(200);
+
+		const analytics = JSON.parse(response.payload) as TAnalyticsResponseDto;
+		expect(analytics.viewsAndSessions?.pageviews).toHaveLength(2);
+		expect(umamiPageviewsUrls().some((url) => url.includes('unit=month'))).toBe(true);
+	});
+
+	it('should reject an unknown range', async () => {
+		const reserveResponse = await reserveShortUrl(testServer, accessTokenPro);
+		const shortUrl = JSON.parse(reserveResponse.payload) as TShortUrlResponseDto;
+
+		const response = await getAnalyticsRequest(shortUrl.shortCode, accessTokenPro, '?range=5y');
+		expect(response).toHaveStatusCode(400);
 	});
 
 	it('should return 401 when not authenticated', async () => {

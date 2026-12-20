@@ -24,6 +24,15 @@ export const createMockAnalyticsData = (): TAnalyticsResponseDto => ({
 		topCountry: { label: 'US', share: 70 },
 		topDevice: { label: 'Desktop', share: 60 },
 	},
+	period: {
+		range: '30d',
+		pageviews: 40,
+		visitors: 20,
+		previousPageviews: 32,
+		previousVisitors: 18,
+		topCountry: { label: 'US', share: 65 },
+		topDevice: { label: 'Desktop', share: 55 },
+	},
 	detailsLocked: false,
 	viewsAndSessions: {
 		pageviews: [

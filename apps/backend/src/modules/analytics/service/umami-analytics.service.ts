@@ -1,6 +1,8 @@
 import { inject, singleton } from 'tsyringe';
 import {
+	DEFAULT_ANALYTICS_RANGE,
 	TAnalyticsMetric,
+	TAnalyticsRange,
 	TAnalyticsResponseDto,
 	TAnalyticsTopEntry,
 	TTimeSeries,
@@ -10,9 +12,12 @@ import {
 	type IUmamiPageviews,
 	type IUmamiWebsiteQuery,
 	type TUmamiSendOutcome,
+	type TUmamiTimeUnit,
 	UmamiClient,
 } from '@/libs/umami';
 import { ANALYTICS_START_DATE, BROWSERS, DEVICES } from '../config/constants';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
  * Umami labels hourly buckets in Europe/Berlin time without an offset. The container runs with
@@ -22,6 +27,32 @@ function sumSince(series: TTimeSeries[], cutoff: Date): number {
 	return series
 		.filter((item) => new Date(item.date) >= cutoff)
 		.reduce((acc, item) => acc + item.value, 0);
+}
+
+/**
+ * Start and bucket size of the time series for a range. Up to 30 days the buckets stay hourly, as
+ * the chart always had them; longer ranges get coarser buckets so the response stays small.
+ */
+function seriesWindow(
+	range: TAnalyticsRange,
+	now: number,
+): { startAt: number; unit: TUmamiTimeUnit } {
+	switch (range) {
+		case '7d':
+			return { startAt: now - 7 * DAY_MS, unit: 'hour' };
+		case '30d':
+			return { startAt: now - 30 * DAY_MS, unit: 'hour' };
+		case '90d':
+			return { startAt: now - 90 * DAY_MS, unit: 'day' };
+		case '12m': {
+			const firstMonth = new Date(now);
+			firstMonth.setMonth(firstMonth.getMonth() - 11, 1);
+			firstMonth.setHours(0, 0, 0, 0);
+			return { startAt: firstMonth.getTime(), unit: 'month' };
+		}
+		case 'all':
+			return { startAt: ANALYTICS_START_DATE.getTime(), unit: 'month' };
+	}
 }
 
 function findTopEntry(metrics: TAnalyticsMetric[]): TAnalyticsTopEntry | null {
@@ -118,13 +149,28 @@ export class UmamiAnalyticsService {
 		return websiteStats?.pageviews ?? 0;
 	}
 
+	/** One breakdown from Umami, with browser and device keys turned into display names. */
+	private async getMetrics(
+		params: IUmamiWebsiteQuery,
+		type: 'browser' | 'os' | 'device' | 'country',
+	): Promise<TAnalyticsMetric[]> {
+		const metrics = this.mapMetrics(await this.umamiClient.getWebsiteMetrics({ ...params, type }));
+		const labels: Record<string, string> | null =
+			type === 'browser' ? BROWSERS : type === 'device' ? DEVICES : null;
+		if (!labels) return metrics;
+		return metrics.map((metric) => ({ ...metric, label: labels[metric.label] || metric.label }));
+	}
+
 	/**
-	 * Without `includeDetails` only the headline figures leave this service: the breakdowns and
-	 * the time series they are derived from are Pro-only and must not reach the client at all.
+	 * Without `includeDetails` only `shortUrlStats` and `summary` leave this service: `period`, the
+	 * breakdowns and the time series are Pro-only and must not reach the client at all.
+	 * With a `range`, `period`, the time series and the breakdowns cover it. Without one `period`
+	 * covers the default range and the breakdowns the whole lifetime as they always did, so existing
+	 * API clients see no change. `shortUrlStats` and `summary` never depend on the range.
 	 */
 	public async getAnalyticsForEndpoint(
 		url: string,
-		{ includeDetails }: { includeDetails: boolean },
+		{ includeDetails, range }: { includeDetails: boolean; range?: TAnalyticsRange },
 	): Promise<TAnalyticsResponseDto> {
 		const now = Date.now();
 		const defaultParams: IUmamiWebsiteQuery = {
@@ -137,7 +183,7 @@ export class UmamiAnalyticsService {
 
 		const websiteStats = await this.umamiClient.getWebsiteStats(defaultParams);
 
-		const thirtyDaysAgo = now - 30 * 24 * 60 * 60 * 1000;
+		const thirtyDaysAgo = now - 30 * DAY_MS;
 		const viewsAndSessions = this.mapSessionsAndPageviews(
 			await this.umamiClient.getWebsitePageviews({
 				...defaultParams,
@@ -146,43 +192,37 @@ export class UmamiAnalyticsService {
 			}),
 		);
 
-		const browserMetrics = includeDetails
-			? this.mapMetrics(
-					await this.umamiClient.getWebsiteMetrics({
-						...defaultParams,
-						type: 'browser',
-					}),
-				).map((metric) => ({
-					...metric,
-					label: BROWSERS[metric.label as keyof typeof BROWSERS] || metric.label,
-				}))
-			: null;
+		const periodRange = range ?? DEFAULT_ANALYTICS_RANGE;
+		const timeSeries = !includeDetails
+			? null
+			: periodRange === '30d'
+				? viewsAndSessions
+				: this.mapSessionsAndPageviews(
+						await this.umamiClient.getWebsitePageviews({
+							...defaultParams,
+							...seriesWindow(periodRange, now),
+						}),
+					);
 
-		const osMetrics = includeDetails
-			? this.mapMetrics(
-					await this.umamiClient.getWebsiteMetrics({
-						...defaultParams,
-						type: 'os',
-					}),
-				)
-			: null;
+		const periodParams = { ...defaultParams, startAt: seriesWindow(periodRange, now).startAt };
+		const detailsParams = range ? periodParams : defaultParams;
 
-		const deviceMetrics = this.mapMetrics(
-			await this.umamiClient.getWebsiteMetrics({
-				...defaultParams,
-				type: 'device',
-			}),
-		).map((metric) => ({
-			...metric,
-			label: DEVICES[metric.label as keyof typeof DEVICES] || metric.label,
-		}));
+		const browserMetrics = includeDetails ? await this.getMetrics(detailsParams, 'browser') : null;
+		const osMetrics = includeDetails ? await this.getMetrics(detailsParams, 'os') : null;
+		const deviceMetrics = await this.getMetrics(defaultParams, 'device');
+		const countryMetrics = await this.getMetrics(defaultParams, 'country');
 
-		const countryMetrics = this.mapMetrics(
-			await this.umamiClient.getWebsiteMetrics({
-				...defaultParams,
-				type: 'country',
-			}),
-		);
+		const isLifetime = periodRange === 'all';
+		const asksForPeriod = includeDetails && !isLifetime;
+		const periodStats = asksForPeriod
+			? await this.umamiClient.getWebsiteStats(periodParams)
+			: websiteStats;
+		const periodDeviceMetrics = asksForPeriod
+			? await this.getMetrics(periodParams, 'device')
+			: deviceMetrics;
+		const periodCountryMetrics = asksForPeriod
+			? await this.getMetrics(periodParams, 'country')
+			: countryMetrics;
 
 		const oneWeekAgo = new Date(now);
 		oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
@@ -195,12 +235,23 @@ export class UmamiAnalyticsService {
 				topCountry: findTopEntry(countryMetrics),
 				topDevice: findTopEntry(deviceMetrics),
 			},
+			period: includeDetails
+				? {
+						range: periodRange,
+						pageviews: periodStats?.pageviews ?? 0,
+						visitors: periodStats?.visitors ?? 0,
+						previousPageviews: isLifetime ? null : (periodStats?.comparison?.pageviews ?? 0),
+						previousVisitors: isLifetime ? null : (periodStats?.comparison?.visitors ?? 0),
+						topCountry: findTopEntry(periodCountryMetrics),
+						topDevice: findTopEntry(periodDeviceMetrics),
+					}
+				: null,
 			detailsLocked: !includeDetails,
-			viewsAndSessions: includeDetails ? viewsAndSessions : null,
+			viewsAndSessions: timeSeries,
 			browserMetrics,
 			osMetrics,
-			deviceMetrics: includeDetails ? deviceMetrics : null,
-			countryMetrics: includeDetails ? countryMetrics : null,
+			deviceMetrics: includeDetails ? (range ? periodDeviceMetrics : deviceMetrics) : null,
+			countryMetrics: includeDetails ? (range ? periodCountryMetrics : countryMetrics) : null,
 		};
 	}
 }

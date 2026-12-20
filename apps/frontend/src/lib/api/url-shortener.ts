@@ -4,6 +4,7 @@ import { apiRequest } from '../utils';
 import { qrCodeQueryKeys } from './qr-code';
 import type {
 	TAcknowledgeSafetyIncidentsResponseDto,
+	TAnalyticsRange,
 	TAnalyticsResponseDto,
 	TCreateShortUrlDto,
 	TSafetyIncidentListResponseDto,
@@ -150,22 +151,26 @@ export function useGetViewsFromShortCodeQuery(shortCode: string) {
 	});
 }
 
-export function useGetAnalyticsFromShortCodeQuery(shortCode: string) {
+export function useGetAnalyticsFromShortCodeQuery(shortCode: string, range: TAnalyticsRange) {
 	const { getToken } = useAuth();
 
 	return useQuery({
-		queryKey: [...urlShortenerQueryKeys.shortCodeAnalytics, shortCode],
+		queryKey: [...urlShortenerQueryKeys.shortCodeAnalytics, shortCode, range],
 		queryFn: async (): Promise<TAnalyticsResponseDto> => {
 			const token = await getToken();
 			const headers: HeadersInit = {
 				'Content-Type': 'application/json',
 				Authorization: `Bearer ${token}`,
 			};
-			return await apiRequest<TAnalyticsResponseDto>(`/short-url/${shortCode}/analytics`, {
-				method: 'GET',
-				headers,
-			});
+			return await apiRequest<TAnalyticsResponseDto>(
+				`/short-url/${shortCode}/analytics?range=${range}`,
+				{
+					method: 'GET',
+					headers,
+				},
+			);
 		},
+		placeholderData: keepPreviousData,
 		refetchOnWindowFocus: false,
 		staleTime: 5 * 60 * 1000, // 5 minutes
 		retry: 2,

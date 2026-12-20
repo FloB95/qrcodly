@@ -4,6 +4,11 @@ import { Skeleton } from '@/components/ui/skeleton';
 export const AnalyticsSectionSkeleton = () => {
 	return (
 		<>
+			<div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+				<Skeleton className="h-6 w-28" />
+				<Skeleton className="h-9 w-[200px] rounded-md" />
+			</div>
+
 			{/* Summary cards skeleton - 4 cards */}
 			<div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
 				{Array.from({ length: 4 }).map((_, i) => (

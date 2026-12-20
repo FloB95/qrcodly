@@ -16,7 +16,7 @@ export interface IUmamiEventPayload {
 }
 
 /** The units this app asks Umami for */
-export type TUmamiTimeUnit = 'hour' | 'day';
+export type TUmamiTimeUnit = 'hour' | 'day' | 'month';
 
 /** The metric breakdowns this app asks Umami for */
 export type TUmamiMetricType = 'browser' | 'os' | 'device' | 'country';
@@ -43,6 +43,8 @@ export interface IUmamiWebsiteStats {
 	visits: number;
 	bounces: number;
 	totaltime: number;
+	/** The same figures for the period of the same length right before the requested one */
+	comparison?: Omit<IUmamiWebsiteStats, 'comparison'>;
 }
 
 /** One bucket of a time series or one row of a metric breakdown */

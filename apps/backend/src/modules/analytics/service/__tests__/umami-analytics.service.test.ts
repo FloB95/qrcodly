@@ -177,7 +177,7 @@ describe('UmamiAnalyticsService', () => {
 			return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:00:00`;
 		};
 
-		it('asks for the stats, 30 days of hourly pageviews and every breakdown, in that order', async () => {
+		it('asks for the stats, 30 days of hourly pageviews, every breakdown and the period, in that order', async () => {
 			jest.spyOn(Date, 'now').mockReturnValue(NOW);
 			mockUmami({});
 
@@ -205,10 +205,24 @@ describe('UmamiAnalyticsService', () => {
 			});
 			expect(Object.keys(pageviewsQuery)).toEqual(keyOrder);
 
-			expect(requestedMetricTypes()).toEqual(['browser', 'os', 'device', 'country']);
-			client.getWebsiteMetrics.mock.calls.forEach(([query]) => {
-				expect(query).toStrictEqual({ ...baseQuery, type: query.type });
+			expect(requestedMetricTypes()).toEqual([
+				'browser',
+				'os',
+				'device',
+				'country',
+				'device',
+				'country',
+			]);
+			client.getWebsiteMetrics.mock.calls.forEach(([query], index) => {
+				const startAt = index < 4 ? baseQuery.startAt : NOW - 30 * DAY_MS;
+				expect(query).toStrictEqual({ ...baseQuery, startAt, type: query.type });
 				expect(Object.keys(query)).toEqual([...keyOrder, 'type']);
+			});
+
+			expect(client.getWebsiteStats).toHaveBeenCalledTimes(2);
+			expect(client.getWebsiteStats.mock.calls[1][0]).toStrictEqual({
+				...baseQuery,
+				startAt: NOW - 30 * DAY_MS,
 			});
 
 			const [statsOrder] = client.getWebsiteStats.mock.invocationCallOrder;
@@ -328,6 +342,7 @@ describe('UmamiAnalyticsService', () => {
 			expect(requestedMetricTypes()).toEqual(['device', 'country']);
 
 			expect(analytics.detailsLocked).toBe(true);
+			expect(analytics.period).toBeNull();
 			expect(analytics.viewsAndSessions).toBeNull();
 			expect(analytics.browserMetrics).toBeNull();
 			expect(analytics.osMetrics).toBeNull();
@@ -433,6 +448,230 @@ describe('UmamiAnalyticsService', () => {
 			await expect(
 				service.getAnalyticsForEndpoint('/test-url', { includeDetails: true }),
 			).rejects.toThrow('Failed to fetch data from Umami');
+		});
+
+		describe('period', () => {
+			const lifetimeStart = Date.parse('2023-04-20T00:00:00Z');
+
+			/** Answers the stats request by its start, so lifetime and period figures differ */
+			const mockStats = (period: IUmamiWebsiteStats) =>
+				client.getWebsiteStats.mockImplementation(async ({ startAt }) =>
+					startAt === lifetimeStart ? stats(500) : period,
+				);
+
+			/** Answers the breakdown requests by their start: lifetime or period */
+			const mockMetrics = (
+				lifetime: Partial<Record<TUmamiMetricType, IUmamiDataPoint[]>>,
+				period: Partial<Record<TUmamiMetricType, IUmamiDataPoint[]>>,
+			) =>
+				client.getWebsiteMetrics.mockImplementation(
+					async ({ type, startAt }) =>
+						(startAt === lifetimeStart ? lifetime[type] : period[type]) ?? [],
+				);
+
+			beforeEach(() => {
+				jest.spyOn(Date, 'now').mockReturnValue(NOW);
+				mockUmami({});
+			});
+
+			it('covers the last 30 days without a range and compares them with the 30 days before', async () => {
+				mockStats({ ...stats(40), visitors: 20, comparison: { ...stats(32), visitors: 18 } });
+
+				const analytics = await service.getAnalyticsForEndpoint('/test-url', {
+					includeDetails: true,
+				});
+
+				expect(analytics.period).toMatchObject({
+					range: '30d',
+					pageviews: 40,
+					visitors: 20,
+					previousPageviews: 32,
+					previousVisitors: 18,
+				});
+				expect(analytics.shortUrlStats.pageviews).toBe(500);
+			});
+
+			it('takes the top country and device of the period, while the summary keeps the lifetime ones', async () => {
+				mockMetrics(
+					{ country: [{ x: 'US', y: 9 }], device: [{ x: 'desktop', y: 9 }] },
+					{ country: [{ x: 'DE', y: 3 }], device: [{ x: 'mobile', y: 3 }] },
+				);
+
+				const analytics = await service.getAnalyticsForEndpoint('/test-url', {
+					includeDetails: true,
+				});
+
+				expect(analytics.period?.topCountry).toEqual({ label: 'DE', share: 100 });
+				expect(analytics.period?.topDevice).toEqual({ label: 'Mobile', share: 100 });
+				expect(analytics.summary.topCountry).toEqual({ label: 'US', share: 100 });
+				expect(analytics.summary.topDevice).toEqual({ label: 'Desktop', share: 100 });
+			});
+
+			it('keeps the lifetime breakdowns for API clients that send no range', async () => {
+				mockMetrics({ country: [{ x: 'US', y: 9 }] }, { country: [{ x: 'DE', y: 3 }] });
+
+				const analytics = await service.getAnalyticsForEndpoint('/test-url', {
+					includeDetails: true,
+				});
+
+				expect(analytics.countryMetrics).toEqual([{ label: 'US', count: 9 }]);
+			});
+
+			it('scopes the period and every breakdown to a requested range', async () => {
+				mockMetrics(
+					{ country: [{ x: 'US', y: 9 }], browser: [{ x: 'firefox', y: 9 }] },
+					{ country: [{ x: 'DE', y: 3 }], browser: [{ x: 'chrome', y: 3 }] },
+				);
+
+				const analytics = await service.getAnalyticsForEndpoint('/test-url', {
+					includeDetails: true,
+					range: '12m',
+				});
+
+				const periodStart = new Date(2025, 6, 1).getTime();
+				expect(client.getWebsiteStats.mock.calls[1][0].startAt).toBe(periodStart);
+				const metricStarts = client.getWebsiteMetrics.mock.calls.map(([query]) => [
+					query.type,
+					query.startAt,
+				]);
+				expect(metricStarts).toEqual([
+					['browser', periodStart],
+					['os', periodStart],
+					['device', lifetimeStart],
+					['country', lifetimeStart],
+					['device', periodStart],
+					['country', periodStart],
+				]);
+				expect(analytics.period?.range).toBe('12m');
+				expect(analytics.browserMetrics).toEqual([{ label: 'Chrome', count: 3 }]);
+				expect(analytics.countryMetrics).toEqual([{ label: 'DE', count: 3 }]);
+			});
+
+			it('reuses the lifetime figures for the whole lifetime and has nothing to compare with', async () => {
+				mockStats(stats(40));
+
+				const analytics = await service.getAnalyticsForEndpoint('/test-url', {
+					includeDetails: true,
+					range: 'all',
+				});
+
+				expect(client.getWebsiteStats).toHaveBeenCalledTimes(1);
+				expect(requestedMetricTypes()).toEqual(['browser', 'os', 'device', 'country']);
+				expect(analytics.period).toMatchObject({
+					range: 'all',
+					pageviews: 500,
+					previousPageviews: null,
+					previousVisitors: null,
+				});
+			});
+
+			it('leaves the period out without details and asks Umami for nothing about it', async () => {
+				const analytics = await service.getAnalyticsForEndpoint('/test-url', {
+					includeDetails: false,
+					range: '12m',
+				});
+
+				expect(analytics.period).toBeNull();
+				expect(client.getWebsiteStats).toHaveBeenCalledTimes(1);
+				expect(requestedMetricTypes()).toEqual(['device', 'country']);
+			});
+
+			it('counts the previous period as 0 when Umami sends no comparison', async () => {
+				mockStats(stats(40));
+
+				const analytics = await service.getAnalyticsForEndpoint('/test-url', {
+					includeDetails: true,
+				});
+
+				expect(analytics.period?.previousPageviews).toBe(0);
+				expect(analytics.period?.previousVisitors).toBe(0);
+			});
+		});
+
+		describe('range', () => {
+			const hourly30Days: IUmamiPageviews = {
+				pageviews: [{ x: '2026-06-15 10:00:00', y: 3 }],
+				sessions: [{ x: '2026-06-15 10:00:00', y: 2 }],
+			};
+			const rangeSeries: IUmamiPageviews = {
+				pageviews: [{ x: '2025-07-01 00:00:00', y: 40 }],
+				sessions: [{ x: '2025-07-01 00:00:00', y: 30 }],
+			};
+
+			beforeEach(() => {
+				jest.spyOn(Date, 'now').mockReturnValue(NOW);
+				mockUmami({});
+				client.getWebsitePageviews
+					.mockResolvedValueOnce(hourly30Days)
+					.mockResolvedValueOnce(rangeSeries);
+			});
+
+			it('reuses the 30 days of hourly pageviews for the default range', async () => {
+				const analytics = await service.getAnalyticsForEndpoint('/test-url', {
+					includeDetails: true,
+				});
+
+				expect(client.getWebsitePageviews).toHaveBeenCalledTimes(1);
+				expect(analytics.viewsAndSessions?.pageviews).toEqual([
+					{ date: '2026-06-15 10:00:00', value: 3 },
+				]);
+			});
+
+			it.each([
+				['7d', NOW - 7 * DAY_MS, 'hour'],
+				['90d', NOW - 90 * DAY_MS, 'day'],
+				['12m', new Date(2025, 6, 1).getTime(), 'month'],
+				['all', Date.parse('2023-04-20T00:00:00Z'), 'month'],
+			] as const)(
+				'asks for the %s series from its own start, bucketed per %s',
+				async (range, startAt, unit) => {
+					const analytics = await service.getAnalyticsForEndpoint('/test-url', {
+						includeDetails: true,
+						range,
+					});
+
+					expect(client.getWebsitePageviews).toHaveBeenCalledTimes(2);
+					const [seriesQuery] = client.getWebsitePageviews.mock.calls[1];
+					expect(seriesQuery).toStrictEqual({
+						startAt,
+						endAt: NOW,
+						unit,
+						path: '/test-url',
+						timezone: 'Europe/Berlin',
+					});
+					expect(Object.keys(seriesQuery)).toEqual([
+						'startAt',
+						'endAt',
+						'unit',
+						'path',
+						'timezone',
+					]);
+					expect(analytics.viewsAndSessions).toEqual({
+						pageviews: [{ date: '2025-07-01 00:00:00', value: 40 }],
+						sessions: [{ date: '2025-07-01 00:00:00', value: 30 }],
+					});
+				},
+			);
+
+			it('keeps the summary on the last 7 days whatever the range', async () => {
+				const analytics = await service.getAnalyticsForEndpoint('/test-url', {
+					includeDetails: true,
+					range: 'all',
+				});
+
+				expect(analytics.summary.pageviewsLast7Days).toBe(3);
+				expect(analytics.summary.visitorsLast7Days).toBe(2);
+			});
+
+			it('does not fetch a series for the range without details', async () => {
+				const analytics = await service.getAnalyticsForEndpoint('/test-url', {
+					includeDetails: false,
+					range: '12m',
+				});
+
+				expect(client.getWebsitePageviews).toHaveBeenCalledTimes(1);
+				expect(analytics.viewsAndSessions).toBeNull();
+			});
 		});
 	});
 });

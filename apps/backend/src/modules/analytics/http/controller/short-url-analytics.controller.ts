@@ -4,7 +4,9 @@ import { type IHttpRequest } from '@/core/interface/request.interface';
 import { type IHttpResponse } from '@/core/interface/response.interface';
 import { inject, injectable } from 'tsyringe';
 import {
+	AnalyticsQueryDto,
 	AnalyticsResponseDto,
+	type TAnalyticsQueryDto,
 	type TAnalyticsResponseDto,
 	type TGetShortUrlRequestQueryDto,
 } from '@shared/schemas';
@@ -30,6 +32,7 @@ export class ShortUrlAnalyticsController extends AbstractController {
 	}
 
 	@Get('/:shortCode/analytics', {
+		querySchema: AnalyticsQueryDto,
 		responseSchema: {
 			200: AnalyticsResponseDto,
 			401: DEFAULT_ERROR_RESPONSES[401],
@@ -42,8 +45,10 @@ export class ShortUrlAnalyticsController extends AbstractController {
 			summary: 'Get analytics for a short URL',
 			description:
 				'Returns analytics for a short URL. Every plan gets the aggregate statistics and a summary ' +
-				'(last 7 days, top country, top device). The time-series data and the breakdowns by ' +
-				'browser, operating system, device type and country require the Pro plan; without it ' +
+				'(last 7 days, top country, top device). `period` (the figures of the chosen range ' +
+				'compared with the period of the same length before it), the time-series data and ' +
+				'the breakdowns by browser, operating system, device type and country require the Pro ' +
+				'plan; without it ' +
 				'they are null and `detailsLocked` is true. ' +
 				'Only the owner can access analytics for their short URLs.',
 			operationId: 'short-url/get-analytics',
@@ -56,12 +61,13 @@ export class ShortUrlAnalyticsController extends AbstractController {
 		},
 	})
 	async getAnalytics(
-		request: IHttpRequest<unknown, TGetShortUrlRequestQueryDto>,
+		request: IHttpRequest<unknown, TGetShortUrlRequestQueryDto, TAnalyticsQueryDto>,
 	): Promise<IHttpResponse<TAnalyticsResponseDto>> {
 		const shortUrl = await this.fetchOwnedShortUrl(request.params.shortCode, request.user.id);
 		const analyticsData = await this.getShortUrlAnalyticsUseCase.execute(
 			shortUrl.shortCode,
 			request.user.plan,
+			request.query.range,
 		);
 
 		return this.makeApiHttpResponse(200, AnalyticsResponseDto.parse(analyticsData));

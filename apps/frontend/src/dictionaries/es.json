@@ -196,6 +196,7 @@
 		"dynamicDescription": "Los códigos QR dinámicos se pueden editar después de crearlos, rastrean cada escaneo y proporcionan estadísticas detalladas – sin necesidad de reimprimir el código.",
 		"dynamicBadgeTooltip": "Permite cambiar el contenido más tarde sin un nuevo código QR. <i>Pasa el cursor para más información</i>",
 		"copyFailed": "No se pudo copiar al portapapeles. Por favor, cópielo manualmente.",
+		"resizeColumn": "Arrastra para cambiar el ancho de la columna; doble clic para restablecer",
 		"showMore": "Mostrar más",
 		"showLess": "Mostrar menos",
 		"apiKeyRequired": "Clave API requerida"
@@ -281,6 +282,19 @@
 	"analytics": {
 		"totalViews": "Escaneos totales",
 		"totalClicks": "Total de clics",
+		"title": "Estadísticas",
+		"allTime": "Total: {count}",
+		"previousPeriod": "Periodo anterior: {count}",
+		"changeNew": "Nuevo",
+		"noDataInRange": "Sin datos en este periodo",
+		"range": {
+			"label": "Periodo",
+			"7d": "Últimos 7 días",
+			"30d": "Últimos 30 días",
+			"90d": "Últimos 90 días",
+			"12m": "Últimos 12 meses",
+			"all": "Todo el periodo"
+		},
 		"scansUnit": "Escaneos",
 		"clicksUnit": "Clics",
 		"viewDetailedAnalytics": "Ver análisis detallados",
@@ -316,7 +330,8 @@
 			"osUsage": "Sistemas operativos utilizados",
 			"countryDistribution": "Distribución por país",
 			"activityOverTime": "Actividad a lo largo del tiempo",
-			"activityOverTimeDescription": "Últimos 30 días"
+			"activityPerDay": "Por día",
+			"activityPerMonth": "Por mes"
 		}
 	},
 	"header": {

@@ -23,6 +23,7 @@ export * from './dtos/url-shortener/ShortUrlQueryParamsDto';
 export * from './dtos/url-shortener/CreateShortUrlDto';
 export * from './dtos/url-shortener/UpdateShortUrlDto';
 export * from './dtos/url-shortener/AnalyticsResponseDto';
+export * from './dtos/url-shortener/AnalyticsQueryDto';
 export * from './dtos/url-shortener/types/safety';
 export * from './dtos/url-shortener/SafetyIncidentResponseDto';
 export * from './dtos/url-shortener/ShortUrlAliasDto';
