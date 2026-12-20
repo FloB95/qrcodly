@@ -1844,6 +1844,7 @@
 			"verifyAndSave": "Verifizieren & speichern",
 			"emailUpdated": "E-Mail-Adresse erfolgreich aktualisiert.",
 			"emailAddError": "E-Mail-Adresse konnte nicht hinzugefügt werden. Bitte versuche es erneut.",
+			"emailTaken": "Diese E-Mail-Adresse wird bereits verwendet.",
 			"emailNotFound": "E-Mail-Adresse nicht gefunden. Bitte versuche es erneut.",
 			"verificationError": "Ungültiger Bestätigungscode. Bitte versuche es erneut.",
 			"currentPassword": "Aktuelles Passwort",

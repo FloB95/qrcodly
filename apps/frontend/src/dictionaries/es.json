@@ -1848,6 +1848,7 @@
 			"verifyAndSave": "Verificar y Guardar",
 			"emailUpdated": "Dirección de correo actualizada exitosamente.",
 			"emailAddError": "Error al añadir dirección de correo. Por favor intenta de nuevo.",
+			"emailTaken": "Esta dirección de correo electrónico ya está en uso.",
 			"emailNotFound": "Dirección de correo no encontrada. Por favor intenta de nuevo.",
 			"verificationError": "Código de verificación inválido. Por favor intenta de nuevo.",
 			"currentPassword": "Contraseña Actual",

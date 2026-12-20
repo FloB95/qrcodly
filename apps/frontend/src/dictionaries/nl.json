@@ -1844,6 +1844,7 @@
 			"verifyAndSave": "Verifiëren & Opslaan",
 			"emailUpdated": "E-mailadres succesvol bijgewerkt.",
 			"emailAddError": "Toevoegen van e-mailadres mislukt. Probeer opnieuw.",
+			"emailTaken": "Dit e-mailadres is al in gebruik.",
 			"emailNotFound": "E-mailadres niet gevonden. Probeer opnieuw.",
 			"verificationError": "Ongeldige verificatiecode. Probeer opnieuw.",
 			"currentPassword": "Huidig Wachtwoord",

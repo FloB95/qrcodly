@@ -1844,6 +1844,7 @@
 			"verifyAndSave": "Verificar e Salvar",
 			"emailUpdated": "Endereço de e-mail atualizado com sucesso.",
 			"emailAddError": "Falha ao adicionar endereço de e-mail. Por favor, tente novamente.",
+			"emailTaken": "Este endereço de e-mail já está em uso.",
 			"emailNotFound": "Endereço de e-mail não encontrado. Por favor, tente novamente.",
 			"verificationError": "Código de verificação inválido. Por favor, tente novamente.",
 			"currentPassword": "Senha Atual",

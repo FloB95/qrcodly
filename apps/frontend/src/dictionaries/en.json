@@ -1844,6 +1844,7 @@
 			"verifyAndSave": "Verify & Save",
 			"emailUpdated": "Email address updated successfully.",
 			"emailAddError": "Failed to add email address. Please try again.",
+			"emailTaken": "This email address is already in use.",
 			"emailNotFound": "Email address not found. Please try again.",
 			"verificationError": "Invalid verification code. Please try again.",
 			"currentPassword": "Current Password",
