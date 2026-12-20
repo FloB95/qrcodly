@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback } from 'react';
 import { useUser, useReverification } from '@clerk/nextjs';
+import { isReverificationCancelledError } from '@clerk/nextjs/errors';
 import { PencilIcon, CameraIcon, EnvelopeIcon, CheckCircleIcon } from '@heroicons/react/24/outline';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
@@ -124,17 +125,23 @@ export function ProfileSection() {
 		}
 	};
 
+	const createEmailAddressWithReverification = useReverification(
+		useCallback(async (email: string) => user?.createEmailAddress({ email }), [user]),
+	);
+
 	const onEmailSubmit = async (data: EmailFormValues) => {
 		if (!user) return;
 
 		setIsLoading(true);
 		try {
-			const emailAddress = await user.createEmailAddress({ email: data.email });
+			const emailAddress = await createEmailAddressWithReverification(data.email);
+			if (!emailAddress) return;
 			await emailAddress.prepareVerification({ strategy: 'email_code' });
 			setPendingEmailId(emailAddress.id);
 			posthog.capture('email-change:verification-sent');
 			toast({ title: t('verificationCodeSent') });
 		} catch (error) {
+			if (isReverificationCancelledError(error)) return;
 			Sentry.captureException(error, {
 				tags: { action: 'email-change' },
 			});
@@ -187,6 +194,10 @@ export function ProfileSection() {
 		} finally {
 			setIsVerifying(false);
 		}
+	};
+
+	const keepOpenWhileBusy = (event: Event) => {
+		if (isLoading || isVerifying) event.preventDefault();
 	};
 
 	const handleImageClick = () => {
@@ -433,7 +444,7 @@ export function ProfileSection() {
 						setIsEditingEmail(open);
 					}}
 				>
-					<DialogContent>
+					<DialogContent onInteractOutside={keepOpenWhileBusy} onEscapeKeyDown={keepOpenWhileBusy}>
 						<DialogHeader>
 							<DialogTitle>{t('changeEmailTitle')}</DialogTitle>
 							<DialogDescription>

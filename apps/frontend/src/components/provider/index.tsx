@@ -8,7 +8,7 @@ import { ClerkProvider } from '@clerk/nextjs';
 import { signInPath, signUpPath, type SupportedLanguages } from '@/i18n/routing';
 import { getClerkLocalization } from '@/lib/clerk-localization';
 import { shadcn } from '@clerk/themes';
-import { authAppearance } from '@/lib/clerk-appearance';
+import { authAppearance, clerkDialogElements } from '@/lib/clerk-appearance';
 
 export default function Providers({
 	locale,
@@ -26,6 +26,7 @@ export default function Providers({
 			signUpUrl={signUpPath(locale)}
 			appearance={{
 				theme: shadcn,
+				elements: clerkDialogElements,
 				signIn: authAppearance,
 				signUp: authAppearance,
 			}}
