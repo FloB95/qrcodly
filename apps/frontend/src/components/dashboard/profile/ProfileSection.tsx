@@ -2,7 +2,7 @@
 
 import { useState, useRef, useCallback } from 'react';
 import { useUser, useReverification } from '@clerk/nextjs';
-import { isReverificationCancelledError } from '@clerk/nextjs/errors';
+import { isClerkAPIResponseError, isReverificationCancelledError } from '@clerk/nextjs/errors';
 import { PencilIcon, CameraIcon, EnvelopeIcon, CheckCircleIcon } from '@heroicons/react/24/outline';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
@@ -47,6 +47,13 @@ const emailSchema = z.object({
 
 type ProfileFormValues = z.infer<typeof profileSchema>;
 type EmailFormValues = z.infer<typeof emailSchema>;
+
+/** Clerk's answer when the new address already belongs to an account: wrong input, not a fault. */
+function isEmailTakenError(error: unknown) {
+	return (
+		isClerkAPIResponseError(error) && error.errors.some((e) => e.code === 'form_identifier_exists')
+	);
+}
 
 function ProfileSkeleton() {
 	return (
@@ -142,6 +149,10 @@ export function ProfileSection() {
 			toast({ title: t('verificationCodeSent') });
 		} catch (error) {
 			if (isReverificationCancelledError(error)) return;
+			if (isEmailTakenError(error)) {
+				emailForm.setError('email', { message: t('emailTaken') });
+				return;
+			}
 			Sentry.captureException(error, {
 				tags: { action: 'email-change' },
 			});

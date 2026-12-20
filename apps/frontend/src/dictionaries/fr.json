@@ -1848,6 +1848,7 @@
 			"verifyAndSave": "Vérifier et Enregistrer",
 			"emailUpdated": "Adresse email mise à jour avec succès.",
 			"emailAddError": "Échec de l'ajout de l'adresse email. Veuillez réessayer.",
+			"emailTaken": "Cette adresse e-mail est déjà utilisée.",
 			"emailNotFound": "Adresse email non trouvée. Veuillez réessayer.",
 			"verificationError": "Code de vérification invalide. Veuillez réessayer.",
 			"currentPassword": "Mot de Passe Actuel",
