@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { TableCell, TableRow } from '@/components/ui/table';
+import { ResizableTableCell } from '../column-widths';
 import { Button } from '@/components/ui/button';
 import { EllipsisVerticalIcon, QrCodeIcon } from '@heroicons/react/24/outline';
 import { useTranslations } from 'next-intl';
@@ -78,36 +79,39 @@ export const TagListItem = ({ tag }: TagListItemProps) => {
 		<>
 			<TableRow>
 				{/* Color */}
-				<TableCell className="w-[60px] py-2">
+				<ResizableTableCell column="color" className="py-2">
 					<div className="size-6 rounded-full border" style={{ backgroundColor: tag.color }} />
-				</TableCell>
+				</ResizableTableCell>
 
 				{/* Name */}
-				<TableCell className="py-2">
+				<ResizableTableCell column="name" className="py-2">
 					<span className="text-sm font-medium">{tag.name}</span>
-				</TableCell>
+				</ResizableTableCell>
 
 				{/* Usage */}
-				<TableCell className="py-2">
+				<ResizableTableCell column="usage" className="py-2">
 					{(tag.qrCodeCount ?? 0) > 0 ? (
 						<div className="flex items-center gap-1.5 text-sm text-muted-foreground">
 							<QrCodeIcon className="size-4 shrink-0" />
-							<span>
+							<span className="truncate">
 								{tag.qrCodeCount} {t('table.qrCodes')}
 							</span>
 						</div>
 					) : (
 						<span className="text-sm text-muted-foreground">—</span>
 					)}
-				</TableCell>
+				</ResizableTableCell>
 
 				{/* Created Date */}
-				<TableCell className="hidden md:table-cell py-2 text-sm text-muted-foreground">
+				<ResizableTableCell
+					column="created"
+					className="hidden md:table-cell py-2 text-sm text-muted-foreground"
+				>
 					{formatDate(tag.createdAt)}
-				</TableCell>
+				</ResizableTableCell>
 
 				{/* Actions */}
-				<TableCell className="w-[60px] py-2 px-2 sticky right-0 sticky-action-cell">
+				<TableCell className="py-2 px-2 text-right sticky right-0 sticky-action-cell">
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
 							<Button variant="ghost" className="h-8 w-8 p-0">

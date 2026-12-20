@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { TQrCodeWithRelationsResponseDto, TTagResponseDto } from '@shared/schemas';
-import { ApiError, blobToDataUrl, QrcodlyApi } from '../lib/api-client';
-import { getAutoPlaceSizeMm, placePngInActiveDocument, PRINT_QR_PX } from '../lib/indesign';
+import { ApiError, QrcodlyApi } from '../lib/api-client';
+import { getAutoPlaceSizeMm, placePdfInActiveDocument } from '../lib/indesign';
 import { BrandHeader } from '../components/Logo';
 import { Button } from '../components/Button';
 import { QrPreview } from '../components/QrPreview';
@@ -110,14 +110,13 @@ export function ListScreen({ apiKey, onSignOut, onCreate }: Props) {
 		setInsertingId(qr.id);
 		setError(null);
 		try {
-			const blob = await api.renderQrPng({
+			const pdf = await api.renderQr({
 				config: qr.config,
 				data: qr.qrCodeData,
-				sizePx: PRINT_QR_PX,
+				format: 'pdf',
 				printSizeMm: getAutoPlaceSizeMm(),
 			});
-			const dataUrl = await blobToDataUrl(blob);
-			await placePngInActiveDocument(dataUrl, qr.name ?? qr.id);
+			await placePdfInActiveDocument(pdf, qr.name ?? qr.id);
 		} catch (err) {
 			setError(err instanceof Error ? err.message : 'Insert failed');
 		} finally {

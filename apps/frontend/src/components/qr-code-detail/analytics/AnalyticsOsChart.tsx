@@ -31,7 +31,7 @@ export const AnalyticsOsChart = ({ data }: AnalyticsOsChartProps) => {
 			</CardHeader>
 			<CardContent>
 				{data.length === 0 ? (
-					<p className="text-muted-foreground text-sm">{t('analytics.noData')}</p>
+					<p className="text-muted-foreground text-sm">{t('analytics.noDataInRange')}</p>
 				) : (
 					<div className="space-y-4">
 						{sorted.map((item, index) => {

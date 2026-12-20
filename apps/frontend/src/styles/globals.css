@@ -245,6 +245,12 @@
 	z-index: 100;
 }
 
+/* A Clerk dialog over one of ours (identity check before a sensitive change): ours steps aside */
+body:has(.cl-modalBackdrop) [data-slot='dialog-overlay'],
+body:has(.cl-modalBackdrop) [data-slot='dialog-content'] {
+	visibility: hidden;
+}
+
 /* Dynamic Badge Attention Animation */
 @keyframes badge-attention {
 	0%,

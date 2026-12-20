@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { TableCell, TableRow } from '@/components/ui/table';
+import { ResizableTableCell } from '../column-widths';
 import { Badge } from '@/components/ui/badge';
 import { CustomDomainListItemActions } from './CustomDomainListItemActions';
 import { useCustomDomainMutations } from './hooks/useCustomDomainMutations';
@@ -107,7 +108,7 @@ export function CustomDomainListItem({ domain }: CustomDomainListItemProps) {
 				isDisabled && 'opacity-50',
 			)}
 		>
-			<TableCell className="font-medium">
+			<ResizableTableCell column="domain" className="font-medium whitespace-normal">
 				<div className="flex flex-col gap-1">
 					<div className="flex items-center gap-2">
 						<span className={cn(isDisabled && 'text-muted-foreground')}>{domain.domain}</span>
@@ -136,22 +137,22 @@ export function CustomDomainListItem({ domain }: CustomDomainListItemProps) {
 						</div>
 					)}
 				</div>
-			</TableCell>
-			<TableCell>
+			</ResizableTableCell>
+			<ResizableTableCell column="dnsStatus">
 				{isDisabled ? (
 					<span className="text-xs text-muted-foreground">—</span>
 				) : (
 					<div className="flex items-center gap-1">
-						<StatusIcon className={cn('h-4 w-4', statusInfo.color)} />
-						<span className="text-xs">
+						<StatusIcon className={cn('h-4 w-4 shrink-0', statusInfo.color)} />
+						<span className="truncate text-xs">
 							{statusInfo.label === 'dnsPartial' && 'count' in statusInfo
 								? t('verificationStatus.dnsPartial', { count: statusInfo.count! })
 								: t(`verificationStatus.${statusInfo.label}`)}
 						</span>
 					</div>
 				)}
-			</TableCell>
-			<TableCell>
+			</ResizableTableCell>
+			<ResizableTableCell column="status">
 				{isDisabled ? (
 					<Badge variant="secondary" className="text-muted-foreground">
 						{t('badge.disabled')}
@@ -163,8 +164,10 @@ export function CustomDomainListItem({ domain }: CustomDomainListItemProps) {
 							: t(`badge.${statusInfo.badge}`)}
 					</Badge>
 				)}
-			</TableCell>
-			<TableCell className="text-muted-foreground">{formattedDate}</TableCell>
+			</ResizableTableCell>
+			<ResizableTableCell column="createdAt" className="text-muted-foreground">
+				{formattedDate}
+			</ResizableTableCell>
 			<TableCell className="px-2 sticky right-0 sticky-action-cell">
 				{/* A disabled domain still needs its menu: deleting it is the one way out of an
 				    over-limit state, and hiding the menu left the row with no action at all. */}

@@ -43,6 +43,7 @@ import * as Sentry from '@sentry/nextjs';
 import type { ApiError } from '@/lib/api/ApiError';
 import type { TRowSelection } from '@/hooks/use-row-selection';
 import { SelectRowCheckbox } from '../table-selection';
+import { ResizableTableCell } from '../column-widths';
 
 interface ShortUrlListItemProps {
 	shortUrl: TShortUrlWithCustomDomainResponseDto;
@@ -217,21 +218,25 @@ export function ShortUrlListItem({ shortUrl, selection }: ShortUrlListItemProps)
 					data-state={selection?.selected.has(shortUrl.shortCode) ? 'selected' : undefined}
 					className={shortUrl.isActive === false ? 'opacity-60' : ''}
 				>
-					<TableCell className="w-[40px] py-2 pr-0">
+					<TableCell className="w-[40px] min-w-[40px] max-w-[40px] py-2 pr-0">
 						{selection && <SelectRowCheckbox id={shortUrl.shortCode} selection={selection} />}
 					</TableCell>
 					{/* Name */}
 					<ShortUrlNameCell shortUrl={shortUrl} onEditName={() => setNameDialogOpen(true)} />
 
 					{/* Content (Short URL + Destination) */}
-					<TableCell className="hidden md:table-cell py-2 max-w-[300px]">
+					<ResizableTableCell
+						column="content"
+						autoMaxWidth={300}
+						className="hidden md:table-cell py-2"
+					>
 						<div className="truncate text-sm text-foreground">
 							<ShortUrlDisplay shortUrl={shortUrl} destinationUrl={shortUrl.destinationUrl} />
 						</div>
-					</TableCell>
+					</ResizableTableCell>
 
 					{/* Status */}
-					<TableCell className="py-2">
+					<ResizableTableCell column="status" className="py-2">
 						{isBlocked ? (
 							<Tooltip>
 								<TooltipTrigger asChild>
@@ -248,10 +253,10 @@ export function ShortUrlListItem({ shortUrl, selection }: ShortUrlListItemProps)
 								{shortUrl.isActive ? t('status.active') : t('status.inactive')}
 							</Badge>
 						)}
-					</TableCell>
+					</ResizableTableCell>
 
 					{/* Views */}
-					<TableCell className="hidden sm:table-cell py-2">
+					<ResizableTableCell column="views" className="hidden sm:table-cell py-2">
 						{viewsLoading ? (
 							<div className="flex items-center gap-1 text-sm">
 								<EyeIcon className="size-3.5 text-muted-foreground" />
@@ -272,16 +277,19 @@ export function ShortUrlListItem({ shortUrl, selection }: ShortUrlListItemProps)
 								</Tooltip>
 							)
 						)}
-					</TableCell>
+					</ResizableTableCell>
 
 					{/* Created */}
-					<TableCell className="hidden lg:table-cell py-2 text-sm text-muted-foreground">
+					<ResizableTableCell
+						column="created"
+						className="hidden lg:table-cell py-2 text-sm text-muted-foreground"
+					>
 						{formatDate(shortUrl.createdAt)}
-					</TableCell>
+					</ResizableTableCell>
 
 					{/* Actions */}
 					<TableCell
-						className="w-[60px] py-2 px-2 sticky right-0 sticky-action-cell"
+						className="py-2 px-2 text-right sticky right-0 sticky-action-cell"
 						onContextMenu={stopContextMenu}
 					>
 						<DropdownMenu>

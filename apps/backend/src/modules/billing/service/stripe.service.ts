@@ -148,7 +148,7 @@ export class StripeService {
 				success_url: params.successUrl,
 				cancel_url: params.cancelUrl,
 				metadata,
-				locale: (params.locale as Stripe.Checkout.SessionCreateParams.Locale) || 'auto',
+				locale: params.locale || 'auto',
 				billing_address_collection: 'auto',
 				subscription_data: { metadata },
 			}),
@@ -451,7 +451,7 @@ export class StripeService {
 		return trackExternal('stripe', 'billingPortal.sessions.create', () =>
 			this.stripe.billingPortal.sessions.create({
 				customer: stripeCustomerId,
-				locale: (locale as Stripe.BillingPortal.SessionCreateParams.Locale) || 'auto',
+				locale: locale || 'auto',
 			}),
 		);
 	}

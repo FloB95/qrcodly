@@ -68,7 +68,7 @@ export const AnalyticsDeviceChart = ({ data }: AnalyticsDeviceChartProps) => {
 			</CardHeader>
 			<CardContent>
 				{data.length === 0 ? (
-					<p className="text-muted-foreground text-sm">{t('analytics.noData')}</p>
+					<p className="text-muted-foreground text-sm">{t('analytics.noDataInRange')}</p>
 				) : (
 					<div className="flex flex-col items-center">
 						<div className="relative">

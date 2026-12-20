@@ -209,12 +209,17 @@ export default async function MediaPage({ params }: Params) {
 			>
 				<div className="absolute top-[400px] right-24 left-24 rounded-[22px] border border-stone-200 bg-white p-6 shadow-[0_40px_90px_-50px_rgba(15,23,42,0.55)]">
 					<AnalyticsSummaryCards
+						period={{
+							range: '30d',
+							pageviews: 5240,
+							visitors: 3668,
+							previousPageviews: 4610,
+							previousVisitors: 3390,
+							topCountry: { label: region.of('DE') ?? 'DE', share: 42 },
+							topDevice: { label: 'Mobile', share: 64 },
+						}}
 						totalScans={12480}
 						totalVisitors={8736}
-						scansLast7Days={1284}
-						visitorsLast7Days={902}
-						topCountry={{ label: region.of('DE') ?? 'DE', share: 42 }}
-						topDevice={{ label: 'Mobile', share: 64 }}
 					/>
 					<div className="grid grid-cols-[1.7fr_1fr] gap-5">
 						<AnalyticsTimeChart data={daily} locale={locale} />

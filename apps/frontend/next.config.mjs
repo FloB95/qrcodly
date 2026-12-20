@@ -87,6 +87,10 @@ const config = {
 				source: '/__clerk-js/:path*',
 				destination: 'https://cdn.jsdelivr.net/npm/@clerk/clerk-js@6/:path*',
 			},
+			{
+				source: '/__clerk-ui/:path*',
+				destination: 'https://cdn.jsdelivr.net/npm/@clerk/ui@1/:path*',
+			},
 		];
 	},
 	images: {

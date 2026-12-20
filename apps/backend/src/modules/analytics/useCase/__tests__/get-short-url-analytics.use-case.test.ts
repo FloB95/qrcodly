@@ -17,18 +17,29 @@ describe('GetShortUrlAnalyticsUseCase', () => {
 	});
 
 	it('asks Umami for the scan path of the short URL with details for Pro', async () => {
-		await expect(useCase.execute('abc12', PlanName.PRO)).resolves.toBe(analytics);
+		await expect(useCase.execute('abc12', PlanName.PRO, '30d')).resolves.toBe(analytics);
 
 		expect(umami.getAnalyticsForEndpoint).toHaveBeenCalledWith('/u/abc12', {
 			includeDetails: true,
+			range: '30d',
 		});
 	});
 
 	it('leaves the details out for Free', async () => {
-		await useCase.execute('abc12', PlanName.FREE);
+		await useCase.execute('abc12', PlanName.FREE, '30d');
 
 		expect(umami.getAnalyticsForEndpoint).toHaveBeenCalledWith('/u/abc12', {
 			includeDetails: false,
+			range: '30d',
+		});
+	});
+
+	it('passes the requested range on', async () => {
+		await useCase.execute('abc12', PlanName.PRO, '12m');
+
+		expect(umami.getAnalyticsForEndpoint).toHaveBeenCalledWith('/u/abc12', {
+			includeDetails: true,
+			range: '12m',
 		});
 	});
 });

@@ -34,6 +34,7 @@ import { QrCodePreviewCell } from './QrCodePreviewCell';
 import { QrCodeNameCell } from './QrCodeNameCell';
 import { QrCodeDialogs } from './QrCodeDialogs';
 import { SelectRowCheckbox } from '../table-selection';
+import { ResizableTableCell } from '../column-widths';
 import type { TRowSelection } from '@/hooks/use-row-selection';
 
 const contextMenuComponents: MenuComponents = {
@@ -145,7 +146,7 @@ export const QrCodeListItem = ({
 						qr.shortUrl?.isActive === false && 'opacity-60',
 					)}
 				>
-					<TableCell className="w-[40px] py-2 pr-0">
+					<TableCell className="w-[40px] min-w-[40px] max-w-[40px] py-2 pr-0">
 						{selection && <SelectRowCheckbox id={qr.id} selection={selection} />}
 					</TableCell>
 					<QrCodePreviewCell qr={qr} />
@@ -159,16 +160,20 @@ export const QrCodeListItem = ({
 
 					{/* Content */}
 					{visibility.content && (
-						<TableCell className="hidden lg:table-cell py-2 max-w-[250px]">
+						<ResizableTableCell
+							column="content"
+							autoMaxWidth={250}
+							className="hidden lg:table-cell py-2"
+						>
 							<div className="truncate text-sm text-foreground">
 								<RenderContent qr={qr} />
 							</div>
-						</TableCell>
+						</ResizableTableCell>
 					)}
 
 					{/* Status Badge */}
 					{visibility.status && (
-						<TableCell className="py-2">
+						<ResizableTableCell column="status" className="py-2">
 							{qr.shortUrl && (
 								<Tooltip>
 									<TooltipTrigger asChild>
@@ -198,26 +203,29 @@ export const QrCodeListItem = ({
 									</TooltipContent>
 								</Tooltip>
 							)}
-						</TableCell>
+						</ResizableTableCell>
 					)}
 
 					{/* Scans */}
 					{visibility.scans && (
-						<TableCell className="py-2">
+						<ResizableTableCell column="scans" className="py-2">
 							{qr.shortUrl && <ViewComponent shortUrl={qr.shortUrl} qrCodeId={qr.id} />}
-						</TableCell>
+						</ResizableTableCell>
 					)}
 
 					{/* Created Date */}
 					{visibility.created && (
-						<TableCell className="hidden md:table-cell py-2 text-sm text-muted-foreground">
+						<ResizableTableCell
+							column="created"
+							className="hidden md:table-cell py-2 text-sm text-muted-foreground"
+						>
 							{formatDate(qr.createdAt)}
-						</TableCell>
+						</ResizableTableCell>
 					)}
 
 					{/* Actions */}
 					<TableCell
-						className="w-[60px] py-2 px-2 sticky right-0 sticky-action-cell"
+						className="py-2 px-2 text-right sticky right-0 sticky-action-cell"
 						onContextMenu={stopContextMenu}
 					>
 						<QrCodeListItemActions isDeleting={isDeleting} {...menuItemProps} />

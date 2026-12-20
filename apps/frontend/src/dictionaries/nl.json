@@ -196,6 +196,7 @@
 		"dynamicDescription": "Dynamische QR-codes kunnen na creatie bewerkt worden, tracken elke scan en bieden gedetailleerde statistieken – zonder de code opnieuw te hoeven afdrukken.",
 		"dynamicBadgeTooltip": "Maakt het mogelijk om de inhoud later te wijzigen zonder nieuwe QR-code. <i>Hover voor meer info</i>",
 		"copyFailed": "Kon niet naar klembord kopiëren. Kopieer het handmatig.",
+		"resizeColumn": "Sleep om de kolombreedte te wijzigen, dubbelklik om te herstellen",
 		"showMore": "Meer tonen",
 		"showLess": "Minder tonen",
 		"apiKeyRequired": "API-sleutel vereist"
@@ -281,6 +282,19 @@
 	"analytics": {
 		"totalViews": "Totaal scans",
 		"totalClicks": "Totaal klikken",
+		"title": "Statistieken",
+		"allTime": "Totaal: {count}",
+		"previousPeriod": "Vorige periode: {count}",
+		"changeNew": "Nieuw",
+		"noDataInRange": "Geen gegevens in deze periode",
+		"range": {
+			"label": "Periode",
+			"7d": "Laatste 7 dagen",
+			"30d": "Laatste 30 dagen",
+			"90d": "Laatste 90 dagen",
+			"12m": "Laatste 12 maanden",
+			"all": "Hele periode"
+		},
 		"scansUnit": "Scans",
 		"clicksUnit": "Klikken",
 		"viewDetailedAnalytics": "Bekijk gedetailleerde analyses",
@@ -316,7 +330,8 @@
 			"osUsage": "Gebruikte besturingssystemen",
 			"countryDistribution": "Distributie per land",
 			"activityOverTime": "Activiteit in de tijd",
-			"activityOverTimeDescription": "Laatste 30 dagen"
+			"activityPerDay": "Per dag",
+			"activityPerMonth": "Per maand"
 		}
 	},
 	"header": {

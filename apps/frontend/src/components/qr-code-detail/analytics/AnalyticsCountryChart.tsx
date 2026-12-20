@@ -54,7 +54,7 @@ export const AnalyticsCountryChart = ({ data }: AnalyticsCountryChartProps) => {
 			</CardHeader>
 			<CardContent className="flex-1 flex flex-col min-h-0">
 				{data.length === 0 ? (
-					<p className="text-muted-foreground text-sm">{t('analytics.noData')}</p>
+					<p className="text-muted-foreground text-sm">{t('analytics.noDataInRange')}</p>
 				) : (
 					<>
 						<WorldMap data={sorted.filter((item) => item.code.trim() !== '')} />

@@ -1,13 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { TableCell } from '@/components/ui/table';
 import { DynamicQrCode } from '@/components/qr-generator/DynamicQrCode';
 import type { TQrCodeWithRelationsResponseDto } from '@shared/schemas';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
+import { ResizableTableCell } from '../column-widths';
 
 export const QrCodePreviewCell = ({ qr }: { qr: TQrCodeWithRelationsResponseDto }) => {
 	return (
-		<TableCell className="w-[72px] py-2 pr-2">
+		<ResizableTableCell column="preview" className="py-2 pr-2">
 			<HoverCard openDelay={200} closeDelay={100}>
 				<HoverCardTrigger asChild>
 					<Link href={`/dashboard/qr-codes/${qr.id}`} className="flex items-center gap-2">
@@ -45,6 +45,6 @@ export const QrCodePreviewCell = ({ qr }: { qr: TQrCodeWithRelationsResponseDto 
 					</Link>
 				</HoverCardContent>
 			</HoverCard>
-		</TableCell>
+		</ResizableTableCell>
 	);
 };

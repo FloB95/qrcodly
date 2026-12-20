@@ -37,12 +37,15 @@ import { ShortUrlListItem } from './ShortUrlListItem';
 import { useRowSelection, type TRowSelection } from '@/hooks/use-row-selection';
 import { urlShortenerQueryKeys } from '@/lib/api/url-shortener';
 import { BulkActionBar, BulkDeleteButton, SelectPageCheckbox } from '../table-selection';
+import { ResizableTableHead, useColumnWidths, type TColumnWidths } from '../column-widths';
 import { CreateShortUrlDialog } from './CreateShortUrlDialog';
 
 const ShortUrlTableHeader = ({
+	columns,
 	pageIds = [],
 	selection,
 }: {
+	columns: TColumnWidths;
 	pageIds?: string[];
 	selection?: TRowSelection;
 }) => {
@@ -50,15 +53,30 @@ const ShortUrlTableHeader = ({
 	return (
 		<TableHeader className="bg-muted sticky top-0 z-10">
 			<TableRow>
-				<TableHead className="w-[40px] pr-0">
+				<TableHead className="w-[40px] min-w-[40px] max-w-[40px] pr-0">
 					{selection && <SelectPageCheckbox ids={pageIds} selection={selection} />}
 				</TableHead>
-				<TableHead>{t('name')}</TableHead>
-				<TableHead className="hidden md:table-cell">{t('content')}</TableHead>
-				<TableHead>{t('status')}</TableHead>
-				<TableHead className="hidden sm:table-cell">{t('views')}</TableHead>
-				<TableHead className="hidden lg:table-cell">{t('created')}</TableHead>
-				<TableHead className="w-[60px] sticky right-0 bg-muted z-20 px-2" />
+				<ResizableTableHead column="name" columns={columns} autoMaxWidth={280}>
+					{t('name')}
+				</ResizableTableHead>
+				<ResizableTableHead
+					column="content"
+					columns={columns}
+					autoMaxWidth={300}
+					className="hidden md:table-cell"
+				>
+					{t('content')}
+				</ResizableTableHead>
+				<ResizableTableHead column="status" columns={columns}>
+					{t('status')}
+				</ResizableTableHead>
+				<ResizableTableHead column="views" columns={columns} className="hidden sm:table-cell">
+					{t('views')}
+				</ResizableTableHead>
+				<ResizableTableHead column="created" columns={columns} className="hidden lg:table-cell">
+					{t('created')}
+				</ResizableTableHead>
+				<TableHead className="w-[var(--col-rest,60px)] min-w-[60px] sticky right-0 bg-muted z-20 px-2" />
 			</TableRow>
 		</TableHeader>
 	);
@@ -104,6 +122,7 @@ export function ShortUrlList() {
 	const currentLimit = 10;
 	const selection = useRowSelection();
 	const { clear: clearSelection } = selection;
+	const columns = useColumnWidths('qrcodly:short-url-table-column-widths');
 
 	// a selection only makes sense for the list it was made in
 	useEffect(() => clearSelection(), [filters, clearSelection]);
@@ -142,8 +161,8 @@ export function ShortUrlList() {
 	if (isLoading) {
 		return (
 			<div className="overflow-hidden rounded-lg border">
-				<Table>
-					<ShortUrlTableHeader />
+				<Table style={columns.tableStyle}>
+					<ShortUrlTableHeader columns={columns} />
 					<TableBody>
 						{Array.from({ length: 5 }).map((_, idx) => (
 							<SkeletonRow key={idx} />
@@ -227,8 +246,9 @@ export function ShortUrlList() {
 			<div className={cn('relative')}>
 				{isRefetching && <TableLoader />}
 				<div className="overflow-hidden rounded-lg border">
-					<Table>
+					<Table style={columns.tableStyle}>
 						<ShortUrlTableHeader
+							columns={columns}
 							pageIds={shortUrls.data.map((su) => su.shortCode)}
 							selection={selection}
 						/>

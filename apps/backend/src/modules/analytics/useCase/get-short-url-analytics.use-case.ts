@@ -1,6 +1,6 @@
 import { IBaseUseCase } from '@/core/interface/base-use-case.interface';
 import { inject, injectable } from 'tsyringe';
-import { type TAnalyticsResponseDto } from '@shared/schemas';
+import { type TAnalyticsRange, type TAnalyticsResponseDto } from '@shared/schemas';
 import { PlanName } from '@/core/config/plan.config';
 import { UmamiAnalyticsService } from '../service/umami-analytics.service';
 
@@ -11,9 +11,14 @@ export class GetShortUrlAnalyticsUseCase implements IBaseUseCase {
 	) {}
 
 	/** Every plan gets the headline figures; breakdowns and time series are Pro only. */
-	async execute(shortCode: string, plan: PlanName): Promise<TAnalyticsResponseDto> {
+	async execute(
+		shortCode: string,
+		plan: PlanName,
+		range?: TAnalyticsRange,
+	): Promise<TAnalyticsResponseDto> {
 		return this.umamiAnalyticsService.getAnalyticsForEndpoint(`/u/${shortCode}`, {
 			includeDetails: plan === PlanName.PRO,
+			range,
 		});
 	}
 }

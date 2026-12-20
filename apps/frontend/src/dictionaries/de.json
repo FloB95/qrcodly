@@ -196,6 +196,7 @@
 		"dynamicDescription": "Dynamische QR Codes können nach der Erstellung bearbeitet werden, tracken jeden Scan und liefern detaillierte Statistiken – ohne den Code neu drucken zu müssen.",
 		"dynamicBadgeTooltip": "Ermöglicht das spätere Ändern der Inhalte ohne neuen QR Code. <i>Hover für mehr Infos</i>",
 		"copyFailed": "Kopieren in die Zwischenablage fehlgeschlagen. Bitte manuell kopieren.",
+		"resizeColumn": "Spaltenbreite ziehen, Doppelklick setzt zurück",
 		"showMore": "Mehr anzeigen",
 		"showLess": "Weniger anzeigen",
 		"apiKeyRequired": "API-Key erforderlich"
@@ -281,6 +282,19 @@
 	"analytics": {
 		"totalViews": "Scans gesamt",
 		"totalClicks": "Aufrufe gesamt",
+		"title": "Statistik",
+		"allTime": "Gesamt: {count}",
+		"previousPeriod": "Vorheriger Zeitraum: {count}",
+		"changeNew": "Neu",
+		"noDataInRange": "Keine Daten in diesem Zeitraum",
+		"range": {
+			"label": "Zeitraum",
+			"7d": "Letzte 7 Tage",
+			"30d": "Letzte 30 Tage",
+			"90d": "Letzte 90 Tage",
+			"12m": "Letzte 12 Monate",
+			"all": "Gesamter Zeitraum"
+		},
 		"scansUnit": "Scans",
 		"clicksUnit": "Aufrufe",
 		"viewDetailedAnalytics": "Detaillierte Analysen anzeigen",
@@ -316,7 +330,8 @@
 			"osUsage": "Verwendete Betriebssysteme",
 			"countryDistribution": "Länderübersicht",
 			"activityOverTime": "Aktivität im Zeitverlauf",
-			"activityOverTimeDescription": "Die letzten 30 Tage"
+			"activityPerDay": "Pro Tag",
+			"activityPerMonth": "Pro Monat"
 		}
 	},
 	"header": {

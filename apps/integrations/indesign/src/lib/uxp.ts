@@ -111,21 +111,7 @@ export async function clearApiKey(): Promise<void> {
 	await uxp.storage.secureStorage.removeItem('qrcodly.apiKey');
 }
 
-function base64ToBytes(b64: string): Uint8Array {
-	const binary = atob(b64);
-	const bytes = new Uint8Array(binary.length);
-	for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-	return bytes;
-}
-
-export async function writeTempPngFromDataUrl(
-	filename: string,
-	pngDataUrl: string,
-): Promise<string> {
-	const match = pngDataUrl.match(/^data:[^;]+;base64,(.+)$/);
-	if (!match) throw new Error('invalid PNG data URL');
-	const bytes = base64ToBytes(match[1]);
-
+export async function writeTempFile(filename: string, bytes: Uint8Array): Promise<string> {
 	const uxp = getUxp();
 	if (!uxp) throw new Error('UXP storage not available');
 	const folder = await uxp.storage.localFileSystem.getTemporaryFolder();

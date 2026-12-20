@@ -23,6 +23,8 @@ interface AnalyticsTimeChartProps {
 	data: TimeChartDataPoint[];
 	locale: string;
 	variant?: 'scan' | 'click';
+	/** True when each point is a month (`YYYY-MM`) instead of a day (`YYYY-MM-DD`) */
+	monthly?: boolean;
 }
 
 const chartConfig = {
@@ -36,7 +38,12 @@ const chartConfig = {
 	},
 } satisfies ChartConfig;
 
-export const AnalyticsTimeChart = ({ data, locale, variant = 'scan' }: AnalyticsTimeChartProps) => {
+export const AnalyticsTimeChart = ({
+	data,
+	locale,
+	variant = 'scan',
+	monthly = false,
+}: AnalyticsTimeChartProps) => {
 	const id = useId();
 	const fillScansId = `fillScans-${id.replace(/:/g, '')}`;
 	const fillVisitorsId = `fillVisitors-${id.replace(/:/g, '')}`;
@@ -55,21 +62,27 @@ export const AnalyticsTimeChart = ({ data, locale, variant = 'scan' }: Analytics
 		},
 	} satisfies ChartConfig;
 
-	const formatDate = (dateStr: string) => {
-		const date = new Date(dateStr);
-		return date.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
+	const formatDate = (key: string) => {
+		const [year, month, day] = key.split('-').map(Number);
+		const date = new Date(year!, month! - 1, day ?? 1);
+		return date.toLocaleDateString(
+			locale,
+			monthly ? { month: 'short', year: 'numeric' } : { month: 'short', day: 'numeric' },
+		);
 	};
 
 	return (
 		<Card>
 			<CardHeader>
 				<CardTitle>{t('chart.title.activityOverTime')}</CardTitle>
-				<CardDescription>{t('chart.title.activityOverTimeDescription')}</CardDescription>
+				<CardDescription>
+					{monthly ? t('chart.title.activityPerMonth') : t('chart.title.activityPerDay')}
+				</CardDescription>
 			</CardHeader>
 			<CardContent>
 				{data.length === 0 ? (
 					<div className="flex items-center justify-center h-[250px] sm:h-[300px] text-muted-foreground text-sm">
-						{t('analytics.noData')}
+						{t('analytics.noDataInRange')}
 					</div>
 				) : (
 					<ChartContainer
