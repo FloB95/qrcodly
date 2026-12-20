@@ -416,7 +416,7 @@ export class QrCodeController extends AbstractController {
 			tags: ['QR Codes'],
 			summary: 'Render a QR code to an image buffer',
 			description:
-				'Returns a fully rendered QR code in PNG, WebP, JPEG or SVG. Supports ETag-based caching. Intended for third-party clients (design plugins) that cannot render complex QR-styling output themselves.',
+				'Returns a fully rendered QR code in PNG, WebP, JPEG, SVG or PDF. PDF is vector, sized to `printSizeMm` when given (otherwise one point per `sizePx`), and meant for print layouts: pure black is written as black ink alone (CMYK 0/0/0/100), every other color stays RGB. Supports ETag-based caching. Intended for third-party clients (design plugins) that cannot render complex QR-styling output themselves.',
 			operationId: 'qr-code/render',
 		},
 		config: {

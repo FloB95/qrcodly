@@ -72,6 +72,16 @@ export class QrCodeLogoService {
 		}
 		return { dataUrl: normalized, ...size };
 	}
+
+	/**
+	 * The logo with its transparent parts filled white, for print files of a code on white: nothing
+	 * looks different there, and a file without transparency passes every print standard.
+	 */
+	async onWhite(logo: TQrCodeLogo): Promise<TQrCodeLogo> {
+		const png = Buffer.from(parseDataUrl(logo.dataUrl)?.payload ?? '', 'base64');
+		const opaque = await sharp(png).flatten({ background: '#ffffff' }).png().toBuffer();
+		return { ...logo, dataUrl: toPngDataUrl(opaque) };
+	}
 }
 
 const RASTER_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
