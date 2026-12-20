@@ -21,7 +21,7 @@ allowBuilds:
 
 catalog:
   zod: 4.6.7
-  '@sentry/node': 10.78.0
+  '@sentry/node': 10.78.1
   dotenv: 17.4.2
   react: '^19.2.1'
   react-dom: '^19.2.1'
@@ -86,3 +86,4 @@ overrides:
   '@scalar/json-magic>undici': '^7.30.3'
   'd3-color': '^3.1.0'
   'ws@>=8.0.0 <8.23.0': '^8.23.1'
+  'tar@<8.0.2': '^8.0.2'
