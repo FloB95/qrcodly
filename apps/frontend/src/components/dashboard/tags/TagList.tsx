@@ -26,6 +26,7 @@ import {
 } from '@/components/ui/empty';
 import { TagIcon, MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { TagListItem, SkeletonTagListItem } from './TagListItem';
+import { ResizableTableHead, useColumnWidths } from '../column-widths';
 import { TableLoader } from '@/components/ui/table-loader';
 import { TagCreateDialog } from './TagCreateDialog';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
@@ -40,6 +41,7 @@ export const TagList = () => {
 	const [currentPage, setCurrentPage] = useState(pageParam);
 	const [currentLimit] = useState(10);
 	const [searchValue, setSearchValue] = useState('');
+	const columns = useColumnWidths('qrcodly:tag-table-column-widths');
 	const [debouncedSearch] = useDebouncedValue(searchValue, 400);
 
 	useEffect(() => {
@@ -90,11 +92,19 @@ export const TagList = () => {
 	const renderTableHeader = () => (
 		<TableHeader className="bg-muted sticky top-0 z-10">
 			<TableRow>
-				<TableHead className="w-[60px]">{t('table.color')}</TableHead>
-				<TableHead>{t('table.name')}</TableHead>
-				<TableHead>{t('table.usage')}</TableHead>
-				<TableHead className="hidden md:table-cell">{t('table.created')}</TableHead>
-				<TableHead className="w-[60px] sticky right-0 bg-muted z-20 px-2" />
+				<ResizableTableHead column="color" columns={columns} className="w-[60px]">
+					{t('table.color')}
+				</ResizableTableHead>
+				<ResizableTableHead column="name" columns={columns}>
+					{t('table.name')}
+				</ResizableTableHead>
+				<ResizableTableHead column="usage" columns={columns}>
+					{t('table.usage')}
+				</ResizableTableHead>
+				<ResizableTableHead column="created" columns={columns} className="hidden md:table-cell">
+					{t('table.created')}
+				</ResizableTableHead>
+				<TableHead className="w-[var(--col-rest,60px)] min-w-[60px] sticky right-0 bg-muted z-20 px-2" />
 			</TableRow>
 		</TableHeader>
 	);
@@ -102,7 +112,7 @@ export const TagList = () => {
 	if (isLoading || !tags) {
 		return (
 			<div className="overflow-hidden rounded-lg border">
-				<Table>
+				<Table style={columns.tableStyle}>
 					{renderTableHeader()}
 					<TableBody>
 						{Array.from({ length: 5 }).map((_, idx) => (
@@ -170,7 +180,7 @@ export const TagList = () => {
 			<div className={cn('relative')}>
 				{isRefetching && <TableLoader />}
 				<div className="overflow-hidden rounded-lg border">
-					<Table>
+					<Table style={columns.tableStyle}>
 						{renderTableHeader()}
 						<TableBody
 							className={cn(

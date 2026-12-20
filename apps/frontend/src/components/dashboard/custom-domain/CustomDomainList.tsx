@@ -28,12 +28,14 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { getSystemDomain } from '@/lib/utils';
 import { useHasProPlan } from '@/hooks/useHasProPlan';
 import { DomainSlotsSummary } from './DomainSlotsSummary';
+import { ResizableTableHead, useColumnWidths } from '../column-widths';
 
 const ITEMS_PER_PAGE = 10;
 
 export function CustomDomainList() {
 	const t = useTranslations('settings.domains');
 	const { hasProPlan } = useHasProPlan();
+	const columns = useColumnWidths('qrcodly:custom-domain-table-column-widths');
 	const searchParams = useSearchParams();
 	const router = useRouter();
 	const pathname = usePathname();
@@ -106,14 +108,22 @@ export function CustomDomainList() {
 			<div className={cn('relative')}>
 				{isRefetching && <TableLoader />}
 				<div className="overflow-hidden rounded-lg border">
-					<Table>
+					<Table style={columns.tableStyle}>
 						<TableHeader className="bg-muted sticky top-0 z-10">
 							<TableRow>
-								<TableHead>{t('domain')}</TableHead>
-								<TableHead>{t('dnsStatus')}</TableHead>
-								<TableHead>{t('status')}</TableHead>
-								<TableHead>{t('createdAt')}</TableHead>
-								<TableHead className="w-[100px] sticky right-0 bg-muted z-20 px-2">
+								<ResizableTableHead column="domain" columns={columns}>
+									{t('domain')}
+								</ResizableTableHead>
+								<ResizableTableHead column="dnsStatus" columns={columns}>
+									{t('dnsStatus')}
+								</ResizableTableHead>
+								<ResizableTableHead column="status" columns={columns}>
+									{t('status')}
+								</ResizableTableHead>
+								<ResizableTableHead column="createdAt" columns={columns}>
+									{t('createdAt')}
+								</ResizableTableHead>
+								<TableHead className="w-[var(--col-rest,100px)] min-w-[100px] sticky right-0 bg-muted z-20 px-2">
 									{t('actions')}
 								</TableHead>
 							</TableRow>
