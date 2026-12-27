@@ -387,7 +387,11 @@
 		"digitalManualLink": "Notice numérique",
 		"digitalManualDesc": "Notices derrière un code QR",
 		"hostedPdfLink": "Landing page PDF",
-		"hostedPdfDesc": "Partager et remplacer des PDF par QR code"
+		"hostedPdfDesc": "Partager et remplacer des PDF par QR code",
+		"manualChecklistLink": "Check-list notice numérique",
+		"manualChecklistDesc": "Notice numérique selon le règlement machines",
+		"typePlateLink": "Code QR sur la plaque",
+		"typePlateDesc": "Taille, contenu et matériau"
 	},
 	"footer": {
 		"tagline": "La plateforme de codes QR open source. Créez, gérez et suivez vos codes QR en toute simplicité.",
@@ -407,7 +411,9 @@
 		"contact": "Contact",
 		"qrCodeCopyright": "QR code is a registered trademark of DENSO WAVE INCORPORATED. All other trademarks belong to their respective owners.",
 		"scanner": "Scanner de QR codes",
-		"girocode": "Générateur de QR code EPC"
+		"girocode": "Générateur de QR code EPC",
+		"digitalManual": "Notice numérique",
+		"manualChecklist": "Check-list notice numérique"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -1180,7 +1186,9 @@
 					"filesHint": "PDF, couvertures et logos",
 					"count": "{used} / {limit}",
 					"directHint": "Un PDF qui s’ouvre directement n’occupe aucune page d’atterrissage.",
-					"over": "Cela dépasse la limite de votre offre. Retirez un élément pour enregistrer."
+					"over": "Cela dépasse la limite de votre offre. Retirez un élément pour enregistrer.",
+					"more": "Besoin de plus ? <contact>Écrivez-nous</contact>, nous trouverons une solution.",
+					"moreSubject": "Plus de pages PDF et produit"
 				},
 				"nextStep": "Suivant : {step}"
 			},
@@ -2536,7 +2544,7 @@
 			"secondary": "Comment ça marche",
 			"point1": "Aucun projet de mise en place",
 			"point2": "Aucune application pour vos clients",
-			"point3": "Inclus dans QRcodly Pro"
+			"point3": "Pro à partir de {annual} €/mois en paiement annuel"
 		},
 		"band": {
 			"label": "RÈGLEMENT MACHINES (UE) 2023/1230",
@@ -2610,6 +2618,28 @@
 			"r6Answer": "En ligne tant que votre offre Pro est active – prévoyez les 10 ans",
 			"note": "QRcodly fournit les fonctions techniques pour les notices numériques. La conformité de votre notice dépend de son contenu, de ses langues et des délais, et relève du fabricant. Cette page ne constitue pas un conseil juridique."
 		},
+		"plate": {
+			"label": "PLAQUE SIGNALÉTIQUE",
+			"title": "Que peut-on inscrire sur la plaque signalétique ?",
+			"text": "Le règlement n’impose ni code QR ni formulation précise. Mais la machine doit indiquer comment accéder à la notice. Par exemple :",
+			"ex1Title": "Court, à côté du code",
+			"ex1Text": "Notice d’instructions :\ndocs.votre-entreprise.fr/u/bs-400",
+			"ex2Title": "Bilingue pour l’export",
+			"ex2Text": "Notice d’instructions / Instructions :\ndocs.votre-entreprise.fr/u/bs-400",
+			"ex3Title": "Pas de place sur la machine ? Sur l’emballage ou un document joint",
+			"ex3Text": "Notice du modèle BS-400/2 en ligne :\ndocs.votre-entreprise.fr/u/bs-400",
+			"tip1": "Ajoutez toujours l’adresse en clair, au cas où le code serait rayé.",
+			"tip2": "Testez le code sur la vraie plaque avant d’imprimer toute la série.",
+			"tip3": "Utilisez votre propre domaine : le nom de votre entreprise figure alors sur la plaque."
+		},
+		"scope": {
+			"label": "MODÈLE OU MACHINE",
+			"title": "Un code par modèle ou par machine ?",
+			"modelTitle": "Par modèle",
+			"modelText": "Suffisant si la même notice vaut pour toutes les machines d’un modèle. Un code, une page, quel que soit le nombre d’unités produites.",
+			"machineTitle": "Par machine",
+			"machineText": "Utile pour les fabrications spéciales ou si chaque machine a ses propres documents. Vous créez alors une page par machine."
+		},
 		"compare": {
 			"label": "COMPARAISON",
 			"title": "Plus qu’un code QR qui mène à un PDF.",
@@ -2639,7 +2669,7 @@
 			"q4": "Faut-il un code par machine ?",
 			"a4": "Non, un code par modèle suffit : le règlement demande une notice correspondant au modèle.",
 			"q5": "Combien ça coûte ?",
-			"a5": "Les pages produit font partie de QRcodly Pro, sans frais de mise en service. Les prix actuels figurent sur notre page tarifs.",
+			"a5": "Les pages produit font partie de QRcodly Pro : {annual} € par mois en paiement annuel ou {monthly} € en paiement mensuel, sans frais de mise en service.",
 			"q6": "À partir de quand le règlement Machines s’applique-t-il, et qu’en est-il des machines plus anciennes ?",
 			"a6": "Le règlement (UE) 2023/1230 sur les machines s’applique à partir du 20 janvier 2027 et remplace la directive 2006/42/CE. Les machines mises sur le marché conformément à la directive avant cette date peuvent continuer à être vendues (art. 52). Les règles sur la notice numérique concernent donc les machines mises sur le marché à partir du 20 janvier 2027.",
 			"q7": "Combien de temps la notice numérique doit-elle rester en ligne ?",
@@ -4627,7 +4657,7 @@
 			"label": "Pour les fabricants",
 			"title": "Fournir les notices d’instructions au format numérique ?",
 			"text": "Les pages produit regroupent notice, consignes de sécurité et déclaration de conformité par modèle – avec archive des versions antérieures.",
-			"cta": "Voir les pages produit"
+			"cta": "Découvrir la notice numérique"
 		},
 		"faq": {
 			"title": "Questions fréquentes",
@@ -4831,6 +4861,185 @@
 					"excluded": "Exclu",
 					"notCounted": "non compté"
 				}
+			}
+		}
+	},
+	"guides": {
+		"common": {
+			"moreTitle": "À lire aussi",
+			"checklist": {
+				"title": "Check-list : notice d’instructions numérique",
+				"text": "Douze points à cocher et à imprimer, avec les références au règlement machines."
+			},
+			"plate": {
+				"title": "Code QR sur la plaque signalétique",
+				"text": "Ce qui doit y figurer, la taille conseillée du code et ce qu’il faut vérifier avant l’impression."
+			},
+			"ctaTitle": "Vos notices derrière un code QR.",
+			"ctaText": "Avec QRcodly, vous créez une page par modèle avec vos PDF et imprimez le code QR correspondant.",
+			"ctaButton": "Voir les pages produit",
+			"sourcesTitle": "Sources",
+			"sources": {
+				"regulation": "Règlement (UE) 2023/1230 sur les machines (EUR-Lex)",
+				"dguv": "DGUV Test : notice numérique, déjà admise pour les machines (en allemand)",
+				"densoMargin": "DENSO WAVE : marge autour du code QR (en anglais)",
+				"densoErrorCorrection": "DENSO WAVE : correction d’erreurs (en anglais)"
+			},
+			"note": "Dernière vérification : {date}. Cette page donne des informations générales et ne constitue pas un conseil juridique. Un conseiller juridique ou CE vous dira quelles règles s’appliquent à votre produit."
+		},
+		"checklist": {
+			"metaTitle": "Check-list : notice numérique selon le règlement machines",
+			"metaDescription": "Douze points à cocher : ce que le règlement (UE) 2023/1230 exige pour les notices numériques. Avec les articles, à imprimer ou à enregistrer en PDF.",
+			"breadcrumb": "Check-list notice numérique",
+			"eyebrow": "Check-list",
+			"title": "Notice d’instructions numérique : la check-list du règlement machines",
+			"subtitle": "Le règlement machines de l’UE s’applique à partir du 20 janvier 2027. Il autorise les notices numériques, mais sous conditions. Cochez-les ici une par une.",
+			"print": "Imprimer ou enregistrer en PDF",
+			"tip": "Notre conseil",
+			"article": "Art. {article}",
+			"paragraph": "Art. {article}, § {paragraph}",
+			"before": {
+				"title": "1. À clarifier d’abord",
+				"applies": {
+					"title": "La machine relève-t-elle du nouveau règlement ?",
+					"text": "Il s’applique aux machines mises sur le marché à partir du 20 janvier 2027."
+				},
+				"private": {
+					"title": "Des non-professionnels peuvent-ils utiliser la machine ?",
+					"text": "Dans ce cas, les informations de sécurité essentielles doivent être fournies sur papier. C’est aussi vrai si la machine ne leur est pas destinée, mais que cet usage est prévisible."
+				},
+				"countries": {
+					"title": "Dans quels pays livrez-vous ?",
+					"text": "Chaque pays détermine la langue dans laquelle la notice doit être disponible."
+				}
+			},
+			"content": {
+				"title": "2. Contenu",
+				"model": {
+					"title": "Le modèle est-il clairement indiqué ?",
+					"text": "La notice doit décrire clairement le modèle de produit auquel elle correspond."
+				},
+				"declaration": {
+					"title": "La déclaration UE de conformité est-elle accessible ?",
+					"text": "Elle accompagne la machine, ou la notice indique l’adresse internet ou le code qui permet d’y accéder."
+				},
+				"versions": {
+					"title": "Les anciennes versions sont-elles encore là ?",
+					"text": "Le propriétaire d’une machine plus ancienne a besoin de la notice qui lui correspond. Ne supprimez donc pas simplement les anciennes versions."
+				}
+			},
+			"access": {
+				"title": "3. Accès",
+				"plate": {
+					"title": "La machine indique-t-elle comment accéder à la notice ?",
+					"text": "L’indication ne peut figurer sur l’emballage ou dans un document d’accompagnement que si ce n’est pas possible sur la machine."
+				},
+				"download": {
+					"title": "Peut-on imprimer, télécharger et enregistrer la notice ?",
+					"text": "Les utilisateurs doivent pouvoir y accéder à tout moment, surtout en cas de panne de la machine."
+				},
+				"test": {
+					"title": "Avez-vous testé l’accès vous-même ?",
+					"text": "Scannez le code avec plusieurs téléphones, de préférence à l’emplacement de la machine. Aucune connexion à un compte ne devrait être nécessaire."
+				}
+			},
+			"duration": {
+				"title": "4. Papier et durée",
+				"paper": {
+					"title": "Pouvez-vous fournir une version papier ?",
+					"text": "Qui la demande lors de l’achat la reçoit gratuitement dans un délai d’un mois. Décidez qui l’imprime et l’envoie."
+				},
+				"online": {
+					"title": "La notice reste-t-elle en ligne assez longtemps ?",
+					"text": "Le règlement exige la durée de vie prévue de la machine et au moins dix ans après sa mise sur le marché. Si vous vendez un modèle pendant des années, la dernière machine vendue compte aussi. Une durée similaire vaut pour une déclaration de conformité numérique (§ 8)."
+				},
+				"provider": {
+					"title": "Que se passe-t-il si vous changez de prestataire ?",
+					"text": "Conservez aussi tous les PDF chez vous. Avec votre propre domaine, vous décidez où mène l’adresse sur la plaque."
+				}
+			},
+			"us": {
+				"title": "Ce que QRcodly fait pour vous, et ce qu’il ne fait pas.",
+				"doesTitle": "Ce que vous obtenez",
+				"does1": "Une page par modèle avec notice, informations de sécurité et déclaration de conformité en PDF.",
+				"does2": "Plusieurs langues, et les versions antérieures restent disponibles.",
+				"does3": "Un code QR qui ne change pas quand vous remplacez un fichier.",
+				"does4": "Un bouton qui permet à vos clients de vous demander une version papier par e-mail.",
+				"notTitle": "Ce qui reste à votre charge",
+				"not1": "Nous ne vérifions pas si votre notice est complète et correcte.",
+				"not2": "Vous imprimez et envoyez vous-même les versions papier.",
+				"not3": "La page est en ligne tant que votre abonnement Pro est actif. Quand il prend fin, elle n’est plus accessible. En tant que fabricant, vous devez veiller à ce que la notice reste disponible assez longtemps."
+			},
+			"faq": {
+				"title": "Questions fréquentes",
+				"q1": "Un code QR est-il obligatoire ?",
+				"a1": "Non. Le règlement exige seulement que la machine indique comment accéder à la notice numérique. Un code QR est un moyen pratique, une adresse internet en est un autre.",
+				"q2": "La notice doit-elle maintenant être numérique ?",
+				"a2": "Non. Vous pouvez la fournir au format numérique, mais ce n’est pas obligatoire. La notice papier reste autorisée.",
+				"q3": "Qu’en est-il des machines mises sur le marché avant le 20 janvier 2027 ?",
+				"a3": "Elles relèvent de la directive Machines 2006/42/CE. Selon DGUV Test, le guide actualisé de la directive (§ 255) admet aussi les notices numériques.",
+				"q4": "Cela vaut-il aussi pour les quasi-machines ?",
+				"a4": "Elles ont leurs propres règles à l’article 11. La notice d’assemblage peut aussi être numérique, à des conditions semblables : elle doit par exemple rester en ligne au moins dix ans."
+			}
+		},
+		"plate": {
+			"metaTitle": "Code QR sur la plaque signalétique : taille, contenu et matériau",
+			"metaDescription": "Quelle taille pour le code QR d’une plaque signalétique, et que faut-il indiquer à côté ? Avec un tableau des tailles, les mentions exigées par le règlement machines et des conseils d’impression.",
+			"breadcrumb": "Code QR sur la plaque",
+			"eyebrow": "Guide",
+			"title": "Bien placer un code QR sur la plaque signalétique",
+			"subtitle": "Une plaque dure des années, et une erreur dessus aussi. Voici ce qui doit y figurer, la taille conseillée du code et ce qu’il faut tester avant la série.",
+			"must": {
+				"title": "Ce qui doit figurer sur la machine",
+				"text": "L’article 10 du règlement machines exige ces mentions. Si elles ne tiennent pas sur la machine, elles peuvent figurer sur l’emballage ou dans les documents joints.",
+				"m1": "Modèle et série ou type",
+				"m2": "Année de construction, c’est-à-dire l’année où la fabrication a été achevée",
+				"m3": "Numéro de lot ou de série, s’il existe",
+				"m4": "Nom ou marque, adresse postale et site internet du fabricant",
+				"m5": "Adresse e-mail ou autre contact numérique",
+				"m6": "Pour une notice numérique : comment y accéder",
+				"note": "La liste n’est pas complète : s’y ajoutent le marquage CE et, selon la machine, d’autres mentions."
+			},
+			"size": {
+				"title": "Quelle taille pour le code QR ?",
+				"text": "Plus l’adresse est longue, plus le code compte de modules (petits carrés) et plus il lui faut de place. Le tableau indique la longueur du côté, marge blanche comprise, avec la correction d’erreurs Q.",
+				"address": "Longueur de l’adresse",
+				"module": "{size, number} mm par module",
+				"upTo": "jusqu’à {count} caractères",
+				"note": "Ce sont des valeurs indicatives arrondies, pas des exigences normatives. « https:// » compte aussi. En règle générale, la largeur du code devrait atteindre au moins un dixième de la distance de lecture. En cas de doute, choisissez la plus grande taille."
+			},
+			"tips": {
+				"title": "Pour que le code reste lisible",
+				"t1Title": "Correction d’erreurs élevée",
+				"t1Text": "Là où les codes se salissent, DENSO WAVE, l’inventeur du code QR, cite les niveaux Q ou H. QRcodly crée des codes de niveau Q.",
+				"t2Title": "Laisser la marge libre",
+				"t2Text": "Quatre modules doivent rester libres tout autour du code. Pas de texte, pas de ligne, pas de vis.",
+				"t3Title": "Foncé sur clair, de préférence mat",
+				"t3Text": "Le métal réfléchissant gêne la lecture. Demandez au fabricant de plaques un échantillon sur le vrai matériau.",
+				"t4Title": "Facile d’accès",
+				"t4Text": "Le code devrait pouvoir être scanné sans ouvrir de capot ni entrer dans la zone dangereuse."
+			},
+			"steps": {
+				"title": "Avant d’imprimer toute la série",
+				"s1Title": "Ajouter l’adresse en clair",
+				"s1Text": "On peut ainsi accéder à la notice même si le code est abîmé.",
+				"s2Title": "Utiliser une adresse courte",
+				"s2Text": "Moins de caractères, c’est moins de modules : le code reste lisible même sur une petite plaque.",
+				"s3Title": "Utiliser votre propre domaine",
+				"s3Text": "Le nom de votre entreprise figure alors sur la plaque, et vous décidez aussi plus tard où mène l’adresse.",
+				"s4Title": "Exporter en SVG",
+				"s4Text": "Le SVG reste net à toutes les tailles. Un petit PNG devient flou quand on l’agrandit.",
+				"s5Title": "Tester un échantillon",
+				"s5Text": "Scannez une plaque terminée avec plusieurs téléphones, aussi en faible lumière et à la distance réelle."
+			},
+			"faq": {
+				"title": "Questions fréquentes",
+				"q1": "Puis-je modifier le code après l’impression ?",
+				"a1": "Pas le code imprimé, mais ce qui se trouve derrière. Sur une page produit QRcodly, vous remplacez les PDF et le code de la plaque ne change pas.",
+				"q2": "Un seul code suffit-il pour toutes les machines d’un modèle ?",
+				"a2": "Oui, si la même notice vaut pour toutes. Les fabrications spéciales avec leurs propres documents ont besoin d’une page et d’un code à part.",
+				"q3": "Que devient le code si je mets fin à mon abonnement QRcodly ?",
+				"a3": "La page produit n’est plus en ligne et le code ne mène plus à la notice. Avec votre propre domaine, vous pouvez le diriger vers un autre serveur et y proposer la notice à la même adresse."
 			}
 		}
 	}

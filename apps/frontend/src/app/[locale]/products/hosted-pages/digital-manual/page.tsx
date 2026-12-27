@@ -6,6 +6,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Container from '@/components/ui/container';
 import { Link } from '@/i18n/navigation';
+import { PRO_PRICES } from '@/lib/plan.config';
 import { SUPPORTED_LANGUAGES } from '@/i18n/routing';
 import type { DefaultPageParams } from '@/types/page';
 import { ProductFaqSection } from '@/components/products/ProductFaqSection';
@@ -14,6 +15,7 @@ import { TemplatePhone } from '@/components/products/hosted-pages/TemplatePhone'
 import { TemplateGallery } from '@/components/products/hosted-pages/TemplateGallery';
 import { CtaQrMotif } from '@/components/products/CtaQrMotif';
 import { QrGlyph, TypePlate } from '@/components/products/hosted-pages/DigitalManualVisuals';
+import { GuideCards } from '@/components/guides/GuideParts';
 import { BreadcrumbJsonLd, marketingMetadata } from '@/components/marketing/seo';
 import {
 	Check,
@@ -48,7 +50,7 @@ export default async function Page({ params }: DefaultPageParams) {
 
 	const faqItems = Array.from({ length: FAQ_COUNT }, (_, i) => ({
 		question: t(`faq.q${i + 1}`),
-		answer: t(`faq.a${i + 1}`),
+		answer: t(`faq.a${i + 1}`, PRO_PRICES),
 	}));
 	const stats = [1, 2, 3].map((n) => ({
 		value: t(`band.s${n}Value`),
@@ -95,7 +97,7 @@ export default async function Page({ params }: DefaultPageParams) {
 								{[1, 2, 3].map((n) => (
 									<li key={n} className="inline-flex items-center gap-1.5">
 										<Check />
-										{t(`hero.point${n}`)}
+										{t(`hero.point${n}`, PRO_PRICES)}
 									</li>
 								))}
 							</ul>
@@ -358,6 +360,46 @@ export default async function Page({ params }: DefaultPageParams) {
 						</div>
 					</section>
 
+					<section className="px-4 pt-24 sm:px-6">
+						<SectionHead
+							eyebrow={t('plate.label')}
+							title={t('plate.title')}
+							subtitle={t('plate.text')}
+						/>
+						<ul className="grid grid-cols-1 gap-5 md:grid-cols-3">
+							{[1, 2, 3].map((n) => (
+								<li key={n} className={`${cardClass} flex flex-col gap-4 p-6`}>
+									<h3 className="text-xl font-bold tracking-tight">{t(`plate.ex${n}Title`)}</h3>
+									<p className="mt-auto rounded-xl bg-gradient-to-br from-gray-200 to-slate-300 p-4 font-mono text-[13px] leading-relaxed whitespace-pre-line text-slate-900 [overflow-wrap:anywhere]">
+										{t(`plate.ex${n}Text`)}
+									</p>
+								</li>
+							))}
+						</ul>
+						<ul className="mt-6 flex flex-col gap-2 text-[15px] text-slate-600">
+							{[1, 2, 3].map((n) => (
+								<li key={n} className="flex items-start gap-2">
+									<Check className="mt-1 text-teal-600" />
+									{t(`plate.tip${n}`)}
+								</li>
+							))}
+						</ul>
+					</section>
+
+					<section className="px-4 pt-24 sm:px-6">
+						<SectionHead eyebrow={t('scope.label')} title={t('scope.title')} />
+						<div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+							{(['model', 'machine'] as const).map((key) => (
+								<div key={key} className={`${cardClass} flex flex-col gap-3 p-7`}>
+									<h3 className="text-2xl font-bold tracking-tight">{t(`scope.${key}Title`)}</h3>
+									<p className="text-[15px] leading-relaxed text-slate-600">
+										{t(`scope.${key}Text`)}
+									</p>
+								</div>
+							))}
+						</div>
+					</section>
+
 					{/* Comparison */}
 					<section className="px-4 pt-24 sm:px-6">
 						<SectionHead eyebrow={t('compare.label')} title={t('compare.title')} />
@@ -412,6 +454,8 @@ export default async function Page({ params }: DefaultPageParams) {
 							className="lg:grid-cols-4"
 						/>
 					</section>
+
+					<GuideCards guides={['checklist', 'plate']} />
 				</Container>
 
 				<ProductFaqSection title={t('faq.title')} items={faqItems} />

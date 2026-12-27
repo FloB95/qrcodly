@@ -14,6 +14,8 @@ const PAGES = [
 	'products/hosted-pages/digital-manual',
 	'tools/qr-code-scanner',
 	'tools/girocode-generator',
+	'guides/digital-manual-checklist',
+	'guides/type-plate-qr-code',
 	'faq',
 	'imprint',
 	'privacy-policy',

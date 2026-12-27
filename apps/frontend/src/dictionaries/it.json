@@ -387,7 +387,11 @@
 		"digitalManualLink": "Manuale digitale",
 		"digitalManualDesc": "Istruzioni dietro un codice QR",
 		"hostedPdfLink": "Landing page PDF",
-		"hostedPdfDesc": "Condividi e sostituisci PDF con un QR code"
+		"hostedPdfDesc": "Condividi e sostituisci PDF con un QR code",
+		"manualChecklistLink": "Checklist manuale digitale",
+		"manualChecklistDesc": "Istruzioni digitali secondo il regolamento macchine",
+		"typePlateLink": "Codice QR sulla targhetta",
+		"typePlateDesc": "Dimensioni, contenuto e materiale"
 	},
 	"footer": {
 		"tagline": "La piattaforma open source per codici QR. Crea, gestisci e monitora i codici QR con facilità.",
@@ -407,7 +411,9 @@
 		"contact": "Contatto",
 		"qrCodeCopyright": "QR code is a registered trademark of DENSO WAVE INCORPORATED. All other trademarks belong to their respective owners.",
 		"scanner": "Scanner di codici QR",
-		"girocode": "Generatore di QR code EPC"
+		"girocode": "Generatore di QR code EPC",
+		"digitalManual": "Manuale digitale",
+		"manualChecklist": "Checklist manuale digitale"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -1180,7 +1186,9 @@
 					"filesHint": "PDF, copertine e loghi",
 					"count": "{used} / {limit}",
 					"directHint": "Un PDF che si apre direttamente non occupa nessuna landing page.",
-					"over": "Così superi il limite del tuo piano. Rimuovi qualcosa per salvare."
+					"over": "Così superi il limite del tuo piano. Rimuovi qualcosa per salvare.",
+					"more": "Te ne servono di più? <contact>Scrivici</contact>, troveremo una soluzione.",
+					"moreSubject": "Più pagine PDF e prodotto"
 				},
 				"nextStep": "Avanti: {step}"
 			},
@@ -2536,7 +2544,7 @@
 			"secondary": "Come funziona",
 			"point1": "Nessun progetto di implementazione",
 			"point2": "Nessuna app per i tuoi clienti",
-			"point3": "Incluso in QRcodly Pro"
+			"point3": "Pro da {annual} €/mese con pagamento annuale"
 		},
 		"band": {
 			"label": "REGOLAMENTO MACCHINE (UE) 2023/1230",
@@ -2610,6 +2618,28 @@
 			"r6Answer": "Online finché il tuo piano Pro è attivo – tieni conto dei 10 anni",
 			"note": "QRcodly offre le funzioni tecniche per le istruzioni digitali. Se le tue istruzioni rispettano il regolamento dipende da contenuto, lingue e scadenze, che restano responsabilità del fabbricante. Questa pagina non è una consulenza legale."
 		},
+		"plate": {
+			"label": "TARGHETTA",
+			"title": "Cosa puoi scrivere sulla targhetta.",
+			"text": "Il regolamento non impone né un codice QR né un testo preciso. Sulla macchina deve però essere indicato come accedere alle istruzioni. Ad esempio così:",
+			"ex1Title": "Breve, accanto al codice",
+			"ex1Text": "Istruzioni per l’uso:\ndocs.tua-azienda.it/u/bs-400",
+			"ex2Title": "Bilingue per l’export",
+			"ex2Text": "Istruzioni per l’uso / Instructions:\ndocs.tua-azienda.it/u/bs-400",
+			"ex3Title": "Non c’è spazio sulla macchina? Sull’imballaggio o su un documento allegato",
+			"ex3Text": "Istruzioni per il modello BS-400/2 online:\ndocs.tua-azienda.it/u/bs-400",
+			"tip1": "Aggiungi sempre l’indirizzo in chiaro, nel caso il codice si graffi.",
+			"tip2": "Prova il codice sulla targhetta reale prima di stampare tutta la serie.",
+			"tip3": "Usa il tuo dominio: così sulla targhetta compare il nome della tua azienda."
+		},
+		"scope": {
+			"label": "MODELLO O MACCHINA",
+			"title": "Un codice per modello o per macchina?",
+			"modelTitle": "Per modello",
+			"modelText": "Basta se le stesse istruzioni valgono per tutte le macchine di un modello. Un codice, una pagina, a prescindere da quante ne produci.",
+			"machineTitle": "Per macchina",
+			"machineText": "Utile per le costruzioni speciali o se ogni macchina ha i propri documenti. In questo caso crei una pagina per ogni macchina."
+		},
 		"compare": {
 			"label": "A CONFRONTO",
 			"title": "Più di un codice QR che porta a un PDF.",
@@ -2639,7 +2669,7 @@
 			"q4": "Serve un codice per ogni macchina?",
 			"a4": "No, basta un codice per modello: il regolamento chiede istruzioni corrispondenti al modello.",
 			"q5": "Quanto costa?",
-			"a5": "Le pagine prodotto fanno parte di QRcodly Pro, senza costi di attivazione. I prezzi aggiornati sono nella nostra pagina dei prezzi.",
+			"a5": "Le pagine prodotto fanno parte di QRcodly Pro: {annual} € al mese con pagamento annuale o {monthly} € con pagamento mensile, senza costi di attivazione.",
 			"q6": "Da quando si applica il Regolamento macchine e cosa succede alle macchine più vecchie?",
 			"a6": "Il Regolamento (UE) 2023/1230 relativo alle macchine si applica dal 20 gennaio 2027 e sostituisce la Direttiva 2006/42/CE. Le macchine immesse sul mercato secondo la Direttiva prima di tale data possono continuare a essere vendute (art. 52). Le regole sulle istruzioni digitali riguardano quindi le macchine immesse sul mercato dal 20 gennaio 2027.",
 			"q7": "Per quanto tempo le istruzioni digitali devono restare online?",
@@ -4627,7 +4657,7 @@
 			"label": "Per i produttori",
 			"title": "Mettere a disposizione le istruzioni per l’uso in digitale?",
 			"text": "Le pagine prodotto raccolgono istruzioni, avvertenze di sicurezza e dichiarazione di conformità per modello, con archivio delle versioni precedenti.",
-			"cta": "Vedi le pagine prodotto"
+			"cta": "Scopri il manuale digitale"
 		},
 		"faq": {
 			"title": "Domande frequenti",
@@ -4831,6 +4861,185 @@
 					"excluded": "Escluso",
 					"notCounted": "non contata"
 				}
+			}
+		}
+	},
+	"guides": {
+		"common": {
+			"moreTitle": "Continua a leggere",
+			"checklist": {
+				"title": "Checklist: istruzioni per l’uso digitali",
+				"text": "Dodici punti da spuntare e stampare, con i riferimenti al regolamento macchine."
+			},
+			"plate": {
+				"title": "Codice QR sulla targhetta",
+				"text": "Cosa va sulla targhetta, quanto deve essere grande il codice e cosa controllare prima della stampa."
+			},
+			"ctaTitle": "Le istruzioni dietro un codice QR.",
+			"ctaText": "Con QRcodly crei una pagina per modello con i tuoi PDF e stampi il codice QR corrispondente.",
+			"ctaButton": "Vedi le pagine prodotto",
+			"sourcesTitle": "Fonti",
+			"sources": {
+				"regulation": "Regolamento (UE) 2023/1230 relativo alle macchine (EUR-Lex)",
+				"dguv": "DGUV Test: istruzioni digitali, già ammesse per le macchine (in tedesco)",
+				"densoMargin": "DENSO WAVE: margine intorno al codice QR (in inglese)",
+				"densoErrorCorrection": "DENSO WAVE: correzione degli errori (in inglese)"
+			},
+			"note": "Ultima verifica: {date}. Questa pagina offre informazioni generali e non è una consulenza legale. Chiedi a un consulente legale o CE quali regole valgono per il tuo prodotto."
+		},
+		"checklist": {
+			"metaTitle": "Checklist: istruzioni digitali secondo il regolamento macchine",
+			"metaDescription": "Dodici punti da spuntare: cosa richiede il regolamento (UE) 2023/1230 per le istruzioni digitali. Con i riferimenti agli articoli, da stampare o salvare in PDF.",
+			"breadcrumb": "Checklist manuale digitale",
+			"eyebrow": "Checklist",
+			"title": "Istruzioni per l’uso digitali: la checklist del regolamento macchine",
+			"subtitle": "Il regolamento macchine dell’UE si applica dal 20 gennaio 2027. Consente le istruzioni digitali, ma pone delle condizioni. Qui puoi spuntarle una a una.",
+			"print": "Stampa o salva come PDF",
+			"tip": "Il nostro consiglio",
+			"article": "Art. {article}",
+			"paragraph": "Art. {article}, par. {paragraph}",
+			"before": {
+				"title": "1. Da chiarire prima",
+				"applies": {
+					"title": "La macchina rientra nel nuovo regolamento?",
+					"text": "Si applica alle macchine immesse sul mercato dal 20 gennaio 2027."
+				},
+				"private": {
+					"title": "La macchina può essere usata da non professionisti?",
+					"text": "Allora le informazioni di sicurezza essenziali vanno fornite su carta. Vale anche se la macchina non è destinata a loro, ma questo uso è prevedibile."
+				},
+				"countries": {
+					"title": "In quali paesi vendi?",
+					"text": "Ogni paese stabilisce in quale lingua devono essere disponibili le istruzioni."
+				}
+			},
+			"content": {
+				"title": "2. Contenuto",
+				"model": {
+					"title": "Il modello è indicato chiaramente?",
+					"text": "Le istruzioni devono descrivere chiaramente il modello di prodotto a cui corrispondono."
+				},
+				"declaration": {
+					"title": "La dichiarazione di conformità UE è accessibile?",
+					"text": "Accompagna la macchina, oppure le istruzioni riportano l’indirizzo internet o il codice con cui trovarla."
+				},
+				"versions": {
+					"title": "Le versioni precedenti ci sono ancora?",
+					"text": "Chi ha una macchina più vecchia ha bisogno delle istruzioni giuste per quella macchina. Quindi non eliminare semplicemente le vecchie versioni."
+				}
+			},
+			"access": {
+				"title": "3. Accesso",
+				"plate": {
+					"title": "Sulla macchina è scritto come accedere alle istruzioni?",
+					"text": "Solo se non è possibile, l’indicazione può stare sull’imballaggio o in un documento di accompagnamento."
+				},
+				"download": {
+					"title": "Le istruzioni si possono stampare, scaricare e salvare?",
+					"text": "Gli utilizzatori devono potervi accedere in qualsiasi momento, soprattutto se la macchina si guasta."
+				},
+				"test": {
+					"title": "Hai provato l’accesso di persona?",
+					"text": "Scansiona il codice con più telefoni, meglio se nel luogo in cui starà la macchina. Non dovrebbe servire alcun accesso con account."
+				}
+			},
+			"duration": {
+				"title": "4. Carta e durata",
+				"paper": {
+					"title": "Puoi fornire una versione cartacea?",
+					"text": "Chi la chiede al momento dell’acquisto la riceve gratuitamente entro un mese. Stabilisci chi la stampa e la spedisce."
+				},
+				"online": {
+					"title": "Le istruzioni restano online abbastanza a lungo?",
+					"text": "È richiesto il ciclo di vita previsto della macchina, e almeno dieci anni dopo l’immissione sul mercato. Se vendi un modello per anni, conta anche l’ultima macchina venduta. Per una dichiarazione di conformità digitale vale un periodo simile (par. 8)."
+				},
+				"provider": {
+					"title": "Cosa succede se cambi fornitore?",
+					"text": "Conserva tutti i PDF anche da te. Con un tuo dominio decidi tu dove porta l’indirizzo sulla targhetta."
+				}
+			},
+			"us": {
+				"title": "Cosa fa QRcodly per te, e cosa no.",
+				"doesTitle": "Cosa ottieni",
+				"does1": "Una pagina per modello con istruzioni, informazioni di sicurezza e dichiarazione di conformità in PDF.",
+				"does2": "Più lingue, e le versioni precedenti restano disponibili.",
+				"does3": "Un codice QR che resta uguale quando sostituisci un file.",
+				"does4": "Un pulsante con cui i clienti ti chiedono via e-mail una versione cartacea.",
+				"notTitle": "Cosa resta a te",
+				"not1": "Non verifichiamo se le tue istruzioni sono complete e corrette.",
+				"not2": "Le versioni cartacee le stampi e spedisci tu.",
+				"not3": "La pagina è online finché dura il tuo abbonamento Pro. Quando termina, va offline. Come fabbricante devi assicurarti che le istruzioni restino disponibili abbastanza a lungo."
+			},
+			"faq": {
+				"title": "Domande frequenti",
+				"q1": "Il codice QR è obbligatorio?",
+				"a1": "No. Il regolamento richiede solo che sulla macchina sia indicato come accedere alle istruzioni digitali. Un codice QR è un modo pratico, un indirizzo internet è un altro.",
+				"q2": "Ora le istruzioni devono essere digitali?",
+				"a2": "No. Puoi fornirle in formato digitale, ma non sei obbligato. Le istruzioni su carta restano ammesse.",
+				"q3": "E le macchine immesse sul mercato prima del 20 gennaio 2027?",
+				"a3": "Per loro vale la direttiva macchine 2006/42/CE. Secondo DGUV Test, la guida aggiornata alla direttiva (§ 255) ammette anche le istruzioni digitali.",
+				"q4": "Vale anche per le quasi-macchine?",
+				"a4": "Per loro ci sono regole proprie nell’articolo 11. Anche le istruzioni per l’assemblaggio possono essere digitali, a condizioni simili: ad esempio devono restare online almeno dieci anni."
+			}
+		},
+		"plate": {
+			"metaTitle": "Codice QR sulla targhetta: dimensioni, contenuto e materiale",
+			"metaDescription": "Quanto deve essere grande il codice QR sulla targhetta e cosa deve esserci accanto? Con tabella delle dimensioni, dati richiesti dal regolamento macchine e consigli per la stampa.",
+			"breadcrumb": "Codice QR sulla targhetta",
+			"eyebrow": "Guida",
+			"title": "Come mettere un codice QR sulla targhetta",
+			"subtitle": "Una targhetta dura molti anni, e purtroppo anche un errore. Ecco cosa deve contenere, quanto deve essere grande il codice e cosa provare prima della serie.",
+			"must": {
+				"title": "Cosa deve esserci sulla macchina",
+				"text": "L’articolo 10 del regolamento macchine richiede questi dati. Se non ci stanno sulla macchina, possono andare sull’imballaggio o nei documenti allegati.",
+				"m1": "Modello e serie o tipo",
+				"m2": "Anno di costruzione, cioè l’anno in cui si è conclusa la fabbricazione",
+				"m3": "Numero di lotto o di serie, se presente",
+				"m4": "Nome o marchio, indirizzo postale e sito web del fabbricante",
+				"m5": "Indirizzo e-mail o altro contatto digitale",
+				"m6": "Per le istruzioni digitali: come accedervi",
+				"note": "L’elenco non è completo: si aggiungono la marcatura CE e, a seconda della macchina, altri dati."
+			},
+			"size": {
+				"title": "Quanto deve essere grande il codice QR?",
+				"text": "Più lungo è l’indirizzo, più moduli (quadratini) ha il codice e più spazio serve. La tabella indica la lunghezza del lato con margine bianco incluso e correzione degli errori Q.",
+				"address": "Lunghezza dell’indirizzo",
+				"module": "{size, number} mm per modulo",
+				"upTo": "fino a {count} caratteri",
+				"note": "Sono valori indicativi arrotondati, non requisiti di una norma. Conta anche «https://». Come regola pratica, il codice dovrebbe essere largo almeno un decimo della distanza da cui si scansiona. Nel dubbio scegli la misura più grande."
+			},
+			"tips": {
+				"title": "Perché il codice resti leggibile",
+				"t1Title": "Correzione degli errori alta",
+				"t1Text": "Dove i codici si sporcano, DENSO WAVE, inventrice del codice QR, indica i livelli Q o H. QRcodly crea codici con livello Q.",
+				"t2Title": "Lascia libero il margine",
+				"t2Text": "Intorno al codice devono restare liberi quattro moduli. Niente testo, linee o viti.",
+				"t3Title": "Scuro su chiaro, meglio se opaco",
+				"t3Text": "Il metallo riflettente rende difficile la scansione. Chiedi al produttore di targhette un campione sul materiale reale.",
+				"t4Title": "Facile da raggiungere",
+				"t4Text": "Il codice dovrebbe potersi scansionare senza aprire una copertura o entrare nella zona pericolosa."
+			},
+			"steps": {
+				"title": "Prima di stampare tutta la serie",
+				"s1Title": "Aggiungi l’indirizzo in chiaro",
+				"s1Text": "Così si arriva alle istruzioni anche se il codice è danneggiato.",
+				"s2Title": "Usa un indirizzo breve",
+				"s2Text": "Meno caratteri significano meno moduli, e il codice resta leggibile anche su targhette piccole.",
+				"s3Title": "Usa il tuo dominio",
+				"s3Text": "Così sulla targhetta c’è il nome della tua azienda e anche in futuro decidi dove porta l’indirizzo.",
+				"s4Title": "Esporta in SVG",
+				"s4Text": "L’SVG resta nitido a ogni dimensione. Un PNG piccolo si sfoca quando viene ingrandito.",
+				"s5Title": "Prova un campione",
+				"s5Text": "Scansiona una targhetta finita con più telefoni, anche con poca luce e dalla distanza reale."
+			},
+			"faq": {
+				"title": "Domande frequenti",
+				"q1": "Posso cambiare il codice dopo la stampa?",
+				"a1": "Il codice stampato no, ma ciò che c’è dietro sì. In una pagina prodotto QRcodly sostituisci i PDF e il codice sulla targhetta resta uguale.",
+				"q2": "Basta un codice per tutte le macchine di un modello?",
+				"a2": "Sì, se per tutte valgono le stesse istruzioni. Le costruzioni speciali con documenti propri hanno bisogno di una pagina e di un codice propri.",
+				"q3": "Cosa succede al codice se termino l’abbonamento QRcodly?",
+				"a3": "La pagina prodotto va offline e il codice non porta più alle istruzioni. Con un tuo dominio puoi puntarlo a un altro server e offrire lì le istruzioni allo stesso indirizzo."
 			}
 		}
 	}

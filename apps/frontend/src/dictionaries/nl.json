@@ -387,7 +387,11 @@
 		"digitalManualLink": "Digitale handleiding",
 		"digitalManualDesc": "Handleidingen achter een QR-code",
 		"hostedPdfLink": "PDF-landingspagina",
-		"hostedPdfDesc": "PDF’s delen en vervangen via QR-code"
+		"hostedPdfDesc": "PDF’s delen en vervangen via QR-code",
+		"manualChecklistLink": "Checklist gebruiksaanwijzing",
+		"manualChecklistDesc": "Digitale handleiding volgens de Machineverordening",
+		"typePlateLink": "QR-code op het typeplaatje",
+		"typePlateDesc": "Formaat, inhoud en materiaal"
 	},
 	"footer": {
 		"tagline": "Het open-source QR-codeplatform. Maak, beheer en volg QR-codes met gemak.",
@@ -407,7 +411,9 @@
 		"contact": "Contact",
 		"qrCodeCopyright": "QR code is a registered trademark of DENSO WAVE INCORPORATED. All other trademarks belong to their respective owners.",
 		"scanner": "QR-codescanner",
-		"girocode": "EPC-QR-codegenerator"
+		"girocode": "EPC-QR-codegenerator",
+		"digitalManual": "Digitale handleiding",
+		"manualChecklist": "Checklist gebruiksaanwijzing"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -1180,7 +1186,9 @@
 					"filesHint": "Pdf’s, omslagen en logo’s",
 					"count": "{used} / {limit}",
 					"directHint": "Een pdf die direct opent, neemt geen landingspagina in.",
-					"over": "Dit gaat over de limiet van je abonnement. Verwijder iets om op te slaan."
+					"over": "Dit gaat over de limiet van je abonnement. Verwijder iets om op te slaan.",
+					"more": "Meer nodig? <contact>Mail ons</contact>, dan vinden we een oplossing.",
+					"moreSubject": "Meer pdf- en productpagina’s"
 				},
 				"nextStep": "Volgende: {step}"
 			},
@@ -2536,7 +2544,7 @@
 			"secondary": "Zo werkt het",
 			"point1": "Geen implementatieproject",
 			"point2": "Geen app nodig voor je klanten",
-			"point3": "Onderdeel van QRcodly Pro"
+			"point3": "Pro vanaf {annual} €/maand bij jaarlijkse betaling"
 		},
 		"band": {
 			"label": "MACHINEVERORDENING (EU) 2023/1230",
@@ -2610,6 +2618,28 @@
 			"r6Answer": "Online zolang je Pro-abonnement loopt – houd rekening met de 10 jaar",
 			"note": "QRcodly levert de technische functies voor digitale handleidingen. Of je handleiding aan de verordening voldoet, hangt af van inhoud, talen en termijnen – dat blijft bij de fabrikant. Deze pagina is geen juridisch advies."
 		},
+		"plate": {
+			"label": "TYPEPLAATJE",
+			"title": "Wat je op het typeplaatje kunt zetten.",
+			"text": "De verordening schrijft geen QR-code en geen vaste tekst voor. Op de machine moet wel staan hoe je bij de handleiding komt. Dat kan er zo uitzien:",
+			"ex1Title": "Kort, naast de code",
+			"ex1Text": "Gebruiksaanwijzing:\ndocs.jouw-bedrijf.nl/u/bs-400",
+			"ex2Title": "Tweetalig voor de export",
+			"ex2Text": "Gebruiksaanwijzing / Instructions:\ndocs.jouw-bedrijf.nl/u/bs-400",
+			"ex3Title": "Geen plek op de machine? Op de verpakking of een begeleidend document",
+			"ex3Text": "Gebruiksaanwijzing voor model BS-400/2 online:\ndocs.jouw-bedrijf.nl/u/bs-400",
+			"tip1": "Zet het adres er altijd in gewone tekst bij, voor als de code bekrast raakt.",
+			"tip2": "Test de code op het echte plaatje voordat je de hele serie drukt.",
+			"tip3": "Gebruik je eigen domein, dan staat je bedrijfsnaam op het plaatje."
+		},
+		"scope": {
+			"label": "MODEL OF MACHINE",
+			"title": "Eén code per model of per machine?",
+			"modelTitle": "Per model",
+			"modelText": "Genoeg als voor alle machines van een model dezelfde handleiding geldt. Eén code, één pagina – hoeveel je er ook bouwt.",
+			"machineTitle": "Per machine",
+			"machineText": "Handig bij maatwerk of als elke machine eigen documenten heeft. Dan maak je per machine een aparte pagina."
+		},
 		"compare": {
 			"label": "VERGELIJKING",
 			"title": "Meer dan een QR-code naar een pdf.",
@@ -2639,7 +2669,7 @@
 			"q4": "Heb ik een code per machine nodig?",
 			"a4": "Nee, één code per model is genoeg – de verordening vraagt om een handleiding die bij het model past.",
 			"q5": "Wat kost het?",
-			"a5": "Productpagina’s horen bij QRcodly Pro, zonder instapkosten. De actuele prijzen vind je op onze prijzenpagina.",
+			"a5": "Productpagina’s horen bij QRcodly Pro: {annual} € per maand bij jaarlijkse betaling of {monthly} € bij maandelijkse betaling, zonder instapkosten.",
 			"q6": "Vanaf wanneer geldt de Machineverordening – en hoe zit het met oudere machines?",
 			"a6": "De Machineverordening (EU) 2023/1230 geldt vanaf 20 januari 2027 en vervangt de Machinerichtlijn 2006/42/EG. Machines die vóór die datum volgens de richtlijn in de handel zijn gebracht, mogen verder worden verkocht (art. 52). De regels voor digitale gebruiksaanwijzingen gelden dus voor machines die vanaf 20 januari 2027 in de handel worden gebracht.",
 			"q7": "Hoe lang moet de digitale gebruiksaanwijzing online blijven?",
@@ -4627,7 +4657,7 @@
 			"label": "Voor fabrikanten",
 			"title": "Gebruiksaanwijzingen digitaal beschikbaar stellen?",
 			"text": "Productpagina’s bundelen handleiding, veiligheidsinformatie en conformiteitsverklaring per model – met een archief van eerdere versies.",
-			"cta": "Productpagina’s bekijken"
+			"cta": "Naar de digitale handleiding"
 		},
 		"faq": {
 			"title": "Veelgestelde vragen",
@@ -4831,6 +4861,185 @@
 					"excluded": "Uitgesloten",
 					"notCounted": "niet geteld"
 				}
+			}
+		}
+	},
+	"guides": {
+		"common": {
+			"moreTitle": "Verder lezen",
+			"checklist": {
+				"title": "Checklist: digitale gebruiksaanwijzing",
+				"text": "Twaalf punten om af te vinken en te printen, met verwijzingen naar de Machineverordening."
+			},
+			"plate": {
+				"title": "QR-code op het typeplaatje",
+				"text": "Wat op het plaatje hoort, hoe groot de code moet zijn en wat je voor het drukken controleert."
+			},
+			"ctaTitle": "Handleidingen achter een QR-code.",
+			"ctaText": "Met QRcodly maak je per model één pagina met je pdf’s en print je de bijbehorende QR-code.",
+			"ctaButton": "Productpagina’s bekijken",
+			"sourcesTitle": "Bronnen",
+			"sources": {
+				"regulation": "Verordening (EU) 2023/1230 betreffende machines (EUR-Lex)",
+				"dguv": "DGUV Test: digitale gebruiksaanwijzing, voor machines nu al toegestaan (Duits)",
+				"densoMargin": "DENSO WAVE: marge rond de QR-code (Engels)",
+				"densoErrorCorrection": "DENSO WAVE: foutcorrectie (Engels)"
+			},
+			"note": "Laatst gecontroleerd: {date}. Deze pagina geeft algemene informatie en is geen juridisch advies. Vraag een juridisch of CE-adviseur welke regels voor jouw product gelden."
+		},
+		"checklist": {
+			"metaTitle": "Checklist: digitale gebruiksaanwijzing volgens de Machineverordening",
+			"metaDescription": "Twaalf punten om af te vinken: wat Machineverordening (EU) 2023/1230 eist van digitale gebruiksaanwijzingen. Met artikelen, om te printen of als pdf op te slaan.",
+			"breadcrumb": "Checklist digitale gebruiksaanwijzing",
+			"eyebrow": "Checklist",
+			"title": "Digitale gebruiksaanwijzing: de checklist bij de Machineverordening",
+			"subtitle": "Vanaf 20 januari 2027 geldt de EU-Machineverordening. Die staat digitale gebruiksaanwijzingen toe, maar stelt voorwaarden. Hier vink je ze één voor één af.",
+			"print": "Printen of opslaan als pdf",
+			"tip": "Onze tip",
+			"article": "Art. {article}",
+			"paragraph": "Art. {article}, lid {paragraph}",
+			"before": {
+				"title": "1. Vooraf duidelijk hebben",
+				"applies": {
+					"title": "Valt de machine onder de nieuwe verordening?",
+					"text": "Die geldt voor machines die vanaf 20 januari 2027 in de handel worden gebracht."
+				},
+				"private": {
+					"title": "Kunnen ook particulieren de machine gebruiken?",
+					"text": "Dan moet de essentiële veiligheidsinformatie op papier worden meegeleverd. Dat geldt ook als de machine niet voor hen bedoeld is, maar dat gebruik te voorzien is."
+				},
+				"countries": {
+					"title": "Aan welke landen lever je?",
+					"text": "Elk land bepaalt in welke taal de gebruiksaanwijzing er moet zijn."
+				}
+			},
+			"content": {
+				"title": "2. Inhoud",
+				"model": {
+					"title": "Is het model duidelijk vermeld?",
+					"text": "Uit de gebruiksaanwijzing moet duidelijk blijken bij welk productmodel hij hoort."
+				},
+				"declaration": {
+					"title": "Is de EU-conformiteitsverklaring te vinden?",
+					"text": "Die zit bij de machine, of de gebruiksaanwijzing noemt het internetadres of de code waarmee je hem vindt."
+				},
+				"versions": {
+					"title": "Zijn oudere versies er nog?",
+					"text": "Wie een oudere machine heeft, heeft de handleiding nodig die erbij past. Verwijder oude versies dus niet zomaar."
+				}
+			},
+			"access": {
+				"title": "3. Toegang",
+				"plate": {
+					"title": "Staat op de machine hoe je bij de gebruiksaanwijzing komt?",
+					"text": "Alleen als dat niet mogelijk is, mag de aanwijzing op de verpakking of in een begeleidend document."
+				},
+				"download": {
+					"title": "Kun je de gebruiksaanwijzing printen, downloaden en opslaan?",
+					"text": "Gebruikers moeten er altijd bij kunnen, zeker als de machine uitvalt."
+				},
+				"test": {
+					"title": "Heb je de toegang zelf getest?",
+					"text": "Scan de code met meerdere telefoons, het liefst op de plek van de machine. Inloggen zou niet nodig moeten zijn."
+				}
+			},
+			"duration": {
+				"title": "4. Papier en duur",
+				"paper": {
+					"title": "Kun je een papieren versie leveren?",
+					"text": "Wie er bij de aankoop om vraagt, krijgt die binnen een maand gratis. Spreek af wie print en verstuurt."
+				},
+				"online": {
+					"title": "Blijft de gebruiksaanwijzing lang genoeg online?",
+					"text": "Vereist is de verwachte levensduur van de machine, en minstens tien jaar nadat die in de handel is gebracht. Verkoop je een model jarenlang, dan telt ook de laatst verkochte machine. Voor een digitale conformiteitsverklaring geldt een vergelijkbare termijn (lid 8)."
+				},
+				"provider": {
+					"title": "Wat gebeurt er als je van aanbieder wisselt?",
+					"text": "Bewaar alle pdf’s ook zelf. Met een eigen domein bepaal jij waar het adres op het plaatje naartoe leidt."
+				}
+			},
+			"us": {
+				"title": "Wat QRcodly voor je doet, en wat niet.",
+				"doesTitle": "Dit krijg je",
+				"does1": "Eén pagina per model met handleiding, veiligheidsinformatie en conformiteitsverklaring als pdf.",
+				"does2": "Meerdere talen, en eerdere versies blijven beschikbaar.",
+				"does3": "Een QR-code die hetzelfde blijft als je een bestand vervangt.",
+				"does4": "Een knop waarmee klanten je per e-mail om een papieren versie vragen.",
+				"notTitle": "Dit blijft bij jou",
+				"not1": "We controleren niet of je handleiding volledig en juist is.",
+				"not2": "Papieren versies print en verstuur je zelf.",
+				"not3": "De pagina is online zolang je Pro-abonnement loopt. Stopt het, dan gaat de pagina offline. Als fabrikant moet je ervoor zorgen dat de handleiding lang genoeg beschikbaar blijft."
+			},
+			"faq": {
+				"title": "Veelgestelde vragen",
+				"q1": "Is een QR-code verplicht?",
+				"a1": "Nee. De verordening eist alleen dat op de machine staat hoe je bij de digitale gebruiksaanwijzing komt. Een QR-code is een praktische manier, een internetadres een andere.",
+				"q2": "Moet de gebruiksaanwijzing nu digitaal zijn?",
+				"a2": "Nee. Je mag hem digitaal aanbieden, maar het hoeft niet. Papier blijft toegestaan.",
+				"q3": "Hoe zit het met machines die vóór 20 januari 2027 in de handel zijn gebracht?",
+				"a3": "Daarvoor geldt de Machinerichtlijn 2006/42/EG. Volgens DGUV Test staat de bijgewerkte gids bij de richtlijn (§ 255) ook digitale gebruiksaanwijzingen toe.",
+				"q4": "Geldt dit ook voor niet voltooide machines?",
+				"a4": "Daarvoor gelden eigen regels in artikel 11. Ook de montagehandleiding mag digitaal zijn, onder vergelijkbare voorwaarden: die moet bijvoorbeeld minstens tien jaar online blijven."
+			}
+		},
+		"plate": {
+			"metaTitle": "QR-code op het typeplaatje: formaat, inhoud en materiaal",
+			"metaDescription": "Hoe groot moet de QR-code op het typeplaatje zijn en wat moet ernaast staan? Met formaattabel, verplichte gegevens uit de Machineverordening en druktips.",
+			"breadcrumb": "QR-code op het typeplaatje",
+			"eyebrow": "Gids",
+			"title": "Zo zet je een QR-code goed op het typeplaatje",
+			"subtitle": "Een plaatje gaat jaren mee, en een fout erop helaas ook. Hier lees je wat erop hoort, hoe groot de code moet zijn en wat je voor de serie test.",
+			"must": {
+				"title": "Wat op de machine moet staan",
+				"text": "Artikel 10 van de Machineverordening eist deze gegevens. Passen ze niet op de machine, dan mogen ze op de verpakking of in de meegeleverde documenten.",
+				"m1": "Model en serie of type",
+				"m2": "Bouwjaar, dus het jaar waarin de fabricage is voltooid",
+				"m3": "Partij- of serienummer, als dat er is",
+				"m4": "Naam of merk, postadres en website van de fabrikant",
+				"m5": "E-mailadres of een ander digitaal contact",
+				"m6": "Bij een digitale handleiding: hoe je erbij komt",
+				"note": "De lijst is niet volledig: daar komen de CE-markering en, afhankelijk van de machine, andere gegevens bij."
+			},
+			"size": {
+				"title": "Hoe groot moet de QR-code zijn?",
+				"text": "Hoe langer het adres, hoe meer modules (vierkantjes) de code heeft en hoe meer ruimte hij nodig heeft. De tabel toont de zijde inclusief witte marge, bij foutcorrectie Q.",
+				"address": "Lengte van het adres",
+				"module": "{size, number} mm per module",
+				"upTo": "tot {count} tekens",
+				"note": "Dit zijn afgeronde richtwaarden, geen eisen uit een norm. ‘https://’ telt mee. Als vuistregel moet de code minstens een tiende zo breed zijn als de afstand waarop je scant. Kies bij twijfel het grotere formaat."
+			},
+			"tips": {
+				"title": "Zo blijft de code leesbaar",
+				"t1Title": "Hoge foutcorrectie",
+				"t1Text": "Waar codes vuil worden, noemt QR-code-uitvinder DENSO WAVE de niveaus Q of H. QRcodly maakt codes met niveau Q.",
+				"t2Title": "Houd de marge vrij",
+				"t2Text": "Rondom de code moeten vier modules vrij blijven. Geen tekst, geen lijn, geen schroef.",
+				"t3Title": "Donker op licht, liefst mat",
+				"t3Text": "Spiegelend metaal maakt scannen lastig. Vraag de maker van de plaatjes om een proefstuk op het echte materiaal.",
+				"t4Title": "Goed bereikbaar",
+				"t4Text": "De code moet te scannen zijn zonder een kap te openen of in de gevarenzone te komen."
+			},
+			"steps": {
+				"title": "Voordat je de hele serie drukt",
+				"s1Title": "Zet het adres er in gewone tekst bij",
+				"s1Text": "Zo kom je ook bij de handleiding als de code beschadigd is.",
+				"s2Title": "Gebruik een kort adres",
+				"s2Text": "Minder tekens betekent minder modules, dus de code blijft ook op kleine plaatjes leesbaar.",
+				"s3Title": "Gebruik je eigen domein",
+				"s3Text": "Dan staat je bedrijfsnaam op het plaatje en bepaal je ook later waar het adres naartoe leidt.",
+				"s4Title": "Exporteer als SVG",
+				"s4Text": "SVG blijft in elk formaat scherp. Een kleine PNG wordt wazig als je hem vergroot.",
+				"s5Title": "Test een proefstuk",
+				"s5Text": "Scan een afgewerkt plaatje met meerdere telefoons, ook bij weinig licht en op de latere afstand."
+			},
+			"faq": {
+				"title": "Veelgestelde vragen",
+				"q1": "Kan ik de code na het drukken nog wijzigen?",
+				"a1": "De gedrukte code niet, maar wel wat erachter zit. Bij een QRcodly-productpagina vervang je de pdf’s en blijft de code op het plaatje gelijk.",
+				"q2": "Is één code genoeg voor alle machines van een model?",
+				"a2": "Ja, als voor alle machines dezelfde handleiding geldt. Maatwerk met eigen documenten heeft een eigen pagina met een eigen code nodig.",
+				"q3": "Wat gebeurt er met de code als ik mijn QRcodly-abonnement stop?",
+				"a3": "De productpagina gaat dan offline en de code leidt niet meer naar de handleiding. Met een eigen domein kun je dat naar een andere server laten wijzen en de handleiding daar op hetzelfde adres aanbieden."
 			}
 		}
 	}

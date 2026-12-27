@@ -19,6 +19,8 @@ import {
 	DocumentTextIcon,
 	ViewfinderCircleIcon,
 	BanknotesIcon,
+	ClipboardDocumentCheckIcon,
+	TagIcon,
 	BookOpenIcon,
 	QuestionMarkCircleIcon,
 	BuildingStorefrontIcon,
@@ -236,6 +238,18 @@ export default function Header({
 			title: t('girocodeLink'),
 			description: t('girocodeDesc'),
 			icon: <BanknotesIcon className="h-5 w-5" />,
+		},
+		{
+			href: '/guides/digital-manual-checklist',
+			title: t('manualChecklistLink'),
+			description: t('manualChecklistDesc'),
+			icon: <ClipboardDocumentCheckIcon className="h-5 w-5" />,
+		},
+		{
+			href: '/guides/type-plate-qr-code',
+			title: t('typePlateLink'),
+			description: t('typePlateDesc'),
+			icon: <TagIcon className="h-5 w-5" />,
 		},
 		{
 			href: '/docs',

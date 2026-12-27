@@ -387,7 +387,11 @@
 		"digitalManualLink": "Digitale Betriebsanleitung",
 		"digitalManualDesc": "Anleitungen hinter einem QR-Code",
 		"hostedPdfLink": "PDF-Landingpage",
-		"hostedPdfDesc": "PDFs per QR-Code teilen und austauschen"
+		"hostedPdfDesc": "PDFs per QR-Code teilen und austauschen",
+		"manualChecklistLink": "Checkliste Betriebsanleitung",
+		"manualChecklistDesc": "Digitale Anleitung nach der Maschinenverordnung",
+		"typePlateLink": "QR-Code aufs Typenschild",
+		"typePlateDesc": "Größe, Inhalt und Material"
 	},
 	"footer": {
 		"tagline": "Die Open-Source QR Code Plattform. Erstelle, verwalte und verfolge QR Codes mit Leichtigkeit.",
@@ -407,7 +411,9 @@
 		"contact": "Kontakt",
 		"qrCodeCopyright": "QR code is a registered trademark of DENSO WAVE INCORPORATED. All other trademarks belong to their respective owners.",
 		"scanner": "QR-Code-Scanner",
-		"girocode": "GiroCode-Generator"
+		"girocode": "GiroCode-Generator",
+		"digitalManual": "Digitale Betriebsanleitung",
+		"manualChecklist": "Checkliste Betriebsanleitung"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -1171,7 +1177,9 @@
 					"filesHint": "PDFs, Titelbilder und Logos",
 					"count": "{used} / {limit}",
 					"directHint": "Ein direkt geöffnetes PDF belegt keine Landingpage.",
-					"over": "Das liegt über dem Limit deines Plans. Entferne etwas, um zu speichern."
+					"over": "Das liegt über dem Limit deines Plans. Entferne etwas, um zu speichern.",
+					"more": "Du brauchst mehr? <contact>Schreib uns</contact>, wir finden eine Lösung.",
+					"moreSubject": "Mehr PDF- und Produktseiten"
 				},
 				"nextStep": "Weiter: {step}"
 			},
@@ -2536,7 +2544,7 @@
 			"secondary": "So funktioniert's",
 			"point1": "Kein Einrichtungsprojekt",
 			"point2": "Keine App für deine Kunden",
-			"point3": "Teil von QRcodly Pro"
+			"point3": "Pro ab {annual} €/Monat bei Jahreszahlung"
 		},
 		"band": {
 			"label": "MASCHINENVERORDNUNG (EU) 2023/1230",
@@ -2610,6 +2618,28 @@
 			"r6Answer": "Online, solange dein Pro-Abo läuft – plane die 10 Jahre mit ein",
 			"note": "QRcodly stellt die technischen Funktionen für digitale Anleitungen bereit. Ob deine Anleitung die Verordnung erfüllt, hängt von Inhalt, Sprachen und Fristen ab – das bleibt beim Hersteller. Diese Seite ist keine Rechtsberatung."
 		},
+		"plate": {
+			"label": "TYPENSCHILD",
+			"title": "Was auf dem Typenschild stehen kann.",
+			"text": "Die Verordnung schreibt weder einen QR-Code noch einen festen Wortlaut vor. Auf der Maschine muss aber stehen, wie man an die Anleitung kommt. So kann das aussehen:",
+			"ex1Title": "Kurz, neben dem Code",
+			"ex1Text": "Betriebsanleitung:\ndocs.deine-firma.de/u/bs-400",
+			"ex2Title": "Zweisprachig für den Export",
+			"ex2Text": "Betriebsanleitung / Instructions:\ndocs.deine-firma.de/u/bs-400",
+			"ex3Title": "Kein Platz an der Maschine? Auf Verpackung oder Begleitpapier",
+			"ex3Text": "Betriebsanleitung für Modell BS-400/2 online:\ndocs.deine-firma.de/u/bs-400",
+			"tip1": "Schreib die Adresse immer in Klartext dazu – für den Fall, dass der Code verkratzt ist.",
+			"tip2": "Teste den Code auf dem echten Schild, bevor du die ganze Serie druckst.",
+			"tip3": "Nimm deine eigene Domain, dann steht dein Firmenname auf dem Schild."
+		},
+		"scope": {
+			"label": "MODELL ODER MASCHINE",
+			"title": "Ein Code pro Modell oder pro Maschine?",
+			"modelTitle": "Pro Modell",
+			"modelText": "Reicht, wenn für alle Maschinen eines Modells dieselbe Anleitung gilt. Ein Code, eine Seite – egal, wie viele Stück du baust.",
+			"machineTitle": "Pro Maschine",
+			"machineText": "Sinnvoll bei Sonderanfertigungen oder wenn jede Maschine eigene Unterlagen hat. Dafür legst du pro Maschine eine eigene Seite an."
+		},
 		"compare": {
 			"label": "IM VERGLEICH",
 			"title": "Mehr als ein QR-Code auf ein PDF.",
@@ -2639,7 +2669,7 @@
 			"q4": "Brauche ich einen Code pro Maschine?",
 			"a4": "Nein, ein Code pro Modell reicht – die Verordnung verlangt eine Anleitung, die zum Modell passt.",
 			"q5": "Was kostet das?",
-			"a5": "Produktseiten sind Teil von QRcodly Pro, ohne Einrichtungsgebühr. Die aktuellen Preise findest du auf unserer Preisseite.",
+			"a5": "Produktseiten sind Teil von QRcodly Pro: {annual} € im Monat bei jährlicher Zahlung oder {monthly} € bei monatlicher Zahlung, ohne Einrichtungsgebühr.",
 			"q6": "Ab wann gilt die Maschinenverordnung – und was ist mit älteren Maschinen?",
 			"a6": "Die Maschinenverordnung (EU) 2023/1230 gilt ab dem 20. Januar 2027 und ersetzt dann die Maschinenrichtlinie 2006/42/EG. Maschinen, die vorher nach der Richtlinie in Verkehr gebracht wurden, dürfen weiter verkauft werden (Art. 52). Die Regeln zur digitalen Betriebsanleitung betreffen also Maschinen, die ab dem 20. Januar 2027 in Verkehr gebracht werden.",
 			"q7": "Wie lange muss die digitale Anleitung online bleiben?",
@@ -4627,7 +4657,7 @@
 			"label": "Für Hersteller",
 			"title": "Betriebsanleitungen digital bereitstellen?",
 			"text": "Produktseiten bündeln Anleitung, Sicherheitshinweise und Konformitätserklärung je Modell – mit Archiv früherer Fassungen.",
-			"cta": "Produktseiten ansehen"
+			"cta": "Zur digitalen Betriebsanleitung"
 		},
 		"faq": {
 			"title": "Häufige Fragen",
@@ -4831,6 +4861,185 @@
 					"excluded": "Ausgeschlossen",
 					"notCounted": "nicht gezählt"
 				}
+			}
+		}
+	},
+	"guides": {
+		"common": {
+			"moreTitle": "Weiterlesen",
+			"checklist": {
+				"title": "Checkliste: digitale Betriebsanleitung",
+				"text": "Zwölf Punkte zum Abhaken und Ausdrucken, mit den Stellen aus der Maschinenverordnung."
+			},
+			"plate": {
+				"title": "QR-Code aufs Typenschild",
+				"text": "Was aufs Schild gehört, wie groß der Code sein sollte und was du vor dem Druck prüfst."
+			},
+			"ctaTitle": "Anleitungen hinter einem QR-Code.",
+			"ctaText": "Mit QRcodly legst du pro Modell eine Seite mit deinen PDFs an und druckst den passenden QR-Code.",
+			"ctaButton": "Produktseiten ansehen",
+			"sourcesTitle": "Quellen",
+			"sources": {
+				"regulation": "Verordnung (EU) 2023/1230 über Maschinen (EUR-Lex)",
+				"dguv": "DGUV Test: Digitale Betriebsanleitung, für Maschinen bereits heute zulässig",
+				"densoMargin": "DENSO WAVE: Rand um den QR-Code (englisch)",
+				"densoErrorCorrection": "DENSO WAVE: Fehlerkorrektur (englisch)"
+			},
+			"note": "Stand: {date}. Diese Seite informiert allgemein und ist keine Rechtsberatung. Welche Regeln für dein Produkt gelten, klärst du am besten mit einer CE- oder Rechtsberatung."
+		},
+		"checklist": {
+			"metaTitle": "Checkliste: Digitale Betriebsanleitung nach Maschinenverordnung",
+			"metaDescription": "Zwölf Punkte zum Abhaken: Was die Maschinenverordnung (EU) 2023/1230 bei digitalen Betriebsanleitungen verlangt. Mit Artikelangaben, zum Ausdrucken oder als PDF.",
+			"breadcrumb": "Checkliste digitale Betriebsanleitung",
+			"eyebrow": "Checkliste",
+			"title": "Digitale Betriebsanleitung: die Checkliste zur Maschinenverordnung",
+			"subtitle": "Ab dem 20. Januar 2027 gilt die EU-Maschinenverordnung. Sie erlaubt digitale Betriebsanleitungen, stellt aber Bedingungen. Hier kannst du sie der Reihe nach abhaken.",
+			"print": "Drucken oder als PDF speichern",
+			"tip": "Unser Tipp",
+			"article": "Art. {article}",
+			"paragraph": "Art. {article} Abs. {paragraph}",
+			"before": {
+				"title": "1. Vorab klären",
+				"applies": {
+					"title": "Fällt die Maschine unter die neue Verordnung?",
+					"text": "Sie gilt für Maschinen, die ab dem 20. Januar 2027 in Verkehr gebracht werden."
+				},
+				"private": {
+					"title": "Können auch Privatleute die Maschine benutzen?",
+					"text": "Dann müssen die wesentlichen Sicherheitsinformationen auf Papier dabei sein. Das gilt auch, wenn die Maschine nicht für sie gedacht ist, die Nutzung aber absehbar ist."
+				},
+				"countries": {
+					"title": "In welche Länder lieferst du?",
+					"text": "Jedes Land legt fest, in welcher Sprache die Anleitung vorliegen muss."
+				}
+			},
+			"content": {
+				"title": "2. Inhalt",
+				"model": {
+					"title": "Ist das Modell eindeutig genannt?",
+					"text": "Aus der Anleitung muss klar hervorgehen, zu welchem Produktmodell sie gehört."
+				},
+				"declaration": {
+					"title": "Ist die EU-Konformitätserklärung erreichbar?",
+					"text": "Sie liegt der Maschine bei, oder die Anleitung nennt die Internetadresse oder den Code, unter dem man sie findet."
+				},
+				"versions": {
+					"title": "Sind ältere Fassungen noch da?",
+					"text": "Wer eine ältere Maschine hat, braucht die Anleitung, die dazu passt. Lösche alte Fassungen also nicht einfach."
+				}
+			},
+			"access": {
+				"title": "3. Zugang",
+				"plate": {
+					"title": "Steht auf der Maschine, wie man an die Anleitung kommt?",
+					"text": "Nur wenn das nicht möglich ist, darf der Hinweis auf die Verpackung oder in ein Begleitdokument."
+				},
+				"download": {
+					"title": "Lässt sich die Anleitung drucken, herunterladen und speichern?",
+					"text": "Nutzer müssen jederzeit darankommen, gerade auch wenn die Maschine ausfällt."
+				},
+				"test": {
+					"title": "Hast du den Zugang selbst getestet?",
+					"text": "Scanne den Code mit mehreren Handys, am besten dort, wo die Maschine steht. Eine Anmeldung sollte nicht nötig sein."
+				}
+			},
+			"duration": {
+				"title": "4. Papier und Dauer",
+				"paper": {
+					"title": "Kannst du eine Papierfassung liefern?",
+					"text": "Wer sie beim Kauf verlangt, bekommt sie innerhalb eines Monats kostenlos. Lege fest, wer druckt und verschickt."
+				},
+				"online": {
+					"title": "Bleibt die Anleitung lange genug online?",
+					"text": "Verlangt ist die voraussichtliche Lebensdauer der Maschine, mindestens aber zehn Jahre nach dem Inverkehrbringen. Verkaufst du ein Modell lange, zählt auch die zuletzt verkaufte Maschine. Für eine digitale Konformitätserklärung gilt eine ähnliche Frist (Abs. 8)."
+				},
+				"provider": {
+					"title": "Was passiert, wenn du den Anbieter wechselst?",
+					"text": "Bewahre alle PDFs auch bei dir auf. Mit einer eigenen Domain bestimmst du selbst, wohin die Adresse auf dem Schild führt."
+				}
+			},
+			"us": {
+				"title": "Was QRcodly dabei übernimmt – und was nicht.",
+				"doesTitle": "Das bekommst du",
+				"does1": "Eine Seite pro Modell mit Anleitung, Sicherheitshinweisen und Konformitätserklärung als PDF.",
+				"does2": "Mehrere Sprachen, und frühere Fassungen bleiben abrufbar.",
+				"does3": "Einen QR-Code, der gleich bleibt, wenn du eine Datei austauschst.",
+				"does4": "Einen Knopf, mit dem Kunden per E-Mail eine Papierfassung bei dir anfragen.",
+				"notTitle": "Das bleibt bei dir",
+				"not1": "Ob deine Anleitung vollständig und richtig ist, prüfen wir nicht.",
+				"not2": "Papierfassungen druckst und verschickst du selbst.",
+				"not3": "Die Seite ist online, solange dein Pro-Abo läuft. Endet es, geht sie offline. Dass die Anleitung lange genug erreichbar ist, musst du als Hersteller sicherstellen."
+			},
+			"faq": {
+				"title": "Häufige Fragen",
+				"q1": "Ist ein QR-Code Pflicht?",
+				"a1": "Nein. Die Verordnung verlangt nur, dass auf der Maschine steht, wie man an die digitale Anleitung kommt. Ein QR-Code ist ein praktischer Weg, eine Internetadresse ein anderer.",
+				"q2": "Muss die Betriebsanleitung jetzt digital sein?",
+				"a2": "Nein. Du darfst sie digital bereitstellen, musst es aber nicht. Eine Anleitung auf Papier bleibt erlaubt.",
+				"q3": "Was gilt für Maschinen, die vor dem 20. Januar 2027 in Verkehr gebracht wurden?",
+				"a3": "Für sie gilt die Maschinenrichtlinie 2006/42/EG. Laut DGUV Test lässt der aktualisierte Leitfaden zur Richtlinie (§ 255) digitale Betriebsanleitungen ebenfalls zu.",
+				"q4": "Gilt das auch für unvollständige Maschinen?",
+				"a4": "Für sie gibt es eigene Regeln in Artikel 11. Auch die Montageanleitung darf digital sein, die Bedingungen sind ähnlich: Sie muss zum Beispiel mindestens zehn Jahre online bleiben."
+			}
+		},
+		"plate": {
+			"metaTitle": "QR-Code aufs Typenschild: Größe, Inhalt und Material",
+			"metaDescription": "Wie groß muss der QR-Code auf dem Typenschild sein, und was muss daneben stehen? Mit Größentabelle, Pflichtangaben der Maschinenverordnung und Tipps für den Druck.",
+			"breadcrumb": "QR-Code aufs Typenschild",
+			"eyebrow": "Ratgeber",
+			"title": "So kommt der QR-Code richtig aufs Typenschild",
+			"subtitle": "Ein Schild hält viele Jahre, ein Fehler darauf leider auch. Hier steht, was draufgehört, wie groß der Code sein sollte und was du vor der Serie testest.",
+			"must": {
+				"title": "Was auf der Maschine stehen muss",
+				"text": "Diese Angaben verlangt Artikel 10 der Maschinenverordnung. Passen sie nicht auf die Maschine, dürfen sie auf die Verpackung oder in die beigefügten Unterlagen.",
+				"m1": "Modell sowie Baureihe oder Typ",
+				"m2": "Baujahr, also das Jahr, in dem die Herstellung abgeschlossen wurde",
+				"m3": "Chargen- oder Seriennummer, falls vorhanden",
+				"m4": "Name oder Marke, Postanschrift und Website des Herstellers",
+				"m5": "E-Mail-Adresse oder ein anderer digitaler Kontakt",
+				"m6": "Bei digitaler Anleitung: wie man an sie herankommt",
+				"note": "Die Liste ist nicht vollständig: Dazu kommen die CE-Kennzeichnung und je nach Maschine weitere Angaben."
+			},
+			"size": {
+				"title": "Wie groß muss der QR-Code sein?",
+				"text": "Je länger die Adresse, desto mehr Kästchen hat der Code und desto mehr Platz braucht er. Die Tabelle zeigt die Kantenlänge mit weißem Rand, bei Fehlerkorrektur Q.",
+				"address": "Länge der Adresse",
+				"module": "{size, number} mm pro Kästchen",
+				"upTo": "bis {count} Zeichen",
+				"note": "Das sind gerundete Richtwerte, keine Vorgaben aus einer Norm. „https://“ zählt mit. Als Faustregel gilt: Der Code sollte mindestens ein Zehntel so breit sein wie der Abstand, aus dem man ihn scannt. Im Zweifel nimm die größere Variante."
+			},
+			"tips": {
+				"title": "Damit der Code lesbar bleibt",
+				"t1Title": "Hohe Fehlerkorrektur",
+				"t1Text": "Wo Codes schmutzig werden, nennt der QR-Code-Erfinder DENSO WAVE die Stufen Q oder H. QRcodly erstellt Codes mit Stufe Q.",
+				"t2Title": "Rand frei lassen",
+				"t2Text": "Rund um den Code müssen vier Kästchen Platz bleiben. Kein Text, keine Linie, keine Schraube.",
+				"t3Title": "Dunkel auf hell, möglichst matt",
+				"t3Text": "Spiegelndes Metall macht das Scannen schwer. Bitte den Schilderhersteller um ein Muster auf dem echten Material.",
+				"t4Title": "Gut erreichbar",
+				"t4Text": "Der Code sollte sich scannen lassen, ohne eine Abdeckung zu öffnen oder in den Gefahrenbereich zu greifen."
+			},
+			"steps": {
+				"title": "Bevor du die ganze Serie druckst",
+				"s1Title": "Adresse in Klartext dazuschreiben",
+				"s1Text": "So kommt man auch an die Anleitung, wenn der Code beschädigt ist.",
+				"s2Title": "Kurze Adresse verwenden",
+				"s2Text": "Weniger Zeichen bedeuten weniger Kästchen, und der Code bleibt auch auf kleinen Schildern lesbar.",
+				"s3Title": "Eigene Domain nutzen",
+				"s3Text": "Dann steht dein Firmenname auf dem Schild, und du bestimmst auch später, wohin die Adresse führt.",
+				"s4Title": "Als SVG exportieren",
+				"s4Text": "SVG bleibt in jeder Größe scharf. Ein kleines PNG wird beim Vergrößern unscharf.",
+				"s5Title": "Muster testen",
+				"s5Text": "Scanne ein fertiges Schild mit mehreren Handys, auch bei schlechtem Licht und aus dem späteren Abstand."
+			},
+			"faq": {
+				"title": "Häufige Fragen",
+				"q1": "Kann ich den Code nach dem Druck noch ändern?",
+				"a1": "Den gedruckten Code nicht, aber das, was dahinter liegt. Bei einer QRcodly-Produktseite tauschst du die PDFs aus, und der Code auf dem Schild bleibt gleich.",
+				"q2": "Reicht ein Code für alle Maschinen eines Modells?",
+				"a2": "Ja, wenn für alle dieselbe Anleitung gilt. Bei Sonderanfertigungen mit eigenen Unterlagen brauchst du eine eigene Seite mit eigenem Code.",
+				"q3": "Was passiert mit dem Code, wenn ich mein QRcodly-Abo beende?",
+				"a3": "Die Produktseite geht dann offline, und der Code führt nicht mehr zur Anleitung. Nutzt du eine eigene Domain, kannst du sie auf einen anderen Server umstellen und die Anleitung dort unter derselben Adresse anbieten."
 			}
 		}
 	}

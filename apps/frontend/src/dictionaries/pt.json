@@ -387,7 +387,11 @@
 		"digitalManualLink": "Manual digital",
 		"digitalManualDesc": "Instruções atrás de um código QR",
 		"hostedPdfLink": "Landing page PDF",
-		"hostedPdfDesc": "Partilhe e substitua PDFs por código QR"
+		"hostedPdfDesc": "Partilhe e substitua PDFs por código QR",
+		"manualChecklistLink": "Lista de verificação do manual",
+		"manualChecklistDesc": "Manual digital segundo o Regulamento Máquinas",
+		"typePlateLink": "Código QR na placa",
+		"typePlateDesc": "Tamanho, conteúdo e material"
 	},
 	"footer": {
 		"tagline": "A plataforma de QR code open source. Crie, gerencie e rastreie QR codes com facilidade.",
@@ -407,7 +411,9 @@
 		"contact": "Contato",
 		"qrCodeCopyright": "QR code é uma marca registrada da DENSO WAVE INCORPORATED. Todas as outras marcas pertencem aos seus respectivos titulares.",
 		"scanner": "Leitor de códigos QR",
-		"girocode": "Gerador de QR code EPC"
+		"girocode": "Gerador de QR code EPC",
+		"digitalManual": "Manual digital",
+		"manualChecklist": "Lista de verificação do manual"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -1171,7 +1177,9 @@
 					"filesHint": "PDF, capas e logótipos",
 					"count": "{used} / {limit}",
 					"directHint": "Um PDF que abre diretamente não ocupa nenhuma página de destino.",
-					"over": "Isto ultrapassa o limite do seu plano. Remova algo para guardar."
+					"over": "Isto ultrapassa o limite do seu plano. Remova algo para guardar.",
+					"more": "Precisa de mais? <contact>Escreva-nos</contact> e encontramos uma solução.",
+					"moreSubject": "Mais páginas de PDF e de produto"
 				},
 				"nextStep": "Seguinte: {step}"
 			},
@@ -2536,7 +2544,7 @@
 			"secondary": "Como funciona",
 			"point1": "Sem projeto de implementação",
 			"point2": "Os seus clientes não precisam de app",
-			"point3": "Incluído no QRcodly Pro"
+			"point3": "Pro desde {annual} €/mês com pagamento anual"
 		},
 		"band": {
 			"label": "REGULAMENTO MÁQUINAS (UE) 2023/1230",
@@ -2610,6 +2618,28 @@
 			"r6Answer": "Online enquanto o seu plano Pro estiver ativo – tenha em conta os 10 anos",
 			"note": "O QRcodly disponibiliza as funções técnicas para manuais digitais. Se o seu manual cumpre o regulamento depende do conteúdo, das línguas e dos prazos – isso continua a cargo do fabricante. Esta página não é aconselhamento jurídico."
 		},
+		"plate": {
+			"label": "PLACA DE CARACTERÍSTICAS",
+			"title": "O que pode constar na placa de características.",
+			"text": "O regulamento não exige um código QR nem um texto específico. Mas a máquina tem de indicar como aceder ao manual. Pode ficar assim:",
+			"ex1Title": "Curto, ao lado do código",
+			"ex1Text": "Manual de instruções:\ndocs.a-sua-empresa.pt/u/bs-400",
+			"ex2Title": "Bilingue para exportação",
+			"ex2Text": "Manual de instruções / Instructions:\ndocs.a-sua-empresa.pt/u/bs-400",
+			"ex3Title": "Sem espaço na máquina? Na embalagem ou num documento de acompanhamento",
+			"ex3Text": "Manual do modelo BS-400/2 online:\ndocs.a-sua-empresa.pt/u/bs-400",
+			"tip1": "Indique sempre o endereço em texto, para o caso de o código ficar riscado.",
+			"tip2": "Teste o código na placa real antes de imprimir toda a série.",
+			"tip3": "Use o seu próprio domínio, para que o nome da sua empresa apareça na placa."
+		},
+		"scope": {
+			"label": "MODELO OU MÁQUINA",
+			"title": "Um código por modelo ou por máquina?",
+			"modelTitle": "Por modelo",
+			"modelText": "Basta se o mesmo manual se aplicar a todas as máquinas de um modelo. Um código, uma página – seja qual for o número de unidades.",
+			"machineTitle": "Por máquina",
+			"machineText": "Útil em fabricos especiais ou quando cada máquina tem documentos próprios. Nesse caso, cria uma página para cada máquina."
+		},
 		"compare": {
 			"label": "COMPARAÇÃO",
 			"title": "Mais do que um código QR que leva a um PDF.",
@@ -2639,7 +2669,7 @@
 			"q4": "Preciso de um código por máquina?",
 			"a4": "Não, basta um código por modelo – o regulamento exige um manual que corresponda ao modelo.",
 			"q5": "Quanto custa?",
-			"a5": "As páginas de produto fazem parte do QRcodly Pro, sem taxa de adesão. Os preços atuais estão na nossa página de preços.",
+			"a5": "As páginas de produto fazem parte do QRcodly Pro: {annual} € por mês com pagamento anual ou {monthly} € com pagamento mensal, sem taxa de adesão.",
 			"q6": "A partir de quando se aplica o Regulamento Máquinas e o que acontece às máquinas mais antigas?",
 			"a6": "O Regulamento (UE) 2023/1230 relativo às máquinas aplica-se a partir de 20 de janeiro de 2027 e substitui a Diretiva 2006/42/CE. As máquinas colocadas no mercado ao abrigo da diretiva antes dessa data podem continuar a ser vendidas (art. 52.º). As regras sobre instruções digitais aplicam-se, portanto, às máquinas colocadas no mercado a partir de 20 de janeiro de 2027.",
 			"q7": "Durante quanto tempo as instruções digitais têm de estar online?",
@@ -4627,7 +4657,7 @@
 			"label": "Para fabricantes",
 			"title": "Disponibilizar manuais de instruções em formato digital?",
 			"text": "As páginas de produto reúnem manual, indicações de segurança e declaração de conformidade por modelo – com arquivo de versões anteriores.",
-			"cta": "Ver páginas de produto"
+			"cta": "Ver o manual digital"
 		},
 		"faq": {
 			"title": "Perguntas frequentes",
@@ -4831,6 +4861,185 @@
 					"excluded": "Ignorado",
 					"notCounted": "não conta"
 				}
+			}
+		}
+	},
+	"guides": {
+		"common": {
+			"moreTitle": "Continuar a ler",
+			"checklist": {
+				"title": "Lista de verificação: manual de instruções digital",
+				"text": "Doze pontos para assinalar e imprimir, com as referências ao Regulamento Máquinas."
+			},
+			"plate": {
+				"title": "Código QR na placa de características",
+				"text": "O que deve constar na placa, que tamanho deve ter o código e o que verificar antes de imprimir."
+			},
+			"ctaTitle": "Manuais atrás de um código QR.",
+			"ctaText": "Com o QRcodly, cria uma página por modelo com os seus PDF e imprime o código QR correspondente.",
+			"ctaButton": "Ver páginas de produto",
+			"sourcesTitle": "Fontes",
+			"sources": {
+				"regulation": "Regulamento (UE) 2023/1230 relativo às máquinas (EUR-Lex)",
+				"dguv": "DGUV Test: manual digital, já permitido para máquinas (em alemão)",
+				"densoMargin": "DENSO WAVE: margem à volta do código QR (em inglês)",
+				"densoErrorCorrection": "DENSO WAVE: correção de erros (em inglês)"
+			},
+			"note": "Última verificação: {date}. Esta página dá informação geral e não é aconselhamento jurídico. Consulte um especialista jurídico ou em marcação CE para saber que regras se aplicam ao seu produto."
+		},
+		"checklist": {
+			"metaTitle": "Lista de verificação: manual digital segundo o Regulamento Máquinas",
+			"metaDescription": "Doze pontos para assinalar: o que o Regulamento (UE) 2023/1230 exige aos manuais digitais. Com referências aos artigos, para imprimir ou guardar em PDF.",
+			"breadcrumb": "Lista de verificação do manual digital",
+			"eyebrow": "Lista de verificação",
+			"title": "Manual de instruções digital: a lista de verificação do Regulamento Máquinas",
+			"subtitle": "O Regulamento Máquinas da UE aplica-se a partir de 20 de janeiro de 2027. Permite manuais digitais, mas impõe condições. Aqui pode assinalá-las uma a uma.",
+			"print": "Imprimir ou guardar como PDF",
+			"tip": "A nossa dica",
+			"article": "Art. {article}.º",
+			"paragraph": "Art. {article}.º, n.º {paragraph}",
+			"before": {
+				"title": "1. Esclarecer primeiro",
+				"applies": {
+					"title": "A máquina está abrangida pelo novo regulamento?",
+					"text": "Aplica-se às máquinas colocadas no mercado a partir de 20 de janeiro de 2027."
+				},
+				"private": {
+					"title": "A máquina pode ser usada por não profissionais?",
+					"text": "Nesse caso, as informações de segurança essenciais têm de ser fornecidas em papel. Também se aplica se a máquina não lhes for destinada, mas essa utilização for previsível."
+				},
+				"countries": {
+					"title": "Para que países fornece?",
+					"text": "Cada país determina em que língua o manual tem de estar disponível."
+				}
+			},
+			"content": {
+				"title": "2. Conteúdo",
+				"model": {
+					"title": "O modelo está claramente indicado?",
+					"text": "O manual tem de descrever claramente a que modelo de produto corresponde."
+				},
+				"declaration": {
+					"title": "É possível aceder à declaração UE de conformidade?",
+					"text": "Acompanha a máquina, ou o manual indica o endereço de internet ou o código onde se encontra."
+				},
+				"versions": {
+					"title": "As versões anteriores ainda estão disponíveis?",
+					"text": "Quem tem uma máquina mais antiga precisa do manual que lhe corresponde. Por isso, não apague simplesmente as versões antigas."
+				}
+			},
+			"access": {
+				"title": "3. Acesso",
+				"plate": {
+					"title": "A máquina indica como aceder ao manual?",
+					"text": "Só se tal não for possível é que a indicação pode constar na embalagem ou num documento de acompanhamento."
+				},
+				"download": {
+					"title": "É possível imprimir, descarregar e guardar o manual?",
+					"text": "Os utilizadores têm de poder consultá-lo a qualquer momento, sobretudo se a máquina avariar."
+				},
+				"test": {
+					"title": "Já testou o acesso?",
+					"text": "Leia o código com vários telemóveis, de preferência no local da máquina. Não deveria ser preciso iniciar sessão."
+				}
+			},
+			"duration": {
+				"title": "4. Papel e duração",
+				"paper": {
+					"title": "Consegue fornecer uma versão em papel?",
+					"text": "Quem a pedir no momento da compra recebe-a gratuitamente no prazo de um mês. Defina quem imprime e envia."
+				},
+				"online": {
+					"title": "O manual fica online tempo suficiente?",
+					"text": "É exigida a vida útil prevista da máquina e, no mínimo, dez anos após a colocação no mercado. Se vender um modelo durante anos, também conta a última máquina vendida. Para uma declaração de conformidade digital aplica-se um prazo semelhante (n.º 8)."
+				},
+				"provider": {
+					"title": "O que acontece se mudar de fornecedor?",
+					"text": "Guarde também todos os PDF consigo. Com um domínio próprio, decide para onde leva o endereço na placa."
+				}
+			},
+			"us": {
+				"title": "O que o QRcodly faz por si e o que não faz.",
+				"doesTitle": "O que obtém",
+				"does1": "Uma página por modelo com manual, informações de segurança e declaração de conformidade em PDF.",
+				"does2": "Várias línguas, e as versões anteriores continuam disponíveis.",
+				"does3": "Um código QR que se mantém quando substitui um ficheiro.",
+				"does4": "Um botão com que os clientes lhe pedem por e-mail uma versão em papel.",
+				"notTitle": "O que fica do seu lado",
+				"not1": "Não verificamos se o seu manual está completo e correto.",
+				"not2": "As versões em papel são impressas e enviadas por si.",
+				"not3": "A página está online enquanto a sua subscrição Pro estiver ativa. Quando termina, deixa de estar disponível. Como fabricante, tem de garantir que o manual fica acessível tempo suficiente."
+			},
+			"faq": {
+				"title": "Perguntas frequentes",
+				"q1": "O código QR é obrigatório?",
+				"a1": "Não. O regulamento só exige que a máquina indique como aceder ao manual digital. Um código QR é uma forma prática, um endereço de internet é outra.",
+				"q2": "O manual tem agora de ser digital?",
+				"a2": "Não. Pode disponibilizá-lo em formato digital, mas não é obrigatório. O manual em papel continua a ser permitido.",
+				"q3": "E as máquinas colocadas no mercado antes de 20 de janeiro de 2027?",
+				"a3": "A essas aplica-se a Diretiva Máquinas 2006/42/CE. Segundo a DGUV Test, o guia atualizado da diretiva (§ 255) também admite manuais digitais.",
+				"q4": "Isto também se aplica às quase-máquinas?",
+				"a4": "Têm regras próprias no artigo 11.º. As instruções de montagem também podem ser digitais, em condições semelhantes: por exemplo, têm de ficar online pelo menos dez anos."
+			}
+		},
+		"plate": {
+			"metaTitle": "Código QR na placa de características: tamanho, conteúdo e material",
+			"metaDescription": "Que tamanho deve ter o código QR na placa e o que tem de estar ao lado? Com tabela de tamanhos, dados exigidos pelo Regulamento Máquinas e dicas de impressão.",
+			"breadcrumb": "Código QR na placa",
+			"eyebrow": "Guia",
+			"title": "Como colocar um código QR na placa de características",
+			"subtitle": "Uma placa dura muitos anos, e um erro nela também. Aqui fica a saber o que deve incluir, que tamanho deve ter o código e o que testar antes da série.",
+			"must": {
+				"title": "O que tem de constar na máquina",
+				"text": "O artigo 10.º do Regulamento Máquinas exige estes dados. Se não couberem na máquina, podem constar na embalagem ou nos documentos anexos.",
+				"m1": "Modelo e série ou tipo",
+				"m2": "Ano de construção, ou seja, o ano em que o fabrico foi concluído",
+				"m3": "Número de lote ou de série, se existir",
+				"m4": "Nome ou marca, endereço postal e site do fabricante",
+				"m5": "E-mail ou outro contacto digital",
+				"m6": "Com manual digital: como aceder ao manual",
+				"note": "A lista não é completa: acrescem a marcação CE e, consoante a máquina, outros dados."
+			},
+			"size": {
+				"title": "Que tamanho tem de ter o código QR?",
+				"text": "Quanto mais longo o endereço, mais módulos (quadradinhos) tem o código e mais espaço precisa. A tabela mostra o lado com a margem branca incluída, com correção de erros Q.",
+				"address": "Comprimento do endereço",
+				"module": "{size, number} mm por módulo",
+				"upTo": "até {count} caracteres",
+				"note": "São valores de referência arredondados, não exigências de uma norma. «https://» também conta. Como regra prática, o código deve ter de largura pelo menos um décimo da distância de leitura. Em caso de dúvida, escolha o tamanho maior."
+			},
+			"tips": {
+				"title": "Para o código continuar legível",
+				"t1Title": "Correção de erros elevada",
+				"t1Text": "Onde os códigos se sujam, a DENSO WAVE, inventora do código QR, indica os níveis Q ou H. O QRcodly cria códigos com nível Q.",
+				"t2Title": "Deixar a margem livre",
+				"t2Text": "À volta do código têm de ficar livres quatro módulos. Sem texto, sem linhas, sem parafusos.",
+				"t3Title": "Escuro sobre claro, de preferência mate",
+				"t3Text": "O metal refletor dificulta a leitura. Peça ao fabricante de placas uma amostra no material real.",
+				"t4Title": "Fácil de alcançar",
+				"t4Text": "Deve ser possível ler o código sem abrir uma tampa nem entrar na zona de perigo."
+			},
+			"steps": {
+				"title": "Antes de imprimir toda a série",
+				"s1Title": "Acrescentar o endereço em texto",
+				"s1Text": "Assim chega-se ao manual mesmo que o código esteja danificado.",
+				"s2Title": "Usar um endereço curto",
+				"s2Text": "Menos caracteres significam menos módulos, e o código continua legível em placas pequenas.",
+				"s3Title": "Usar o próprio domínio",
+				"s3Text": "O nome da sua empresa fica na placa e também mais tarde decide para onde leva o endereço.",
+				"s4Title": "Exportar em SVG",
+				"s4Text": "O SVG fica nítido em qualquer tamanho. Um PNG pequeno fica desfocado ao ser ampliado.",
+				"s5Title": "Testar uma amostra",
+				"s5Text": "Leia uma placa pronta com vários telemóveis, também com pouca luz e à distância real."
+			},
+			"faq": {
+				"title": "Perguntas frequentes",
+				"q1": "Posso alterar o código depois da impressão?",
+				"a1": "O código impresso não, mas o que está por trás sim. Numa página de produto QRcodly, substitui os PDF e o código na placa mantém-se.",
+				"q2": "Um código chega para todas as máquinas de um modelo?",
+				"a2": "Sim, se o mesmo manual se aplicar a todas. Fabricos especiais com documentos próprios precisam de uma página e de um código próprios.",
+				"q3": "O que acontece ao código se terminar a subscrição do QRcodly?",
+				"a3": "A página de produto deixa de estar online e o código já não leva ao manual. Com um domínio próprio, pode apontá-lo para outro servidor e disponibilizar lá o manual no mesmo endereço."
 			}
 		}
 	}
