@@ -338,7 +338,7 @@ body:has(.cl-modalBackdrop) [data-slot='dialog-content'] {
 		}
 
 		@bottom-right {
-			content: 'Seite ' counter(page) ' von ' counter(pages);
+			content: counter(page) ' / ' counter(pages);
 			font-size: 8pt;
 			color: #999;
 		}

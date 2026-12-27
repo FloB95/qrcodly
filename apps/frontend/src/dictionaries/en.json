@@ -387,7 +387,11 @@
 		"digitalManualLink": "Digital manual",
 		"digitalManualDesc": "Operating instructions behind a QR code",
 		"hostedPdfLink": "PDF landing page",
-		"hostedPdfDesc": "Share and swap PDFs via QR code"
+		"hostedPdfDesc": "Share and swap PDFs via QR code",
+		"manualChecklistLink": "Digital manual checklist",
+		"manualChecklistDesc": "Digital instructions under the Machinery Regulation",
+		"typePlateLink": "QR code on the type plate",
+		"typePlateDesc": "Size, content and material"
 	},
 	"footer": {
 		"tagline": "The open-source QR code platform. Create, manage, and track QR codes with ease.",
@@ -407,7 +411,9 @@
 		"contact": "Contact",
 		"qrCodeCopyright": "QR code is a registered trademark of DENSO WAVE INCORPORATED. All other trademarks belong to their respective owners.",
 		"scanner": "QR Code Scanner",
-		"girocode": "EPC QR Code Generator"
+		"girocode": "EPC QR Code Generator",
+		"digitalManual": "Digital manual",
+		"manualChecklist": "Digital manual checklist"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -1171,7 +1177,9 @@
 					"filesHint": "PDFs, covers and logos",
 					"count": "{used} / {limit}",
 					"directHint": "A PDF that opens directly takes no landing page.",
-					"over": "This goes over your plan's limit. Remove something to save."
+					"over": "This goes over your plan's limit. Remove something to save.",
+					"more": "Need more? <contact>Write to us</contact> and we’ll find a solution.",
+					"moreSubject": "More PDF and product pages"
 				},
 				"nextStep": "Next: {step}"
 			},
@@ -2536,7 +2544,7 @@
 			"secondary": "How it works",
 			"point1": "No implementation project",
 			"point2": "No app needed for your customers",
-			"point3": "Part of QRcodly Pro"
+			"point3": "Pro from €{annual}/month billed annually"
 		},
 		"band": {
 			"label": "MACHINERY REGULATION (EU) 2023/1230",
@@ -2610,6 +2618,28 @@
 			"r6Answer": "Online while your Pro plan runs – plan the 10 years in",
 			"note": "QRcodly provides the technical features for digital instructions. Whether your instructions meet the regulation depends on their content, languages and deadlines – that stays with you as the manufacturer. This page is not legal advice."
 		},
+		"plate": {
+			"label": "TYPE PLATE",
+			"title": "What you can put on the type plate.",
+			"text": "The regulation prescribes neither a QR code nor a fixed wording. But the machine must show how to access the instructions. It can look like this:",
+			"ex1Title": "Short, next to the code",
+			"ex1Text": "Instructions:\ndocs.your-company.com/u/bs-400",
+			"ex2Title": "Bilingual for export",
+			"ex2Text": "Instructions / Betriebsanleitung:\ndocs.your-company.com/u/bs-400",
+			"ex3Title": "No room on the machine? On the packaging or accompanying document",
+			"ex3Text": "Instructions for model BS-400/2 online:\ndocs.your-company.com/u/bs-400",
+			"tip1": "Always add the address in plain text, in case the code gets scratched.",
+			"tip2": "Test the code on the real plate before you print the whole series.",
+			"tip3": "Use your own domain, so your company name is on the plate."
+		},
+		"scope": {
+			"label": "MODEL OR MACHINE",
+			"title": "One code per model or per machine?",
+			"modelTitle": "Per model",
+			"modelText": "Enough if the same instructions apply to every machine of a model. One code, one page – no matter how many you build.",
+			"machineTitle": "Per machine",
+			"machineText": "Useful for custom builds or when every machine has its own documents. You then create a separate page for each machine."
+		},
 		"compare": {
 			"label": "COMPARED",
 			"title": "More than a QR code pointing to a PDF.",
@@ -2639,7 +2669,7 @@
 			"q4": "Do I need one code per machine?",
 			"a4": "No, one code per model is enough – the regulation asks for instructions that match the model.",
 			"q5": "What does it cost?",
-			"a5": "Product pages are part of QRcodly Pro, without a setup fee. You find the current prices on our pricing page.",
+			"a5": "Product pages are part of QRcodly Pro: €{annual} per month billed annually or €{monthly} billed monthly, without a setup fee.",
 			"q6": "When does the Machinery Regulation apply – and what about older machines?",
 			"a6": "The Machinery Regulation (EU) 2023/1230 applies from 20 January 2027 and replaces the Machinery Directive 2006/42/EC. Machines placed on the market under the Directive before that date may still be sold (Art. 52). The rules on digital instructions therefore concern machines placed on the market from 20 January 2027.",
 			"q7": "How long must the digital instructions stay online?",
@@ -4627,7 +4657,7 @@
 			"label": "For manufacturers",
 			"title": "Providing operating instructions digitally?",
 			"text": "Product pages bundle instructions, safety information and declaration of conformity per model – with an archive of earlier versions.",
-			"cta": "View product pages"
+			"cta": "Go to digital manuals"
 		},
 		"faq": {
 			"title": "Frequently asked questions",
@@ -4831,6 +4861,185 @@
 					"excluded": "Excluded",
 					"notCounted": "not counted"
 				}
+			}
+		}
+	},
+	"guides": {
+		"common": {
+			"moreTitle": "Read more",
+			"checklist": {
+				"title": "Checklist: digital instructions for use",
+				"text": "Twelve points to tick off and print, with references to the Machinery Regulation."
+			},
+			"plate": {
+				"title": "QR code on the type plate",
+				"text": "What belongs on the plate, how large the code should be and what to check before printing."
+			},
+			"ctaTitle": "Instructions behind a QR code.",
+			"ctaText": "With QRcodly you create one page per model with your PDFs and print the matching QR code.",
+			"ctaButton": "View product pages",
+			"sourcesTitle": "Sources",
+			"sources": {
+				"regulation": "Regulation (EU) 2023/1230 on machinery (EUR-Lex)",
+				"dguv": "DGUV Test: digital instructions already permitted for machinery (German)",
+				"densoMargin": "DENSO WAVE: margin around the QR code",
+				"densoErrorCorrection": "DENSO WAVE: error correction"
+			},
+			"note": "Last checked: {date}. This page is general information, not legal advice. Ask a CE or legal adviser which rules apply to your product."
+		},
+		"checklist": {
+			"metaTitle": "Checklist: digital instructions under the Machinery Regulation",
+			"metaDescription": "Twelve points to tick off: what Machinery Regulation (EU) 2023/1230 requires for digital instructions. With article references, to print or save as a PDF.",
+			"breadcrumb": "Digital manual checklist",
+			"eyebrow": "Checklist",
+			"title": "Digital instructions for use: the Machinery Regulation checklist",
+			"subtitle": "The EU Machinery Regulation applies from 20 January 2027. It allows digital instructions for use, but sets conditions. Tick them off here one by one.",
+			"print": "Print or save as PDF",
+			"tip": "Our tip",
+			"article": "Art. {article}",
+			"paragraph": "Art. {article}({paragraph})",
+			"before": {
+				"title": "1. Clarify first",
+				"applies": {
+					"title": "Is the machine covered by the new regulation?",
+					"text": "It applies to machinery placed on the market from 20 January 2027."
+				},
+				"private": {
+					"title": "Could non-professionals use the machine?",
+					"text": "Then the essential safety information must be supplied on paper. This also applies if the machine is not intended for them but such use is foreseeable."
+				},
+				"countries": {
+					"title": "Which countries do you supply?",
+					"text": "Each country determines the language in which the instructions must be available."
+				}
+			},
+			"content": {
+				"title": "2. Content",
+				"model": {
+					"title": "Is the model clearly named?",
+					"text": "The instructions must clearly describe the product model they belong to."
+				},
+				"declaration": {
+					"title": "Can people get to the EU declaration of conformity?",
+					"text": "It accompanies the machine, or the instructions give the internet address or code where it can be found."
+				},
+				"versions": {
+					"title": "Are older versions still available?",
+					"text": "Owners of an older machine need the instructions that match it. So don’t simply delete old versions."
+				}
+			},
+			"access": {
+				"title": "3. Access",
+				"plate": {
+					"title": "Does the machine show how to access the instructions?",
+					"text": "Only if that is not possible may the information go on the packaging or in an accompanying document."
+				},
+				"download": {
+					"title": "Can the instructions be printed, downloaded and saved?",
+					"text": "Users must be able to access them at all times, especially when the machine breaks down."
+				},
+				"test": {
+					"title": "Have you tested the access yourself?",
+					"text": "Scan the code with several phones, ideally where the machine will stand. No login should be needed."
+				}
+			},
+			"duration": {
+				"title": "4. Paper and duration",
+				"paper": {
+					"title": "Can you supply a paper version?",
+					"text": "Users who ask for it at the time of purchase get it free of charge within one month. Decide who prints and ships it."
+				},
+				"online": {
+					"title": "Do the instructions stay online long enough?",
+					"text": "The requirement is the expected lifetime of the machine, and at least ten years after it is placed on the market. If you sell a model for years, the last machine sold counts too. A similar period applies to a digital declaration of conformity (paragraph 8)."
+				},
+				"provider": {
+					"title": "What happens if you change provider?",
+					"text": "Keep all PDFs yourself as well. With your own domain, you decide where the address on the plate leads."
+				}
+			},
+			"us": {
+				"title": "What QRcodly does for you – and what it doesn’t.",
+				"doesTitle": "What you get",
+				"does1": "One page per model with instructions, safety information and declaration of conformity as PDFs.",
+				"does2": "Several languages, and earlier versions stay available.",
+				"does3": "A QR code that stays the same when you replace a file.",
+				"does4": "A button that lets customers ask you for a paper version by e-mail.",
+				"notTitle": "What stays with you",
+				"not1": "We don’t check whether your instructions are complete and correct.",
+				"not2": "You print and ship paper versions yourself.",
+				"not3": "The page is online as long as your Pro subscription runs. When it ends, the page goes offline. As the manufacturer, you have to make sure the instructions stay available long enough."
+			},
+			"faq": {
+				"title": "Frequently asked questions",
+				"q1": "Is a QR code mandatory?",
+				"a1": "No. The regulation only requires the machine to show how to access the digital instructions. A QR code is a practical way, a web address is another.",
+				"q2": "Do instructions have to be digital now?",
+				"a2": "No. You may provide them digitally, but you don’t have to. Paper instructions are still allowed.",
+				"q3": "What about machinery placed on the market before 20 January 2027?",
+				"a3": "It falls under the Machinery Directive 2006/42/EC. According to DGUV Test, the updated guide to the directive (§ 255) also allows digital instructions.",
+				"q4": "Does this also apply to partly completed machinery?",
+				"a4": "It has its own rules in Article 11. Assembly instructions may be digital too, under similar conditions: for example, they must stay online for at least ten years."
+			}
+		},
+		"plate": {
+			"metaTitle": "QR code on the type plate: size, content and material",
+			"metaDescription": "How large should the QR code on a type plate be, and what must be next to it? With a size table, the details the Machinery Regulation requires and printing tips.",
+			"breadcrumb": "QR code on the type plate",
+			"eyebrow": "Guide",
+			"title": "How to put a QR code on a type plate",
+			"subtitle": "A plate lasts for many years, and so does a mistake on it. Here is what belongs on it, how large the code should be and what to test before the full run.",
+			"must": {
+				"title": "What must be on the machine",
+				"text": "Article 10 of the Machinery Regulation requires these details. If they don’t fit on the machine, they may go on the packaging or in the accompanying documents.",
+				"m1": "Model and series or type",
+				"m2": "Year of construction, meaning the year in which manufacturing was completed",
+				"m3": "Batch or serial number, if there is one",
+				"m4": "Name or trade mark, postal address and website of the manufacturer",
+				"m5": "E-mail address or another digital contact",
+				"m6": "For digital instructions: how to access them",
+				"note": "This list is not complete: the CE marking and, depending on the machine, further details are added."
+			},
+			"size": {
+				"title": "How large does the QR code need to be?",
+				"text": "The longer the address, the more modules (small squares) the code has and the more space it needs. The table shows the edge length including the white margin, at error correction level Q.",
+				"address": "Length of the address",
+				"module": "{size, number} mm per module",
+				"upTo": "up to {count} characters",
+				"note": "These are rounded guide values, not requirements from a standard. “https://” counts too. As a rule of thumb, the code should be at least one tenth as wide as the distance it is scanned from. If in doubt, choose the larger version."
+			},
+			"tips": {
+				"title": "How the code stays readable",
+				"t1Title": "High error correction",
+				"t1Text": "For places where codes get dirty, QR code inventor DENSO WAVE names levels Q or H. QRcodly creates codes with level Q.",
+				"t2Title": "Keep the margin clear",
+				"t2Text": "Four modules of space must stay free all around the code. No text, no line, no screw.",
+				"t3Title": "Dark on light, ideally matt",
+				"t3Text": "Reflective metal makes scanning difficult. Ask the plate maker for a sample on the real material.",
+				"t4Title": "Easy to reach",
+				"t4Text": "It should be possible to scan the code without opening a cover or reaching into the danger zone."
+			},
+			"steps": {
+				"title": "Before you print the full run",
+				"s1Title": "Add the address in plain text",
+				"s1Text": "That way people can still get to the instructions if the code is damaged.",
+				"s2Title": "Use a short address",
+				"s2Text": "Fewer characters mean fewer modules, so the code stays readable even on small plates.",
+				"s3Title": "Use your own domain",
+				"s3Text": "Then your company name is on the plate, and you can still decide later where the address leads.",
+				"s4Title": "Export as SVG",
+				"s4Text": "SVG stays sharp at any size. A small PNG gets blurry when enlarged.",
+				"s5Title": "Test a sample",
+				"s5Text": "Scan a finished plate with several phones, also in poor light and from the later distance."
+			},
+			"faq": {
+				"title": "Frequently asked questions",
+				"q1": "Can I change the code after printing?",
+				"a1": "Not the printed code, but what is behind it. With a QRcodly product page you replace the PDFs and the code on the plate stays the same.",
+				"q2": "Is one code enough for all machines of a model?",
+				"a2": "Yes, if the same instructions apply to all of them. Custom builds with their own documents need their own page with its own code.",
+				"q3": "What happens to the code if I end my QRcodly subscription?",
+				"a3": "The product page then goes offline and the code no longer leads to the instructions. If you use your own domain, you can point it to another server and offer the instructions there at the same address."
 			}
 		}
 	}

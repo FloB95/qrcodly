@@ -1,10 +1,12 @@
 import { ProductCtaSection } from '@/components/products/ProductCtaSection';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import { DigitalManualBanner } from '@/components/products/hosted-pages/DigitalManualBanner';
 import { PricingCard } from '@/components/plans/PricingCard';
 import Container from '@/components/ui/container';
 import { Heading } from '@/components/ui/heading';
 import { SUPPORTED_LANGUAGES } from '@/i18n/routing';
+import { PRO_PRICES } from '@/lib/plan.config';
 import { marketingMetadata } from '@/components/marketing/seo';
 import type { DefaultPageParams } from '@/types/page';
 import { auth } from '@clerk/nextjs/server';
@@ -37,8 +39,8 @@ export default async function Page({ params }: DefaultPageParams) {
 		},
 		{
 			slug: 'pro' as const,
-			priceMonthly: '8,99',
-			priceAnnual: '6,99',
+			priceMonthly: PRO_PRICES.monthly,
+			priceAnnual: PRO_PRICES.annual,
 		},
 	];
 
@@ -69,6 +71,14 @@ export default async function Page({ params }: DefaultPageParams) {
 					))}
 				</div>
 			</Container>
+
+			<section className="pb-10 sm:pb-16">
+				<Container>
+					<div className="sm:px-6 lg:px-8">
+						<DigitalManualBanner locale={locale} />
+					</div>
+				</Container>
+			</section>
 
 			<ProductCtaSection
 				title={tHome('cta.title')}

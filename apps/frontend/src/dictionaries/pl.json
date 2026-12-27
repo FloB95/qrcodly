@@ -387,7 +387,11 @@
 		"digitalManualLink": "Instrukcja cyfrowa",
 		"digitalManualDesc": "Instrukcje pod kodem QR",
 		"hostedPdfLink": "Landing page PDF",
-		"hostedPdfDesc": "Udostępniaj i podmieniaj PDF-y kodem QR"
+		"hostedPdfDesc": "Udostępniaj i podmieniaj PDF-y kodem QR",
+		"manualChecklistLink": "Lista kontrolna instrukcji",
+		"manualChecklistDesc": "Instrukcja cyfrowa według rozporządzenia maszynowego",
+		"typePlateLink": "Kod QR na tabliczce",
+		"typePlateDesc": "Rozmiar, treść i materiał"
 	},
 	"footer": {
 		"tagline": "Platforma kodów QR open source. Twórz, zarządzaj i śledź kody QR z łatwością.",
@@ -407,7 +411,9 @@
 		"contact": "Kontakt",
 		"qrCodeCopyright": "QR code is a registered trademark of DENSO WAVE INCORPORATED. All other trademarks belong to their respective owners.",
 		"scanner": "Skaner kodów QR",
-		"girocode": "Generator kodów QR EPC"
+		"girocode": "Generator kodów QR EPC",
+		"digitalManual": "Instrukcja cyfrowa",
+		"manualChecklist": "Lista kontrolna instrukcji"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -1180,7 +1186,9 @@
 					"filesHint": "PDF, okładki i logo",
 					"count": "{used} / {limit}",
 					"directHint": "PDF otwierany bezpośrednio nie zajmuje strony docelowej.",
-					"over": "To przekracza limit Twojego planu. Usuń coś, aby zapisać."
+					"over": "To przekracza limit Twojego planu. Usuń coś, aby zapisać.",
+					"more": "Potrzebujesz więcej? <contact>Napisz do nas</contact>, znajdziemy rozwiązanie.",
+					"moreSubject": "Więcej stron PDF i stron produktów"
 				},
 				"nextStep": "Dalej: {step}"
 			},
@@ -2536,7 +2544,7 @@
 			"secondary": "Jak to działa",
 			"point1": "Bez projektu wdrożeniowego",
 			"point2": "Twoi klienci nie potrzebują aplikacji",
-			"point3": "W ramach QRcodly Pro"
+			"point3": "Pro od {annual} €/mies. przy płatności rocznej"
 		},
 		"band": {
 			"label": "ROZPORZĄDZENIE W SPRAWIE MASZYN (UE) 2023/1230",
@@ -2610,6 +2618,28 @@
 			"r6Answer": "Online, dopóki trwa Twój plan Pro – uwzględnij 10 lat",
 			"note": "QRcodly zapewnia funkcje techniczne dla instrukcji cyfrowych. To, czy Twoja instrukcja spełnia wymogi rozporządzenia, zależy od treści, języków i terminów – za to odpowiada producent. Ta strona nie jest poradą prawną."
 		},
+		"plate": {
+			"label": "TABLICZKA ZNAMIONOWA",
+			"title": "Co można umieścić na tabliczce znamionowej.",
+			"text": "Rozporządzenie nie wymaga kodu QR ani konkretnego brzmienia. Na maszynie musi jednak być podane, jak uzyskać dostęp do instrukcji. Może to wyglądać tak:",
+			"ex1Title": "Krótko, obok kodu",
+			"ex1Text": "Instrukcja obsługi:\ndocs.twoja-firma.pl/u/bs-400",
+			"ex2Title": "Dwujęzycznie na eksport",
+			"ex2Text": "Instrukcja obsługi / Instructions:\ndocs.twoja-firma.pl/u/bs-400",
+			"ex3Title": "Brak miejsca na maszynie? Na opakowaniu lub w dokumencie towarzyszącym",
+			"ex3Text": "Instrukcja do modelu BS-400/2 online:\ndocs.twoja-firma.pl/u/bs-400",
+			"tip1": "Zawsze podaj też adres zapisany tekstem – na wypadek porysowania kodu.",
+			"tip2": "Przetestuj kod na prawdziwej tabliczce, zanim wydrukujesz całą serię.",
+			"tip3": "Użyj własnej domeny, a na tabliczce znajdzie się nazwa Twojej firmy."
+		},
+		"scope": {
+			"label": "MODEL CZY MASZYNA",
+			"title": "Jeden kod na model czy na maszynę?",
+			"modelTitle": "Na model",
+			"modelText": "Wystarczy, jeśli ta sama instrukcja dotyczy wszystkich maszyn danego modelu. Jeden kod, jedna strona – niezależnie od liczby sztuk.",
+			"machineTitle": "Na maszynę",
+			"machineText": "Przydatne przy wykonaniach specjalnych lub gdy każda maszyna ma własną dokumentację. Wtedy tworzysz osobną stronę dla każdej maszyny."
+		},
 		"compare": {
 			"label": "PORÓWNANIE",
 			"title": "Więcej niż kod QR prowadzący do PDF.",
@@ -2639,7 +2669,7 @@
 			"q4": "Czy potrzebuję kodu dla każdej maszyny?",
 			"a4": "Nie, wystarczy jeden kod na model – rozporządzenie wymaga instrukcji odpowiadającej modelowi.",
 			"q5": "Ile to kosztuje?",
-			"a5": "Strony produktów są częścią QRcodly Pro, bez opłaty wdrożeniowej. Aktualne ceny znajdziesz na naszej stronie z cennikiem.",
+			"a5": "Strony produktów są częścią QRcodly Pro: {annual} € miesięcznie przy płatności rocznej lub {monthly} € przy płatności miesięcznej, bez opłaty wdrożeniowej.",
 			"q6": "Od kiedy obowiązuje rozporządzenie maszynowe i co ze starszymi maszynami?",
 			"a6": "Rozporządzenie (UE) 2023/1230 w sprawie maszyn stosuje się od 20 stycznia 2027 r. i zastępuje dyrektywę 2006/42/WE. Maszyny wprowadzone do obrotu zgodnie z dyrektywą przed tą datą mogą być nadal sprzedawane (art. 52). Zasady dotyczące cyfrowej instrukcji obejmują więc maszyny wprowadzane do obrotu od 20 stycznia 2027 r.",
 			"q7": "Jak długo cyfrowa instrukcja musi być dostępna online?",
@@ -4627,7 +4657,7 @@
 			"label": "Dla producentów",
 			"title": "Chcesz udostępniać instrukcje obsługi w formie cyfrowej?",
 			"text": "Strony produktów łączą instrukcję, informacje o bezpieczeństwie i deklarację zgodności dla każdego modelu – z archiwum wcześniejszych wersji.",
-			"cta": "Zobacz strony produktów"
+			"cta": "Zobacz instrukcje cyfrowe"
 		},
 		"faq": {
 			"title": "Najczęstsze pytania",
@@ -4831,6 +4861,185 @@
 					"excluded": "Wykluczone",
 					"notCounted": "nie liczy się"
 				}
+			}
+		}
+	},
+	"guides": {
+		"common": {
+			"moreTitle": "Czytaj dalej",
+			"checklist": {
+				"title": "Lista kontrolna: cyfrowa instrukcja obsługi",
+				"text": "Dwanaście punktów do odhaczenia i wydruku, z odniesieniami do rozporządzenia maszynowego."
+			},
+			"plate": {
+				"title": "Kod QR na tabliczce znamionowej",
+				"text": "Co powinno być na tabliczce, jak duży powinien być kod i co sprawdzić przed drukiem."
+			},
+			"ctaTitle": "Instrukcje pod kodem QR.",
+			"ctaText": "W QRcodly tworzysz jedną stronę na model ze swoimi plikami PDF i drukujesz pasujący kod QR.",
+			"ctaButton": "Zobacz strony produktów",
+			"sourcesTitle": "Źródła",
+			"sources": {
+				"regulation": "Rozporządzenie (UE) 2023/1230 w sprawie maszyn (EUR-Lex)",
+				"dguv": "DGUV Test: cyfrowa instrukcja obsługi, już dziś dopuszczalna dla maszyn (po niemiecku)",
+				"densoMargin": "DENSO WAVE: margines wokół kodu QR (po angielsku)",
+				"densoErrorCorrection": "DENSO WAVE: korekcja błędów (po angielsku)"
+			},
+			"note": "Ostatnia weryfikacja: {date}. Ta strona zawiera ogólne informacje i nie jest poradą prawną. O to, jakie przepisy dotyczą Twojego produktu, zapytaj doradcę prawnego lub doradcę CE."
+		},
+		"checklist": {
+			"metaTitle": "Lista kontrolna: cyfrowa instrukcja według rozporządzenia maszynowego",
+			"metaDescription": "Dwanaście punktów do odhaczenia: czego rozporządzenie (UE) 2023/1230 wymaga od instrukcji cyfrowych. Z numerami artykułów, do wydruku lub zapisu jako PDF.",
+			"breadcrumb": "Lista kontrolna instrukcji cyfrowej",
+			"eyebrow": "Lista kontrolna",
+			"title": "Cyfrowa instrukcja obsługi: lista kontrolna do rozporządzenia maszynowego",
+			"subtitle": "Od 20 stycznia 2027 stosuje się unijne rozporządzenie maszynowe. Dopuszcza ono instrukcje cyfrowe, ale stawia warunki. Tutaj odhaczysz je po kolei.",
+			"print": "Drukuj lub zapisz jako PDF",
+			"tip": "Nasza wskazówka",
+			"article": "Art. {article}",
+			"paragraph": "Art. {article} ust. {paragraph}",
+			"before": {
+				"title": "1. Najpierw ustal",
+				"applies": {
+					"title": "Czy maszyna podlega nowemu rozporządzeniu?",
+					"text": "Dotyczy ono maszyn wprowadzanych do obrotu od 20 stycznia 2027."
+				},
+				"private": {
+					"title": "Czy z maszyny mogą korzystać osoby prywatne?",
+					"text": "Wtedy najważniejsze informacje o bezpieczeństwie trzeba dostarczyć na papierze. Także wtedy, gdy maszyna nie jest dla nich przeznaczona, ale takie użycie da się przewidzieć."
+				},
+				"countries": {
+					"title": "Do jakich krajów dostarczasz?",
+					"text": "Każdy kraj określa, w jakim języku musi być dostępna instrukcja."
+				}
+			},
+			"content": {
+				"title": "2. Treść",
+				"model": {
+					"title": "Czy model jest jasno podany?",
+					"text": "Z instrukcji musi jasno wynikać, do którego modelu produktu się odnosi."
+				},
+				"declaration": {
+					"title": "Czy można dotrzeć do deklaracji zgodności UE?",
+					"text": "Jest dołączona do maszyny albo instrukcja podaje adres internetowy lub kod, pod którym można ją znaleźć."
+				},
+				"versions": {
+					"title": "Czy starsze wersje są nadal dostępne?",
+					"text": "Właściciel starszej maszyny potrzebuje instrukcji, która do niej pasuje. Nie usuwaj więc po prostu starych wersji."
+				}
+			},
+			"access": {
+				"title": "3. Dostęp",
+				"plate": {
+					"title": "Czy na maszynie podano, jak dotrzeć do instrukcji?",
+					"text": "Tylko jeśli to niemożliwe, informacja może znaleźć się na opakowaniu lub w dołączonym dokumencie."
+				},
+				"download": {
+					"title": "Czy instrukcję można wydrukować, pobrać i zapisać?",
+					"text": "Użytkownicy muszą mieć do niej dostęp w każdej chwili, zwłaszcza podczas awarii maszyny."
+				},
+				"test": {
+					"title": "Czy dostęp został przetestowany?",
+					"text": "Zeskanuj kod kilkoma telefonami, najlepiej tam, gdzie będzie stała maszyna. Logowanie nie powinno być potrzebne."
+				}
+			},
+			"duration": {
+				"title": "4. Papier i czas",
+				"paper": {
+					"title": "Czy możesz dostarczyć wersję papierową?",
+					"text": "Kto poprosi o nią przy zakupie, otrzymuje ją bezpłatnie w ciągu miesiąca. Ustal, kto drukuje i wysyła."
+				},
+				"online": {
+					"title": "Czy instrukcja będzie online wystarczająco długo?",
+					"text": "Wymagany jest przewidywany okres użytkowania maszyny, a co najmniej dziesięć lat od wprowadzenia jej do obrotu. Jeśli sprzedajesz model przez lata, liczy się też ostatnia sprzedana maszyna. Dla cyfrowej deklaracji zgodności obowiązuje podobny okres (ust. 8)."
+				},
+				"provider": {
+					"title": "Co się stanie, gdy zmienisz dostawcę?",
+					"text": "Przechowuj wszystkie pliki PDF także u siebie. Mając własną domenę, decydujesz, dokąd prowadzi adres na tabliczce."
+				}
+			},
+			"us": {
+				"title": "Co QRcodly robi za Ciebie, a czego nie.",
+				"doesTitle": "Co dostajesz",
+				"does1": "Jedną stronę na model z instrukcją, informacjami o bezpieczeństwie i deklaracją zgodności w PDF.",
+				"does2": "Wiele języków, a wcześniejsze wersje pozostają dostępne.",
+				"does3": "Kod QR, który się nie zmienia, gdy podmieniasz plik.",
+				"does4": "Przycisk, którym klienci e-mailem poproszą Cię o wersję papierową.",
+				"notTitle": "Co pozostaje po Twojej stronie",
+				"not1": "Nie sprawdzamy, czy Twoja instrukcja jest kompletna i poprawna.",
+				"not2": "Wersje papierowe drukujesz i wysyłasz samodzielnie.",
+				"not3": "Strona jest online tak długo, jak trwa Twoja subskrypcja Pro. Gdy się skończy, strona przestaje być dostępna. Jako producent musisz zadbać o to, by instrukcja była dostępna wystarczająco długo."
+			},
+			"faq": {
+				"title": "Częste pytania",
+				"q1": "Czy kod QR jest obowiązkowy?",
+				"a1": "Nie. Rozporządzenie wymaga tylko, by na maszynie podano, jak dotrzeć do instrukcji cyfrowej. Kod QR to praktyczny sposób, adres internetowy to inny.",
+				"q2": "Czy instrukcja musi być teraz cyfrowa?",
+				"a2": "Nie. Możesz udostępnić ją cyfrowo, ale nie musisz. Instrukcja na papierze nadal jest dozwolona.",
+				"q3": "Co z maszynami wprowadzonymi do obrotu przed 20 stycznia 2027?",
+				"a3": "Dotyczy ich dyrektywa maszynowa 2006/42/WE. Według DGUV Test zaktualizowany przewodnik do dyrektywy (§ 255) również dopuszcza instrukcje cyfrowe.",
+				"q4": "Czy dotyczy to też maszyn nieukończonych?",
+				"a4": "Mają one własne zasady w artykule 11. Instrukcja montażu też może być cyfrowa, na podobnych warunkach: musi na przykład być online co najmniej dziesięć lat."
+			}
+		},
+		"plate": {
+			"metaTitle": "Kod QR na tabliczce znamionowej: rozmiar, treść i materiał",
+			"metaDescription": "Jak duży powinien być kod QR na tabliczce i co musi być obok? Z tabelą rozmiarów, danymi wymaganymi przez rozporządzenie maszynowe i wskazówkami do druku.",
+			"breadcrumb": "Kod QR na tabliczce",
+			"eyebrow": "Poradnik",
+			"title": "Jak dobrze umieścić kod QR na tabliczce znamionowej",
+			"subtitle": "Tabliczka służy wiele lat, a błąd na niej niestety też. Tu przeczytasz, co powinna zawierać, jak duży powinien być kod i co sprawdzić przed serią.",
+			"must": {
+				"title": "Co musi być na maszynie",
+				"text": "Tych danych wymaga artykuł 10 rozporządzenia maszynowego. Jeśli nie mieszczą się na maszynie, mogą być na opakowaniu lub w dołączonych dokumentach.",
+				"m1": "Model oraz seria lub typ",
+				"m2": "Rok budowy, czyli rok zakończenia produkcji",
+				"m3": "Numer partii lub numer seryjny, jeśli istnieje",
+				"m4": "Nazwa lub znak towarowy, adres pocztowy i strona internetowa producenta",
+				"m5": "Adres e-mail lub inny kontakt cyfrowy",
+				"m6": "Przy instrukcji cyfrowej: jak uzyskać do niej dostęp",
+				"note": "Lista nie jest kompletna: dochodzi oznakowanie CE i, zależnie od maszyny, inne dane."
+			},
+			"size": {
+				"title": "Jak duży musi być kod QR?",
+				"text": "Im dłuższy adres, tym więcej modułów (kwadracików) ma kod i tym więcej miejsca potrzebuje. Tabela pokazuje długość boku z białym marginesem, przy korekcji błędów Q.",
+				"address": "Długość adresu",
+				"module": "{size, number} mm na moduł",
+				"upTo": "do {count} znaków",
+				"note": "To zaokrąglone wartości orientacyjne, a nie wymagania normy. „https://” też się liczy. Ogólna zasada: szerokość kodu powinna wynosić co najmniej jedną dziesiątą odległości skanowania. W razie wątpliwości wybierz większy rozmiar."
+			},
+			"tips": {
+				"title": "Jak zachować czytelność kodu",
+				"t1Title": "Wysoka korekcja błędów",
+				"t1Text": "Tam, gdzie kody się brudzą, twórca kodu QR DENSO WAVE wskazuje poziomy Q lub H. QRcodly tworzy kody z poziomem Q.",
+				"t2Title": "Zostaw wolny margines",
+				"t2Text": "Wokół kodu muszą pozostać wolne cztery moduły. Bez tekstu, linii i śrub.",
+				"t3Title": "Ciemny na jasnym, najlepiej matowy",
+				"t3Text": "Błyszczący metal utrudnia skanowanie. Poproś producenta tabliczek o próbkę na docelowym materiale.",
+				"t4Title": "Łatwo dostępny",
+				"t4Text": "Kod powinno dać się zeskanować bez otwierania osłony i sięgania do strefy niebezpiecznej."
+			},
+			"steps": {
+				"title": "Zanim wydrukujesz całą serię",
+				"s1Title": "Dodaj adres zapisany tekstem",
+				"s1Text": "Dzięki temu można dotrzeć do instrukcji także przy uszkodzonym kodzie.",
+				"s2Title": "Użyj krótkiego adresu",
+				"s2Text": "Mniej znaków to mniej modułów, więc kod jest czytelny także na małych tabliczkach.",
+				"s3Title": "Użyj własnej domeny",
+				"s3Text": "Na tabliczce jest wtedy nazwa Twojej firmy, a Ty także później decydujesz, dokąd prowadzi adres.",
+				"s4Title": "Eksportuj jako SVG",
+				"s4Text": "SVG jest ostry w każdym rozmiarze. Mały plik PNG po powiększeniu staje się nieostry.",
+				"s5Title": "Przetestuj próbkę",
+				"s5Text": "Zeskanuj gotową tabliczkę kilkoma telefonami, także przy słabym świetle i z docelowej odległości."
+			},
+			"faq": {
+				"title": "Częste pytania",
+				"q1": "Czy mogę zmienić kod po wydruku?",
+				"a1": "Wydrukowanego kodu nie, ale to, co się pod nim kryje, tak. Na stronie produktu QRcodly podmieniasz pliki PDF, a kod na tabliczce pozostaje ten sam.",
+				"q2": "Czy jeden kod wystarczy dla wszystkich maszyn danego modelu?",
+				"a2": "Tak, jeśli wszystkie mają tę samą instrukcję. Wykonania specjalne z własną dokumentacją potrzebują osobnej strony i osobnego kodu.",
+				"q3": "Co się stanie z kodem, gdy zakończę subskrypcję QRcodly?",
+				"a3": "Strona produktu przestaje być dostępna, a kod nie prowadzi już do instrukcji. Mając własną domenę, możesz skierować ją na inny serwer i udostępnić tam instrukcję pod tym samym adresem."
 			}
 		}
 	}
