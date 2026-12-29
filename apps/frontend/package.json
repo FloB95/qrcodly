@@ -71,7 +71,6 @@
 		"jszip": "^3.10.1",
 		"lucide-react": "^1.24.0",
 		"next": "^16.5.1",
-		"next-axiom": "^1.10.0",
 		"next-intl": "^4.13.2",
 		"next-themes": "^0.4.6",
 		"posthog-js": "^1.403.0",

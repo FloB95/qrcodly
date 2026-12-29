@@ -49,7 +49,7 @@ k6 waits for open dashboard tabs before it writes the reports. Afterwards `resul
 - Destination URLs come from a 25-URL pool, so Google Web Risk lookups stay cached.
 - Scans (`SCAN_RATE`) are off by default: they write Umami analytics and are limited to
   200/min per IP by the backend.
-- Load-test traffic is recognisable in Axiom by `qrcodly-loadtest` in the user agent.
+- Load-test traffic is recognisable in the logs by `qrcodly-loadtest` in the user agent.
 
 ## Side effects to expect
 

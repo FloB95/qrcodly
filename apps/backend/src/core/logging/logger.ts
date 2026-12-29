@@ -1,8 +1,4 @@
-import pino, {
-	TransportMultiOptions,
-	TransportTargetOptions,
-	type Logger as PinoLogger,
-} from 'pino';
+import pino, { type Logger as PinoLogger, type LoggerOptions } from 'pino';
 import { logger as sentryLogger } from '@sentry/node';
 import { singleton } from 'tsyringe';
 import { env } from '@/core/config/env';
@@ -19,6 +15,18 @@ export const errorSerializer = (error: unknown) =>
 	error instanceof Error ? pino.stdSerializers.err(error) : error;
 
 /**
+ * JSON lines in production, so Dozzle and Loki can read the fields; readable text locally.
+ * Levels are written by name because log viewers do not know pino's numeric ones.
+ */
+const outputOptions: LoggerOptions =
+	env.NODE_ENV === 'production'
+		? {
+				timestamp: pino.stdTimeFunctions.isoTime,
+				formatters: { level: (label) => ({ level: label }) },
+			}
+		: { transport: { target: 'pino-pretty' } };
+
+/**
  * Implementation of the ILogger interface using Pino.
  */
 @singleton()
@@ -26,33 +34,9 @@ export class Logger implements ILogger {
 	private logger: PinoLogger;
 
 	constructor() {
-		const pinoPrettyTransport: TransportTargetOptions = {
-			target: 'pino-pretty',
-			level: env.LOG_LEVEL,
-		};
-
-		const targets: TransportTargetOptions[] = [pinoPrettyTransport];
-
-		if (env.AXIOM_DATASET && env.AXIOM_TOKEN) {
-			const axiomTransport: TransportTargetOptions = {
-				target: '@axiomhq/pino',
-				level: env.LOG_LEVEL,
-				options: {
-					dataset: env.AXIOM_DATASET,
-					token: env.AXIOM_TOKEN,
-				},
-			};
-
-			targets.push(axiomTransport);
-		}
-
-		const transports: TransportMultiOptions = {
-			targets: targets,
-		};
-
 		this.logger = pino({
 			level: env.LOG_LEVEL,
-			transport: transports,
+			...outputOptions,
 			name: 'backend-log',
 			enabled: !IN_TEST,
 			serializers: {

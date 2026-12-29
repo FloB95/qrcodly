@@ -1,41 +1,25 @@
-import pino, { type Logger as PinoLogger, type TransportTargetOptions } from 'pino';
+import pino from 'pino';
 import { env } from './env.js';
 
 /**
- * Structured logging for the MCP server.
- *
- * Ships to the same Axiom dataset as the backend, tagged `name: "mcp-log"` so the two are
- * separable in APL (the backend uses `name: "backend-log"`, the Next.js frontend
- * `source: "middleware"`).
+ * Structured logging for the MCP server: JSON lines on stdout in production, readable text
+ * locally. Tagged `name: "mcp-log"`, the backend uses `name: "backend-log"`.
  *
  * Deliberately never logs tool arguments or results: WiFi passwords, vCard contact details and
- * email addresses all pass through these tools, and this dataset has a far longer retention and
- * a far wider audience than the API itself.
+ * email addresses all pass through these tools, and the logs have a far wider audience than the
+ * API itself.
  */
-function buildLogger(): PinoLogger {
-	const targets: TransportTargetOptions[] = [
-		{ target: 'pino-pretty', level: env.LOG_LEVEL, options: { destination: 1 } },
-	];
-
-	if (env.AXIOM_DATASET && env.AXIOM_TOKEN) {
-		targets.push({
-			target: '@axiomhq/pino',
-			level: env.LOG_LEVEL,
-			options: { dataset: env.AXIOM_DATASET, token: env.AXIOM_TOKEN },
-		});
-	}
-
-	return pino({
-		level: env.LOG_LEVEL,
-		name: 'mcp-log',
-		base: { env: env.NODE_ENV },
-		transport: { targets },
-	});
-}
-
-export const logger = buildLogger();
-
-export const axiomEnabled = !!(env.AXIOM_DATASET && env.AXIOM_TOKEN);
+export const logger = pino({
+	level: env.LOG_LEVEL,
+	name: 'mcp-log',
+	base: { env: env.NODE_ENV },
+	...(env.NODE_ENV === 'production'
+		? {
+				timestamp: pino.stdTimeFunctions.isoTime,
+				formatters: { level: (label: string) => ({ level: label }) },
+			}
+		: { transport: { target: 'pino-pretty' } }),
+});
 
 /** Identifies the connected agent, as reported during MCP `initialize`. */
 export interface McpClientInfo {

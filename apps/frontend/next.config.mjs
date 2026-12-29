@@ -1,5 +1,4 @@
 import { withSentryConfig } from '@sentry/nextjs';
-import { withAxiom } from 'next-axiom';
 import { env } from './src/env.js';
 import createNextIntlPlugin from 'next-intl/plugin';
 import path from 'path';
@@ -115,7 +114,6 @@ const config = {
 	},
 };
 
-// Combine both Sentry and Axiom configurations
 const sentryOptions = {
 	org: 'fb-development',
 	project: 'qrcodly',
@@ -135,6 +133,4 @@ const sentryOptions = {
 const withNextIntl = createNextIntlPlugin();
 const withMDX = createMDX();
 
-export default withBundleAnalyzer(
-	withAxiom(withNextIntl(withMDX(withSentryConfig(config, sentryOptions)))),
-);
+export default withBundleAnalyzer(withNextIntl(withMDX(withSentryConfig(config, sentryOptions))));

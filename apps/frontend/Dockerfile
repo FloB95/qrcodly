@@ -10,7 +10,7 @@
 # NEXT_PUBLIC_* values are inlined into the bundle by `next build`, so they are build args, not
 # runtime env: one image per environment (prod, staging — .github/workflows/container.yml).
 # None of them is secret, they all end up in the browser. Server-only values (CLERK_SECRET_KEY,
-# INTERNAL_API_SECRET, AXIOM_*, API_INTERNAL_URL) are read at runtime and never enter the image.
+# INTERNAL_API_SECRET, API_INTERNAL_URL) are read at runtime and never enter the image.
 #
 # The build fetches the API spec for the docs pages (src/lib/openapi.ts) — from OPENAPI_URL if
 # set, otherwise from NEXT_PUBLIC_API_URL. That address must be reachable from the build.

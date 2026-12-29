@@ -92,7 +92,7 @@ See per-app READMEs for architecture details:
 | **Auth**       | Clerk                                                                                   |
 | **Billing**    | Stripe                                                                                  |
 | **Analytics**  | Umami, PostHog                                                                          |
-| **Monitoring** | Axiom, Sentry                                                                           |
+| **Monitoring** | Sentry, Prometheus, Grafana, Loki                                                       |
 
 ## Prerequisites
 

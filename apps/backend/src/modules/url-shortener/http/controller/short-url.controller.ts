@@ -685,7 +685,7 @@ export class ShortUrlController extends AbstractController {
 
 		shortUrlScans.add(1);
 
-		// Logged per scan so the scan count can be broken down by client in Axiom — the
+		// Logged per scan so the scan count can be broken down by client in the logs — the
 		// forwarded user agent only exists in the body here, never on the request itself.
 		this.logger.info('short_url.scan', {
 			shortCode,
