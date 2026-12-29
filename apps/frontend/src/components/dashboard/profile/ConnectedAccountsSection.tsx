@@ -1,7 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useUser } from '@clerk/nextjs';
+import { useState, useEffect, useCallback } from 'react';
+import { useUser, useReverification } from '@clerk/nextjs';
+import { isReverificationCancelledError } from '@clerk/nextjs/errors';
+import * as Sentry from '@sentry/nextjs';
 import { LinkIcon, TrashIcon } from '@heroicons/react/24/outline';
 import { useTranslations } from 'next-intl';
 import { toast } from '@/components/ui/use-toast';
@@ -216,15 +218,21 @@ export function ConnectedAccountsSection() {
 		}
 	}, [user]);
 
+	const destroyAccountWithReverification = useReverification(
+		useCallback(async (account: ExternalAccount) => account.destroy(), []),
+	);
+
 	const handleRemoveAccount = async (accountId: string) => {
 		try {
 			const accountToRemove = accounts.find((a) => a.id === accountId);
 			if (accountToRemove) {
-				await accountToRemove.destroy();
+				await destroyAccountWithReverification(accountToRemove);
 				setAccounts((prev) => prev.filter((a) => a.id !== accountId));
 				toast({ title: t('accountRemoved') });
 			}
-		} catch {
+		} catch (error) {
+			if (isReverificationCancelledError(error)) return;
+			Sentry.captureException(error, { tags: { action: 'connected-account-remove' } });
 			toast({ title: t('accountRemoveError'), variant: 'destructive' });
 		}
 	};

@@ -168,7 +168,7 @@ describe('QR code golden images', () => {
 	let browser: Browser;
 	let page: Page;
 
-	const rasterize = (svg: string, golden: TGoldenCase): Buffer =>
+	const rasterize = (svg: string, golden: TGoldenCase): Promise<Buffer> =>
 		renderUseCase['rasterize'](svg, golden.config.width);
 
 	beforeAll(async () => {
@@ -229,7 +229,7 @@ describe('QR code golden images', () => {
 
 			expect(path).toBeDefined();
 			await expectGolden(
-				rasterize(svg, golden),
+				await rasterize(svg, golden),
 				'resvg',
 				goldenFile('resvg', golden),
 				`${golden.id} preview`,
@@ -245,7 +245,7 @@ describe('QR code golden images', () => {
 				[withLogo(golden, logo?.dataUrl), golden.data] as const,
 			);
 			await expectGolden(
-				rasterize(svg, golden),
+				await rasterize(svg, golden),
 				'resvg',
 				goldenFile('resvg', golden, golden.ownBrowserPreview ? '.browser' : ''),
 				`${golden.id} browser preview`,

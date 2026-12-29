@@ -31,7 +31,7 @@ export function QrPreview({ api, config, data, sizePx, alt = '' }: Props) {
 		let cancelled = false;
 		setError(null);
 		void api
-			.renderQrPng({ config, data, sizePx })
+			.renderQr({ config, data, format: 'png', sizePx })
 			.then(blobToDataUrl)
 			.then((url) => {
 				if (cancelled) return;

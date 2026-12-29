@@ -20,7 +20,8 @@ export const ShortUrlDisplay = ({
 	destinationContent,
 	className = 'text-muted-foreground hover:underline',
 }: ShortUrlDisplayProps) => {
-	const { link: shortUrl, isLoading } = useShortUrlLink(shortUrlData);
+	// a table row has room for one address: the alias where the owner set one
+	const { link: shortUrl, isLoading } = useShortUrlLink(shortUrlData, false, true);
 
 	if (!shortUrl || isLoading) {
 		return <div className={className}>Loading...</div>;

@@ -48,7 +48,6 @@ export const PLAN_CONFIGS: Record<PlanId, PlanConfig> = {
 			'features.pro.apiAccess',
 			'features.pro.marketplaceIntegrations',
 			'features.pro.prioritySupport',
-			'features.pro.teamFeatures',
 		],
 		featured: true,
 	},
@@ -62,6 +61,9 @@ export const FEATURE_INFO_LINKS: Record<string, string> = {
 	'features.pro.apiAccess': '/docs/api',
 	'features.pro.marketplaceIntegrations': '/dashboard/settings/integrations',
 };
+
+/** Prices of the Pro plan per month, in the German format used across the pricing copy. */
+export const PRO_PRICES = { monthly: '8,99', annual: '6,99' } as const;
 
 /**
  * Prices for the extra-custom-domains add-on, per domain.
@@ -126,7 +128,13 @@ export function getProPricing(stripePriceId: string | null | undefined): TProPri
 	return {
 		isAnnual,
 		isLegacy,
-		monthlyPrice: isLegacy ? (isAnnual ? '4,00' : '4,99') : isAnnual ? '6,99' : '8,99',
+		monthlyPrice: isLegacy
+			? isAnnual
+				? '4,00'
+				: '4,99'
+			: isAnnual
+				? PRO_PRICES.annual
+				: PRO_PRICES.monthly,
 	};
 }
 

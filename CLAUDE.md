@@ -69,6 +69,13 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 **These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
 
+## Comments (firm rule)
+
+- Only as doc comments on functions, classes and top-level variables/constants, sometimes on a
+  class property – and only where they add value.
+- Never inside function bodies, never on single options or statements.
+- No change notes (why a version or setting changed): that belongs in the commit message.
+
 ## Project Overview
 
 QRcodly is a full-stack QR code generator and management platform. It's a pnpm monorepo.
@@ -151,7 +158,7 @@ pnpm run studio                  # Open Drizzle Studio
 
 **Tech Stack**: Fastify, Drizzle ORM (MySQL), Redis, Clerk auth, S3/MinIO, Pino logging, tsyringe DI
 
-**Module Structure** (`src/modules/`): among others `qr-code`, `hosted-page`, `url-shortener`, `billing`, `custom-domain`, `config-template`, `tag`, `analytics-integration`
+**Module Structure** (`src/modules/`): among others `qr-code`, `hosted-page`, `url-shortener`, `billing`, `custom-domain`, `config-template`, `tag`, `analytics`
 
 Each module follows this layout:
 
@@ -239,6 +246,7 @@ Backend tests use Jest with:
 - **Formatting**: Prettier with tabs, semicolons, 100 char width
 - **Git hooks**: lefthook runs Prettier on staged files at pre-commit
 - **Locale translations**: When adding/changing user-facing strings, update all 9 locale dictionaries
+- **User deletion (mandatory check)**: Every new module, table, storage location or external service that holds user data must be removed when the user is deleted. Deleting a user in Clerk emits `UserDeletedEvent`; each module cleans up its own data in `modules/<m>/event/handler/user-deleted.event-handler.ts`, reusing the module's existing delete use cases, wrapped in `deleteAllOfUser` / `cleanUpAfterUser` from `core/utils/user-cleanup.ts` (retries, and alerts support when a step keeps failing). For every new feature, check on your own whether it needs such a handler and say so. New tables must be added to `user-data-coverage.test.ts` in the account module (purged or kept, with reason), otherwise the test fails.
 
 ## Git Conventions
 

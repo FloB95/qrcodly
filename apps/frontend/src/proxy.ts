@@ -1,5 +1,4 @@
 import { clerkMiddleware } from '@clerk/nextjs/server';
-import { Logger } from 'next-axiom';
 import { type NextFetchEvent, type NextRequest, NextResponse } from 'next/server';
 import { processAnalyticsAndRedirect } from './middlewares/process-analytics-and-redirect.middleware';
 import createMiddleware from 'next-intl/middleware';
@@ -51,7 +50,7 @@ const clerkOptions = (req: NextRequest) => {
 
 // Auth checks live in the protected layouts (resource-based, see dashboard/layout.tsx);
 // clerkMiddleware only provides the auth context here.
-const clerkHandler = clerkMiddleware(async (_auth, req, event) => {
+const clerkHandler = clerkMiddleware(async (_auth, req) => {
 	const pathname = new URL(req.url).pathname;
 
 	if (pathname === '/sitemap.xml' || pathname === '/robots.txt') {
@@ -65,10 +64,6 @@ const clerkHandler = clerkMiddleware(async (_auth, req, event) => {
 		const url = new URL(pathWithoutLocale, req.url);
 		return NextResponse.redirect(url, 301);
 	}
-
-	const logger = new Logger({ source: 'middleware' });
-	logger.middleware(req);
-	event.waitUntil(logger.flush());
 
 	// Internationalization Middleware (exclude sitemap & api)
 	if (

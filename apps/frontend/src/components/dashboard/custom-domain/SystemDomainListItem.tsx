@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { TableCell, TableRow } from '@/components/ui/table';
+import { ResizableTableCell } from '../column-widths';
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -45,7 +46,7 @@ export function SystemDomainListItem({ systemDomain, isDefault }: SystemDomainLi
 
 	return (
 		<TableRow className="transition-opacity duration-200 hover:bg-muted/40 bg-muted/20">
-			<TableCell className="font-medium">
+			<ResizableTableCell column="domain" className="font-medium">
 				<div className="flex items-center gap-2">
 					{systemDomain}
 					<Badge variant="secondary" className="text-xs">
@@ -58,17 +59,19 @@ export function SystemDomainListItem({ systemDomain, isDefault }: SystemDomainLi
 						</Badge>
 					)}
 				</div>
-			</TableCell>
-			<TableCell>
+			</ResizableTableCell>
+			<ResizableTableCell column="dnsStatus">
 				<div className="flex items-center gap-1">
-					<CheckCircle className="size-4 text-green-500" />
-					<span className="text-xs capitalize">{t(`sslStatus.active`)}</span>
+					<CheckCircle className="size-4 shrink-0 text-green-500" />
+					<span className="truncate text-xs capitalize">{t(`sslStatus.active`)}</span>
 				</div>
-			</TableCell>
-			<TableCell>
+			</ResizableTableCell>
+			<ResizableTableCell column="status">
 				<Badge variant="blue">{t('ready')}</Badge>
-			</TableCell>
-			<TableCell className="text-muted-foreground">-</TableCell>
+			</ResizableTableCell>
+			<ResizableTableCell column="createdAt" className="text-muted-foreground">
+				-
+			</ResizableTableCell>
 			<TableCell className="px-2 sticky right-0 sticky-action-cell bg-muted/20">
 				{!isDefault && (
 					<Button

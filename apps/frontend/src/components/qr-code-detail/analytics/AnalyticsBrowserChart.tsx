@@ -58,7 +58,7 @@ export const AnalyticsBrowserChart = ({ data }: AnalyticsBrowserChartProps) => {
 			</CardHeader>
 			<CardContent>
 				{data.length === 0 ? (
-					<p className="text-muted-foreground text-sm">{t('analytics.noData')}</p>
+					<p className="text-muted-foreground text-sm">{t('analytics.noDataInRange')}</p>
 				) : (
 					<>
 						<div className="grid grid-cols-1 xs:grid-cols-2 gap-3">

@@ -13,3 +13,9 @@ declare module 'fastify' {
 		rateLimitPolicy?: RateLimitPolicy;
 	}
 }
+
+declare module '@fastify/request-context' {
+	interface RequestContextData {
+		requestId: string;
+	}
+}

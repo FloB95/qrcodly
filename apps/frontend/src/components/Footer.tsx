@@ -89,6 +89,16 @@ export default function Footer({ hideLanguageNav }: { hideLanguageNav?: boolean 
 									{t('analyticsProduct')}
 								</Link>
 							</li>
+							<li>
+								<Link
+									href="/products/hosted-pages/digital-manual"
+									title={t('digitalManual')}
+									aria-label={t('digitalManual')}
+									className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
+								>
+									{t('digitalManual')}
+								</Link>
+							</li>
 						</ul>
 					</div>
 
@@ -114,6 +124,26 @@ export default function Footer({ hideLanguageNav }: { hideLanguageNav?: boolean 
 									className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
 								>
 									{t('scanner')}
+								</Link>
+							</li>
+							<li>
+								<Link
+									href="/tools/girocode-generator"
+									title={t('girocode')}
+									aria-label={t('girocode')}
+									className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
+								>
+									{t('girocode')}
+								</Link>
+							</li>
+							<li>
+								<Link
+									href="/guides/digital-manual-checklist"
+									title={t('manualChecklist')}
+									aria-label={t('manualChecklist')}
+									className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
+								>
+									{t('manualChecklist')}
 								</Link>
 							</li>
 							<li>

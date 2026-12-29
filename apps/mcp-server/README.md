@@ -23,23 +23,21 @@ pnpm typecheck        # type check
 
 ### Environment Variables
 
-| Variable               | Default                  | Description                                      |
-| ---------------------- | ------------------------ | ------------------------------------------------ |
-| `QRCODLY_API_BASE_URL` | `https://api.qrcodly.de` | QRcodly API base URL                             |
-| `PORT`                 | `3002`                   | Server port                                      |
-| `HOST`                 | `0.0.0.0`                | Server host                                      |
-| `LOG_LEVEL`            | `info`                   | Pino log level                                   |
-| `AXIOM_DATASET`        | –                        | Axiom dataset for usage telemetry (e.g. qrcodly) |
-| `AXIOM_TOKEN`          | –                        | Axiom ingest token                               |
+| Variable               | Default                  | Description          |
+| ---------------------- | ------------------------ | -------------------- |
+| `QRCODLY_API_BASE_URL` | `https://api.qrcodly.de` | QRcodly API base URL |
+| `PORT`                 | `3002`                   | Server port          |
+| `HOST`                 | `0.0.0.0`                | Server host          |
+| `LOG_LEVEL`            | `info`                   | Pino log level       |
 
 ## Telemetry
 
-With `AXIOM_DATASET` and `AXIOM_TOKEN` set, the server ships structured usage events to Axiom
-under the pino logger name `mcp-log`. Without them it logs to stdout only and warns at startup.
+The server logs structured usage events to stdout under the pino logger name `mcp-log`: as JSON
+lines with `NODE_ENV=production`, as readable text otherwise.
 
 | Event                     | Fields                                                                                     |
 | ------------------------- | ------------------------------------------------------------------------------------------ |
-| `mcp.server.started`      | `toolCount`, `apiBaseUrl`, `axiom`                                                         |
+| `mcp.server.started`      | `toolCount`, `apiBaseUrl`                                                                  |
 | `mcp.session.initialized` | `sessionId`, `activeSessions`                                                              |
 | `mcp.session.closed`      | `sessionId`, `reason` (client/ttl), `durationMs`, `activeSessions`                         |
 | `mcp.tools.listed`        | `sessionId`, `client.name`, `client.version`, `toolCount`                                  |
@@ -47,8 +45,8 @@ under the pino logger name `mcp-log`. Without them it logs to stdout only and wa
 | `mcp.auth.failed`         | `reason`                                                                                   |
 
 Tool **arguments and results are deliberately never logged** — WiFi passwords, vCard contact
-details and email addresses all pass through these tools, and this dataset is retained longer
-and read more widely than the API itself.
+details and email addresses all pass through these tools, and the logs are read more
+widely than the API itself.
 
 ### Update OpenAPI Spec
 

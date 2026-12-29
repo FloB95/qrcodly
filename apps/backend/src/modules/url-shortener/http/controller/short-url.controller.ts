@@ -1,4 +1,4 @@
-import { Delete, Get, Patch, Post } from '@/core/decorators/route';
+import { Delete, Get, Patch, Post, Put } from '@/core/decorators/route';
 import AbstractController from '@/core/http/controller/abstract.controller';
 import { type IHttpRequest } from '@/core/interface/request.interface';
 import { inject, injectable } from 'tsyringe';
@@ -8,7 +8,6 @@ import { ShortUrlNotFoundError } from '../../error/http/short-url-not-found.erro
 import { BadRequestError } from '@/core/error/http';
 import {
 	AcknowledgeSafetyIncidentsResponseDto,
-	AnalyticsResponseDto,
 	CreateShortUrlDto,
 	GetShortUrlQueryParamsSchema,
 	ReservedShortUrlResponseDto,
@@ -17,7 +16,6 @@ import {
 	TSafetyIncidentListResponseDto,
 	ShortUrlWithCustomDomainPaginatedResponseDto,
 	ShortUrlWithCustomDomainResponseDto,
-	TAnalyticsResponseDto,
 	TCreateShortUrlDto,
 	TGetShortUrlQueryParamsDto,
 	TGetShortUrlRequestQueryDto,
@@ -32,12 +30,21 @@ import {
 	BulkDeleteResponseDto,
 	type TBulkDeleteDto,
 	type TBulkDeleteResponseDto,
+	SetShortUrlAliasDto,
+	type TSetShortUrlAliasDto,
+	ShortUrlAliasAvailabilityQueryDto,
+	type TShortUrlAliasAvailabilityQueryDto,
+	ShortUrlAliasAvailabilityResponseDto,
+	type TShortUrlAliasAvailabilityResponseDto,
+	ResolveShortUrlAliasQueryDto,
+	type TResolveShortUrlAliasQueryDto,
+	ResolveShortUrlAliasResponseDto,
+	type TResolveShortUrlAliasResponseDto,
 } from '@shared/schemas';
 import { deleteEach } from '@/core/http/bulk-delete';
 import { GetReservedShortCodeUseCase } from '../../useCase/get-reserved-short-url.use-case';
 import { buildShortUrl } from '../../utils';
 import { HOT_SHORT_CODES_KEY } from '../../config/constants';
-import { UmamiAnalyticsService } from '../../service/umami-analytics.service';
 import { UpdateShortUrlUseCase } from '../../useCase/update-short-url.use-case';
 import { CreateShortUrlUseCase } from '../../useCase/create-short-url.use-case';
 import { ListShortUrlsUseCase } from '../../useCase/list-short-urls.use-case';
@@ -48,23 +55,25 @@ import { TokenTypeSchema } from '@/core/domain/schema/UserSchema';
 import { DeleteResponseSchema } from '@/core/domain/schema/DeleteResponseSchema';
 import { KeyCache } from '@/core/cache';
 import { internalApiAuthHandler } from '@/core/http/middleware/internal-api-auth.middleware';
-import { DispatchTrackingEventUseCase } from '@/modules/analytics-integration/useCase/dispatch-tracking-event.use-case';
 import TagRepository from '@/modules/tag/domain/repository/tag.repository';
 import { RateLimitPolicy } from '@/core/rate-limit/rate-limit.policy';
 import { shortUrlScans } from '@/core/metrics';
 import { DuplicateShortUrlUseCase } from '../../useCase/duplicate-short-url.use-case';
+import { RecordScanUseCase } from '../../useCase/record-scan.use-case';
 import { Logger } from '@/core/logging';
 import { ShortUrlBlockedError } from '../../error/http/short-url-blocked.error';
 import UrlSafetyIncidentRepository from '../../domain/repository/url-safety-incident.repository';
 import UserSafetyStandingRepository from '../../domain/repository/user-safety-standing.repository';
 import { daysAgo } from '@/core/utils/date';
-import { PlanName } from '@/core/config/plan.config';
 import {
 	URL_SAFETY_HOT_SHORT_CODE_LIMIT,
 	URL_SAFETY_OFFENCE_WINDOW_DAYS,
 } from '../../config/constants';
 import { HostedPageService } from '@/modules/hosted-page/service/hosted-page.service';
 import { type THostedPageType } from '@shared/schemas';
+import { SetShortUrlAliasUseCase } from '../../useCase/set-short-url-alias.use-case';
+import { CheckShortUrlAliasAvailabilityUseCase } from '../../useCase/check-short-url-alias-availability.use-case';
+import { ResolveShortUrlAliasUseCase } from '../../useCase/resolve-short-url-alias.use-case';
 
 @injectable()
 export class ShortUrlController extends AbstractController {
@@ -80,10 +89,7 @@ export class ShortUrlController extends AbstractController {
 		private readonly listShortUrlsUseCase: ListShortUrlsUseCase,
 		@inject(DeleteShortUrlUseCase)
 		private readonly deleteShortUrlUseCase: DeleteShortUrlUseCase,
-		@inject(UmamiAnalyticsService) private readonly umamiAnalyticsService: UmamiAnalyticsService,
 		@inject(KeyCache) private readonly keyCache: KeyCache,
-		@inject(DispatchTrackingEventUseCase)
-		private readonly dispatchTrackingEventUseCase: DispatchTrackingEventUseCase,
 		@inject(TagRepository) private readonly tagRepository: TagRepository,
 		@inject(DuplicateShortUrlUseCase)
 		private readonly duplicateShortUrlUseCase: DuplicateShortUrlUseCase,
@@ -93,12 +99,15 @@ export class ShortUrlController extends AbstractController {
 		@inject(UserSafetyStandingRepository)
 		private readonly safetyStandingRepository: UserSafetyStandingRepository,
 		@inject(HostedPageService) private readonly hostedPageService: HostedPageService,
+		@inject(RecordScanUseCase) private readonly recordScanUseCase: RecordScanUseCase,
+		@inject(SetShortUrlAliasUseCase)
+		private readonly setShortUrlAliasUseCase: SetShortUrlAliasUseCase,
+		@inject(CheckShortUrlAliasAvailabilityUseCase)
+		private readonly checkShortUrlAliasAvailabilityUseCase: CheckShortUrlAliasAvailabilityUseCase,
+		@inject(ResolveShortUrlAliasUseCase)
+		private readonly resolveShortUrlAliasUseCase: ResolveShortUrlAliasUseCase,
 	) {
 		super();
-	}
-
-	private getViewsCacheKey(shortCode: string): string {
-		return `views:${shortCode}`;
 	}
 
 	@Get('/safety-incidents', {
@@ -233,7 +242,7 @@ export class ShortUrlController extends AbstractController {
 			description:
 				'Creates a new standalone short URL (not linked to a QR code). ' +
 				'A unique 5-character short code is automatically generated. ' +
-				'Optionally assign a custom domain and set the active state.',
+				'Optionally assign a custom domain, an alias on that domain, and set the active state.',
 			operationId: 'short-url/create-short-url',
 		},
 		config: {
@@ -525,6 +534,114 @@ export class ShortUrlController extends AbstractController {
 		);
 	}
 
+	@Get('/alias-availability', {
+		querySchema: ShortUrlAliasAvailabilityQueryDto,
+		responseSchema: {
+			200: ShortUrlAliasAvailabilityResponseDto,
+			400: DEFAULT_ERROR_RESPONSES[400],
+			401: DEFAULT_ERROR_RESPONSES[401],
+			403: DEFAULT_ERROR_RESPONSES[403],
+			404: DEFAULT_ERROR_RESPONSES[404],
+			429: DEFAULT_ERROR_RESPONSES[429],
+		},
+		schema: {
+			tags: ['Short URLs'],
+			summary: 'Check whether an alias is available',
+			description:
+				'Tells whether an alias can still be used on one of your custom domains. ' +
+				'An alias is unique per custom domain and must not equal an existing short code.',
+			operationId: 'short-url/alias-availability',
+		},
+	})
+	async aliasAvailability(
+		request: IHttpRequest<unknown, unknown, TShortUrlAliasAvailabilityQueryDto>,
+	): Promise<IHttpResponse<TShortUrlAliasAvailabilityResponseDto>> {
+		const { customDomainId, alias } = request.query;
+		const result = await this.checkShortUrlAliasAvailabilityUseCase.execute(
+			customDomainId,
+			alias,
+			request.user.id,
+		);
+		return this.makeApiHttpResponse(200, ShortUrlAliasAvailabilityResponseDto.parse(result));
+	}
+
+	@Get('/resolve-alias', {
+		authHandler: false,
+		querySchema: ResolveShortUrlAliasQueryDto,
+		responseSchema: {
+			200: ResolveShortUrlAliasResponseDto,
+			404: DEFAULT_ERROR_RESPONSES[404],
+			429: DEFAULT_ERROR_RESPONSES[429],
+		},
+		config: {
+			rateLimitPolicy: RateLimitPolicy.DOMAIN_RESOLVE,
+		},
+		schema: {
+			hide: true,
+			summary: 'Resolve an alias on a custom domain',
+			description:
+				'Public endpoint for the custom domain worker: translates an alias on a custom domain into the short code it stands for.',
+			operationId: 'short-url/resolve-alias',
+		},
+	})
+	async resolveAlias(
+		request: IHttpRequest<unknown, unknown, TResolveShortUrlAliasQueryDto, false>,
+	): Promise<IHttpResponse<TResolveShortUrlAliasResponseDto>> {
+		const { domain, alias } = ResolveShortUrlAliasQueryDto.parse(request.query);
+		const shortCode = await this.resolveShortUrlAliasUseCase.execute(domain, alias);
+		if (!shortCode) throw new ShortUrlNotFoundError();
+		return this.makeApiHttpResponse(200, { shortCode });
+	}
+
+	// Own route on purpose, not a field of PATCH /:shortCode. That update refuses the links of QR
+	// codes and hosted pages: their destination is a copy of the QR code's content and is changed
+	// through the QR code, so the two cannot drift apart. An alias is no QR code content. It is set
+	// on the link itself, for every kind of link, like the active state.
+	@Put('/:shortCode/alias', {
+		bodySchema: SetShortUrlAliasDto,
+		responseSchema: {
+			200: ShortUrlWithCustomDomainResponseDto,
+			400: DEFAULT_ERROR_RESPONSES[400],
+			401: DEFAULT_ERROR_RESPONSES[401],
+			403: DEFAULT_ERROR_RESPONSES[403],
+			404: DEFAULT_ERROR_RESPONSES[404],
+			409: DEFAULT_ERROR_RESPONSES[409],
+			429: DEFAULT_ERROR_RESPONSES[429],
+		},
+		schema: {
+			tags: ['Short URLs'],
+			summary: 'Set the alias of a short URL',
+			description:
+				'Sets or changes the alias of a short URL: a readable second address on its custom domain ' +
+				'(e.g. links.example.com/u/summer-party-2026). Pass null to remove it. ' +
+				'Only short URLs on a custom domain can have an alias, including those linked to a QR code. ' +
+				'The short code keeps working and scans are still counted under it; the previous alias stops working at once.',
+			operationId: 'short-url/set-alias',
+			params: {
+				type: 'object',
+				properties: {
+					shortCode: { type: 'string', description: 'The 5-character short URL code' },
+				},
+			},
+		},
+	})
+	async setAlias(
+		request: IHttpRequest<TSetShortUrlAliasDto, TGetShortUrlRequestQueryDto>,
+	): Promise<IHttpResponse<TShortUrlWithCustomDomainResponseDto>> {
+		const shortUrl = await this.fetchShortUrl(request.params.shortCode, request.user.id);
+		const updatedShortUrl = await this.setShortUrlAliasUseCase.execute(
+			shortUrl,
+			request.body.alias,
+			request.user.id,
+		);
+
+		const tags = await this.tagRepository.findTagsByShortUrlId(updatedShortUrl.id);
+		return this.makeApiHttpResponse(
+			200,
+			ShortUrlWithCustomDomainResponseDto.parse({ ...updatedShortUrl, tags }),
+		);
+	}
+
 	@Get('/reserved', {
 		responseSchema: {
 			200: ReservedShortUrlResponseDto,
@@ -552,97 +669,6 @@ export class ShortUrlController extends AbstractController {
 		);
 	}
 
-	@Get('/:shortCode/analytics', {
-		responseSchema: {
-			200: AnalyticsResponseDto,
-			401: DEFAULT_ERROR_RESPONSES[401],
-			403: DEFAULT_ERROR_RESPONSES[403],
-			404: DEFAULT_ERROR_RESPONSES[404],
-			429: DEFAULT_ERROR_RESPONSES[429],
-		},
-		schema: {
-			tags: ['Analytics'],
-			summary: 'Get analytics for a short URL',
-			description:
-				'Returns analytics for a short URL. Every plan gets the aggregate statistics and a summary ' +
-				'(last 7 days, top country, top device). The time-series data and the breakdowns by ' +
-				'browser, operating system, device type and country require the Pro plan; without it ' +
-				'they are null and `detailsLocked` is true. ' +
-				'Only the owner can access analytics for their short URLs.',
-			operationId: 'short-url/get-analytics',
-			params: {
-				type: 'object',
-				properties: {
-					shortCode: { type: 'string', description: 'The 5-character short URL code' },
-				},
-			},
-		},
-	})
-	async getAnalytics(
-		request: IHttpRequest<unknown, TGetShortUrlRequestQueryDto>,
-	): Promise<IHttpResponse<TAnalyticsResponseDto>> {
-		const shortUrl = await this.fetchShortUrl(request.params.shortCode, request.user.id);
-		const analyticsData = await this.umamiAnalyticsService.getAnalyticsForEndpoint(
-			`/u/${shortUrl.shortCode}`,
-			{ includeDetails: request.user.plan === PlanName.PRO },
-		);
-
-		return this.makeApiHttpResponse(200, AnalyticsResponseDto.parse(analyticsData));
-	}
-
-	@Get('/:shortCode/get-views', {
-		config: {
-			rateLimitPolicy: RateLimitPolicy.SHORT_URL_VIEWS,
-		},
-		responseSchema: {
-			401: DEFAULT_ERROR_RESPONSES[401],
-			403: DEFAULT_ERROR_RESPONSES[403],
-			404: DEFAULT_ERROR_RESPONSES[404],
-			429: DEFAULT_ERROR_RESPONSES[429],
-		},
-		schema: {
-			tags: ['Analytics'],
-			summary: 'Get total views for a short URL',
-			description:
-				'Returns the total view count for a short URL. Results are cached for 1 hour for performance. ' +
-				'Only the owner can access view counts for their short URLs.',
-			operationId: 'short-url/get-views',
-			params: {
-				type: 'object',
-				properties: {
-					shortCode: { type: 'string', description: 'The 5-character short URL code' },
-				},
-			},
-			response: {
-				200: {
-					type: 'object',
-					properties: {
-						views: {
-							type: 'number',
-							description: 'Total number of pageviews for this short URL',
-						},
-					},
-				},
-			},
-		},
-	})
-	async getViews(
-		request: IHttpRequest<unknown, TGetShortUrlRequestQueryDto>,
-	): Promise<IHttpResponse<{ views: number }>> {
-		const shortUrl = await this.fetchShortUrl(request.params.shortCode, request.user.id);
-
-		const cacheKey = this.getViewsCacheKey(shortUrl.shortCode);
-		const cached = await this.keyCache.get(cacheKey);
-		if (cached !== null) {
-			return this.makeApiHttpResponse(200, { views: Number(cached) });
-		}
-
-		const views = await this.umamiAnalyticsService.getViewsForEndpoint(`/u/${shortUrl.shortCode}`);
-		await this.keyCache.set(cacheKey, views, 3600);
-
-		return this.makeApiHttpResponse(200, { views });
-	}
-
 	@Post('/:shortCode/record-scan', {
 		authHandler: internalApiAuthHandler,
 		bodySchema: TrackScanDto,
@@ -659,7 +685,7 @@ export class ShortUrlController extends AbstractController {
 
 		shortUrlScans.add(1);
 
-		// Logged per scan so the scan count can be broken down by client in Axiom — the
+		// Logged per scan so the scan count can be broken down by client in the logs — the
 		// forwarded user agent only exists in the body here, never on the request itself.
 		this.logger.info('short_url.scan', {
 			shortCode,
@@ -669,40 +695,12 @@ export class ShortUrlController extends AbstractController {
 			referrer: body.referrer,
 		});
 
-		// 1. Clear views cache
-		void this.keyCache.del(this.getViewsCacheKey(shortCode));
-
 		// Traffic signal for the safety re-check tiering. Real view counts live in Umami, and querying
 		// it per link from a nightly job would be unaffordable, so the hot set is the cheap proxy: a
 		// sorted set bumped here (no DB write on the scan path) and trimmed by the job.
 		void this.bumpHotShortCode(shortCode);
 
-		// 2. Send to Umami
-		void this.umamiAnalyticsService.sendEvent({
-			url: body.url,
-			userAgent: body.userAgent,
-			hostname: body.hostname,
-			language: body.language,
-			referrer: body.referrer,
-			deviceType: body.deviceType,
-			ip: body.ip,
-		});
-
-		// 3. Dispatch to user analytics integrations (GA4, Matomo)
-		const shortUrl = await this.shortUrlRepository.findOneByShortCode(shortCode);
-		if (shortUrl?.createdBy) {
-			this.dispatchTrackingEventUseCase.execute({
-				userId: shortUrl.createdBy,
-				url: body.url,
-				userAgent: body.userAgent,
-				hostname: body.hostname,
-				language: body.language,
-				referrer: body.referrer,
-				ip: body.ip,
-				deviceType: body.deviceType,
-				browserName: body.browserName,
-			});
-		}
+		await this.recordScanUseCase.execute(shortCode, body);
 
 		return this.makeApiHttpResponse(200, { status: 'ok' });
 	}

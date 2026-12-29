@@ -18,7 +18,10 @@ export type TemplateName =
 	| 'url-safety-link-blocked'
 	| 'url-safety-account-banned'
 	| 'url-safety-admin-alert'
-	| 'account-deletion-admin-alert';
+	| 'account-deletion-admin-alert'
+	| 'account-deletion-confirm'
+	| 'account-deleted'
+	| 'account-deletion-cleanup-failed';
 
 /**
  * Interface for a mailer service.

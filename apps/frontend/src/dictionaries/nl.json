@@ -9,6 +9,64 @@
 		}
 	},
 	"shortUrl": {
+		"alias": {
+			"label": "Alias",
+			"optional": "(optioneel)",
+			"placeholder": "bijv. zomerfeest-2026",
+			"hint": "Een tweede, leesbaar adres voor deze link. Spaties en speciale tekens worden tijdens het typen aangepast.",
+			"unchanged": "Dit is de huidige alias.",
+			"tooShort": "Minstens {min} tekens.",
+			"trailingHyphen": "De alias mag niet op een koppelteken eindigen.",
+			"checking": "Beschikbaarheid wordt gecontroleerd",
+			"available": "{address} is beschikbaar.",
+			"taken": "Deze alias is al in gebruik op {domain}.",
+			"notAvailable": "Deze alias is niet beschikbaar. Kies een andere.",
+			"checkFailed": "De beschikbaarheid kon niet worden gecontroleerd. Je kunt toch proberen op te slaan.",
+			"systemDomain": "Een alias is alleen mogelijk voor links op je eigen domein. Het domein ligt vast bij het aanmaken van de link en kan daarna niet meer worden gewijzigd.",
+			"createNote": "Je link krijgt altijd ook een vaste korte URL. De alias komt er als tweede adres bij. Je kunt hem later wijzigen, de korte URL blijft zoals die is.",
+			"menuSet": "Alias instellen",
+			"menuChange": "Alias wijzigen",
+			"deleteNote": "De alias “{alias}” komt daarbij weer vrij.",
+			"removed": "Alias verwijderd",
+			"addresses": {
+				"shortUrl": "Korte URL",
+				"fixed": "Vast",
+				"fixedHint": "Dit adres verandert nooit. QR-codes bevatten altijd dit adres.",
+				"fixedHintQrCode": "Dit adres is opgeslagen in de QR-code en verandert nooit. Gedrukte codes blijven geldig, wat je ook met de alias doet.",
+				"changeable": "Wijzigbaar",
+				"aliasHint": "Extra adres op je domein. Beide adressen leiden naar dezelfde bestemming en tellen mee in dezelfde statistiek.",
+				"none": "Nog geen alias. Geef deze link een leesbaar adres.",
+				"set": "Alias instellen",
+				"change": "Wijzigen",
+				"remove": "Verwijderen"
+			},
+			"dialog": {
+				"setTitle": "Alias instellen",
+				"changeTitle": "Alias wijzigen",
+				"newLabel": "Nieuwe alias",
+				"warningTitle": "Het vorige adres werkt daarna niet meer",
+				"warningText": "{address} toont na het opslaan een foutpagina. Controleer eerst of je dit adres hebt gedrukt of gedeeld.",
+				"unchangedTitle": "Dit blijft ongewijzigd",
+				"unchangedShortUrl": "de korte URL {address}",
+				"unchangedQrCodes": "alle QR-codes, ook al gedrukte",
+				"unchangedStatistics": "de bestemming en de statistiek tot nu toe",
+				"save": "Alias opslaan",
+				"change": "Alias wijzigen"
+			},
+			"remove": {
+				"title": "Alias verwijderen?",
+				"text": "{address} werkt daarna niet meer en toont een foutpagina. De alias komt weer vrij. De korte URL {shortUrl} en alle QR-codes blijven ongewijzigd.",
+				"confirm": "Alias verwijderen"
+			},
+			"saved": {
+				"title": "Alias opgeslagen",
+				"description": "Het kan tot een minuut duren voordat het nieuwe adres overal werkt."
+			},
+			"error": {
+				"title": "Alias kon niet worden opgeslagen",
+				"generic": "Probeer het opnieuw."
+			}
+		},
 		"title": "Korte URLs",
 		"description": "Verkort, beheer en volg je links met gedetailleerde analyses",
 		"createBtn": "Korte URL aanmaken",
@@ -138,6 +196,7 @@
 		"dynamicDescription": "Dynamische QR-codes kunnen na creatie bewerkt worden, tracken elke scan en bieden gedetailleerde statistieken – zonder de code opnieuw te hoeven afdrukken.",
 		"dynamicBadgeTooltip": "Maakt het mogelijk om de inhoud later te wijzigen zonder nieuwe QR-code. <i>Hover voor meer info</i>",
 		"copyFailed": "Kon niet naar klembord kopiëren. Kopieer het handmatig.",
+		"resizeColumn": "Sleep om de kolombreedte te wijzigen, dubbelklik om te herstellen",
 		"showMore": "Meer tonen",
 		"showLess": "Minder tonen",
 		"apiKeyRequired": "API-sleutel vereist"
@@ -223,6 +282,19 @@
 	"analytics": {
 		"totalViews": "Totaal scans",
 		"totalClicks": "Totaal klikken",
+		"title": "Statistieken",
+		"allTime": "Totaal: {count}",
+		"previousPeriod": "Vorige periode: {count}",
+		"changeNew": "Nieuw",
+		"noDataInRange": "Geen gegevens in deze periode",
+		"range": {
+			"label": "Periode",
+			"7d": "Laatste 7 dagen",
+			"30d": "Laatste 30 dagen",
+			"90d": "Laatste 90 dagen",
+			"12m": "Laatste 12 maanden",
+			"all": "Hele periode"
+		},
 		"scansUnit": "Scans",
 		"clicksUnit": "Klikken",
 		"viewDetailedAnalytics": "Bekijk gedetailleerde analyses",
@@ -258,7 +330,8 @@
 			"osUsage": "Gebruikte besturingssystemen",
 			"countryDistribution": "Distributie per land",
 			"activityOverTime": "Activiteit in de tijd",
-			"activityOverTimeDescription": "Laatste 30 dagen"
+			"activityPerDay": "Per dag",
+			"activityPerMonth": "Per maand"
 		}
 	},
 	"header": {
@@ -277,6 +350,8 @@
 		"toolsLabel": "Gratis tools",
 		"scannerLink": "QR-codescanner",
 		"scannerDesc": "Lees elke QR-code direct in je browser",
+		"girocodeLink": "EPC-QR-codegenerator",
+		"girocodeDesc": "Maak een QR-code voor overboekingen",
 		"solutionsBtn": "Oplossingen",
 		"resourcesBtn": "Bronnen",
 		"byIndustryLabel": "Per branche",
@@ -312,7 +387,11 @@
 		"digitalManualLink": "Digitale handleiding",
 		"digitalManualDesc": "Handleidingen achter een QR-code",
 		"hostedPdfLink": "PDF-landingspagina",
-		"hostedPdfDesc": "PDF’s delen en vervangen via QR-code"
+		"hostedPdfDesc": "PDF’s delen en vervangen via QR-code",
+		"manualChecklistLink": "Checklist gebruiksaanwijzing",
+		"manualChecklistDesc": "Digitale handleiding volgens de Machineverordening",
+		"typePlateLink": "QR-code op het typeplaatje",
+		"typePlateDesc": "Formaat, inhoud en materiaal"
 	},
 	"footer": {
 		"tagline": "Het open-source QR-codeplatform. Maak, beheer en volg QR-codes met gemak.",
@@ -331,7 +410,10 @@
 		"termsOfService": "Algemene voorwaarden",
 		"contact": "Contact",
 		"qrCodeCopyright": "QR code is a registered trademark of DENSO WAVE INCORPORATED. All other trademarks belong to their respective owners.",
-		"scanner": "QR-codescanner"
+		"scanner": "QR-codescanner",
+		"girocode": "EPC-QR-codegenerator",
+		"digitalManual": "Digitale handleiding",
+		"manualChecklist": "Checklist gebruiksaanwijzing"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -345,6 +427,16 @@
 		"loader": {
 			"loading": "Laden..."
 		}
+	},
+	"accountDeletionConfirm": {
+		"title": "Bevestig de verwijdering van je account",
+		"description": "Met je bevestiging vraag je de definitieve verwijdering van je QRcodly-account aan. Tot we het verwijderen is het alleen-lezen en kun je de aanvraag in je profiel intrekken.",
+		"confirmButton": "Verwijdering nu bevestigen",
+		"confirmedTitle": "De verwijdering van je account is aangevraagd",
+		"confirmedDescription": "Je account is nu alleen-lezen: je kunt alles bekijken en verwijderen, maar niets nieuws aanmaken of wijzigen. We verwijderen het definitief met alle gegevens. Tot die tijd kun je de aanvraag intrekken onder Instellingen → Profiel.",
+		"profileButton": "Naar profiel",
+		"invalidTitle": "Deze link is ongeldig of verlopen",
+		"invalidDescription": "De link is 24 uur geldig en alleen zolang de aanvraag openstaat. Onder Instellingen → Profiel kun je de verwijdering opnieuw aanvragen."
 	},
 	"accountBanned": {
 		"title": "Account geschorst",
@@ -1094,7 +1186,9 @@
 					"filesHint": "Pdf’s, omslagen en logo’s",
 					"count": "{used} / {limit}",
 					"directHint": "Een pdf die direct opent, neemt geen landingspagina in.",
-					"over": "Dit gaat over de limiet van je abonnement. Verwijder iets om op te slaan."
+					"over": "Dit gaat over de limiet van je abonnement. Verwijder iets om op te slaan.",
+					"more": "Meer nodig? <contact>Mail ons</contact>, dan vinden we een oplossing.",
+					"moreSubject": "Meer pdf- en productpagina’s"
 				},
 				"nextStep": "Volgende: {step}"
 			},
@@ -1369,8 +1463,8 @@
 		"subtitle": "Alles wat je moet weten over QR-codes en QRcodly.",
 		"question1": "Wat is een QR-code?",
 		"answer1": "Een QR-code (Quick Response Code) is een slimme, tweedimensionale barcode die verschillende soorten informatie kan opslaan, zoals websitelinks, tekst of contactgegevens. Het kan eenvoudig worden vastgelegd en ontcijferd met een smartphone of een speciale scanner.",
-		"question2": "Hoe maak ik een QR-code aan?",
-		"answer2": "Met qrcodly.de maakt u in een handomdraai uw eigen QR-code: voer eenvoudig de gewenste inhoud in en download direct uw vers gegenereerde code. Snel en ongecompliceerd!",
+		"question2": "Hoe maak ik een QR-code van een link?",
+		"answer2": "Plak de link in de generator bovenaan de pagina – de QR-code verschijnt direct in de preview. Pas kleuren, vorm en logo aan en download de code als PNG, SVG, JPEG of WebP. Voor statische QR-codes heeft u geen account nodig.",
 		"question3": "Wat is het verschil tussen statische en dynamische QR-codes?",
 		"answer3": "Statische QR-codes bevatten vaste informatie die na aanmaak niet meer kan worden gewijzigd. Dynamische QR-codes bieden daarentegen maximale flexibiliteit: u kunt de gekoppelde inhoud op elk moment na aanmaak aanpassen en profiteert bovendien van scanstatistieken, met gedetailleerde analyses in het Pro-abonnement.",
 		"question4": "Is het gratis om QR-codes te maken?",
@@ -1390,7 +1484,7 @@
 		"question11": "Waar worden mijn gegevens gehost?",
 		"answer11": "De kerninfrastructuur van QRcodly draait op servers in Duitsland. We gebruiken Clerk voor het inloggen, Stripe voor betalingen, Amazon SES voor het versturen van productnieuws en Sentry en PostHog om fouten te vinden en het product te verbeteren. Je gegevens worden niet verkocht of voor reclame van derden gebruikt. Met een account ontvang je af en toe productnieuws van QRcodly per e-mail. Dat kun je op elk moment uitzetten in de instellingen of via de link in elke e-mail.",
 		"question12": "Hoe verwijder ik mijn account?",
-		"answer12": "Onder Instellingen → Profiel kun je onderaan de pagina de verwijdering van je account aanvragen. Het verwijderen is definitief en kan niet ongedaan worden gemaakt: we wissen je persoonsgegevens en alles wat je hebt aangemaakt, zoals QR-codes, korte URL's, sjablonen en statistieken. Daarna werken je dynamische QR-codes en korte URL's niet meer. Tot we je account verwijderen, is het alleen-lezen: je kunt alles bekijken en verwijderen, maar niets nieuws aanmaken of wijzigen. De aanvraag kun je daar intrekken. Alleen facturen bewaren we, zo lang als de wet voorschrijft.",
+		"answer12": "Onder Instellingen → Profiel kun je onderaan de pagina de verwijdering van je account aanvragen. We sturen je dan een e-mail waarin je de verwijdering bevestigt. Het verwijderen is definitief en kan niet ongedaan worden gemaakt: we wissen je persoonsgegevens en alles wat je hebt aangemaakt, zoals QR-codes, korte URL's en sjablonen. Daarna werken je dynamische QR-codes en korte URL's niet meer. Tot we je account verwijderen, is het alleen-lezen: je kunt alles bekijken en verwijderen, maar niets nieuws aanmaken of wijzigen. De aanvraag kun je daar intrekken. Alleen facturen bewaren we, zo lang als de wet voorschrijft.",
 		"viewAll": "Bekijk alle FAQ's"
 	},
 	"fileUpload": {
@@ -1411,7 +1505,8 @@
 			"billing": "Facturering",
 			"apiKeys": "API-sleutels",
 			"domains": "Domeinen",
-			"integrations": "Integraties"
+			"integrations": "Integraties",
+			"analytics": "Statistieken"
 		},
 		"domains": {
 			"title": "Aangepaste Domeinen",
@@ -1607,6 +1702,7 @@
 				"reductionWithdrawExplainer": "Je houdt je huidige aantal extra domeinen. De geplande verlaging wordt ingetrokken en er wordt niets in rekening gebracht.",
 				"willDisableHint": "Verwijder vóór die datum de domeinen die je niet meer nodig hebt, anders worden de laatst toegevoegde uitgeschakeld. Tot dan behoud je al je plaatsen, dus deze lijst kan nog langer worden."
 			},
+			"deleteConfirmAliasWarning": "Aliassen op dit domein worden samen met het domein verwijderd en zijn daarna niet meer bereikbaar.",
 			"deleteConfirmQrWarning": "Reeds gedrukte QR-codes met dit domein werken daarna niet meer. Het adres zit vast in de code en kan achteraf niet worden omgeleid."
 		},
 		"apiKeys": {
@@ -1756,6 +1852,7 @@
 			"verifyAndSave": "Verifiëren & Opslaan",
 			"emailUpdated": "E-mailadres succesvol bijgewerkt.",
 			"emailAddError": "Toevoegen van e-mailadres mislukt. Probeer opnieuw.",
+			"emailTaken": "Dit e-mailadres is al in gebruik.",
 			"emailNotFound": "E-mailadres niet gevonden. Probeer opnieuw.",
 			"verificationError": "Ongeldige verificatiecode. Probeer opnieuw.",
 			"currentPassword": "Huidig Wachtwoord",
@@ -1775,20 +1872,23 @@
 			"deletionDescription": "Vraag de verwijdering van je account en alle bijbehorende gegevens aan.",
 			"deletionWarningTitle": "Het verwijderen is definitief en kan niet ongedaan worden gemaakt:",
 			"deletionWarning1": "Je persoonsgegevens en je profiel worden gewist.",
-			"deletionWarning2": "Alles wat je hebt aangemaakt wordt gewist, zoals QR-codes, korte URL's, sjablonen, tags en statistieken.",
+			"deletionWarning2": "Alles wat je hebt aangemaakt wordt gewist, zoals QR-codes, korte URL's, sjablonen en tags.",
 			"deletionWarning3": "Je dynamische QR-codes en korte URL's werken daarna niet meer.",
 			"deletionWarning4": "Alleen facturen bewaren we, zo lang als de wet voorschrijft.",
 			"deletionRequestButton": "Verwijdering aanvragen",
 			"deletionConfirmTitle": "Verwijdering van je account aanvragen?",
-			"deletionConfirmDescription": "Daarna verwijderen we je account definitief met alle gegevens. Tot die tijd is het alleen-lezen: je kunt alles bekijken en verwijderen, maar niets nieuws aanmaken of wijzigen. De aanvraag kun je hier intrekken.",
+			"deletionConfirmDescription": "We sturen je een e-mail met een bevestigingslink. De verwijdering is pas aangevraagd als je die daar bevestigt. Daarna is je account alleen-lezen tot we het definitief met alle gegevens verwijderen.",
 			"deletionConfirmButton": "Ja, verwijdering aanvragen",
 			"deletionRequestedAt": "Verwijdering aangevraagd op {date}",
 			"deletionRequestedHint": "Tot we je account verwijderen, is het alleen-lezen: je kunt alles bekijken en verwijderen, maar niets nieuws aanmaken of wijzigen. Toch van gedachten veranderd? Trek de aanvraag in.",
+			"deletionPendingTitle": "Wacht op je bevestiging per e-mail",
+			"deletionPendingHint": "We hebben je op {date} een e-mail gestuurd. Bevestig de verwijdering via de link daarin; die is 24 uur geldig. Tot die tijd verandert er niets aan je account.",
+			"deletionResend": "E-mail opnieuw sturen",
 			"deletionBannerTitle": "Je hebt de verwijdering van je account aangevraagd",
 			"deletionBannerDescription": "Sinds je aanvraag van {date} is je account alleen-lezen: je kunt alles bekijken en verwijderen, maar niets nieuws aanmaken of wijzigen. Je QR-codes en korte URL's blijven werken tot we het account verwijderen.",
 			"deletionBannerCta": "Aanvraag beheren",
 			"deletionRevoke": "Aanvraag intrekken",
-			"deletionRequestedToast": "Je aanvraag is verzonden.",
+			"deletionRequestedToast": "We hebben je een e-mail gestuurd om te bevestigen.",
 			"deletionRevokedToast": "Je aanvraag is ingetrokken.",
 			"deletionError": "Dat is niet gelukt. Probeer het opnieuw.",
 			"deletionLoadError": "De status van je verwijderingsaanvraag kon niet worden geladen."
@@ -1937,6 +2037,45 @@
 				}
 			},
 			"moreIntegrationsTeaser": "Meer integraties zijn onderweg. <contact>Stel een integratie voor</contact>"
+		},
+		"analytics": {
+			"title": "Statistieken",
+			"description": "Bepaal welke scans meetellen in de statistieken van je QR-codes en korte URL's.",
+			"exclusionsTitle": "IP-adressen uitsluiten",
+			"exclusionsDescription": "Scans vanaf deze IP-adressen of -bereiken tellen niet mee in je statistieken en worden niet doorgestuurd naar je analytics-integraties. Typisch gebruik: het netwerk van je eigen kantoor, zodat je eigen tests de cijfers niet vertekenen.",
+			"ipLabel": "IP-adres of -bereik",
+			"labelLabel": "Label",
+			"optional": "optioneel",
+			"labelPlaceholder": "bijv. kantoor-wifi",
+			"add": "Toevoegen",
+			"useCurrentIp": "Mijn huidige IP gebruiken ({ip})",
+			"useCurrentNetwork": "Mijn netwerk gebruiken ({range})",
+			"invalidIp": "Voer een geldig IP-adres of -bereik in, bijv. 203.0.113.7 of 203.0.113.0/24. Bereiken moeten minimaal /16 zijn voor IPv4 en /32 voor IPv6.",
+			"limitReached": "Je hebt het maximum van {max} items bereikt. Verwijder er een om een nieuw item toe te voegen.",
+			"emptyTitle": "Nog geen IP-adressen uitgesloten",
+			"emptyDescription": "Op dit moment tellen alle scans mee.",
+			"loadError": "Je uitgesloten IP-adressen konden niet worden geladen. Probeer het later opnieuw.",
+			"addedOn": "Toegevoegd op {date}",
+			"delete": "Verwijderen",
+			"cancel": "Annuleren",
+			"deleteConfirmTitle": "IP-adres verwijderen?",
+			"deleteConfirmDescription": "Toekomstige scans vanaf {ipRange} tellen dan weer mee in je statistieken.",
+			"addedToast": "IP-adres uitgesloten",
+			"addedToastDescription": "Toekomstige scans vanaf {ipRange} tellen niet meer mee.",
+			"addedToastSavedAs": "Opgeslagen als {ipRange}. Toekomstige scans vanaf daar tellen niet meer mee.",
+			"deletedToast": "IP-adres verwijderd",
+			"deletedToastDescription": "Toekomstige scans vanaf {ipRange} tellen weer mee.",
+			"addErrorTitle": "IP-adres kon niet worden toegevoegd",
+			"deleteError": "Het IP-adres kon niet worden verwijderd. Probeer het opnieuw.",
+			"errorDuplicate": "Dit IP-adres of -bereik staat al op je lijst.",
+			"errorLimit": "Je plan staat geen extra items toe. Met Pro kun je tot {max} IP-adressen of -bereiken uitsluiten.",
+			"errorGeneric": "Er ging iets mis. Probeer het opnieuw.",
+			"proUpsell": "IP-adressen uitsluiten is een Pro-functie. Met Pro kun je tot {max} IP-adressen of -bereiken uitsluiten, bijvoorbeeld je kantoornetwerk.",
+			"inactiveWithoutPro": "Je items blijven bewaard, maar gelden pas weer met Pro. Tot die tijd tellen alle scans mee.",
+			"hintNetworkOnly": "Alleen apparaten die met dat netwerk verbonden zijn, worden uitgesloten. Scans via mobiele data tellen nog steeds mee.",
+			"hintIpv6": "Telefoons gebruiken op wifi vaak IPv6. Voeg daarom ook het IPv6-bereik van je netwerk toe, anders tellen hun scans nog steeds mee.",
+			"hintFutureOnly": "Dit geldt alleen voor toekomstige scans. Je bestaande statistieken blijven ongewijzigd.",
+			"hintPrivacy": "Het IP-adres van degene die scant, wordt alleen op het moment van de scan met je lijst vergeleken. QRcodly slaat het hiervoor niet op en laat het je nooit zien."
 		}
 	},
 	"plans": {
@@ -1977,9 +2116,8 @@
 				"unlimitedTags": "Onbeperkte tags",
 				"largerBulkImports": "Grotere bulkimports (50 rijen, 2MB)",
 				"customDomains": "Eén eigen domein inbegrepen — voeg er altijd meer toe",
-				"customShortCodes": "Aangepaste korte URL-paden (binnenkort beschikbaar)",
+				"customShortCodes": "Aangepaste korte URL-paden (alias) op je eigen domein",
 				"prioritySupport": "Prioriteitsondersteuning",
-				"teamFeatures": "Teamfuncties (binnenkort)",
 				"apiAccess": "REST API-toegang",
 				"marketplaceIntegrations": "Integraties van derden",
 				"hostedPages": "Tot 15 pdf- en productpagina’s achter je QR-codes"
@@ -2400,13 +2538,13 @@
 		"hero": {
 			"badge": "NIEUW",
 			"audience": "Voor fabrikanten van machines, apparaten en gereedschap",
-			"title": "De gebruiksaanwijzing zit nu in de QR-code.",
+			"title": "De digitale gebruiksaanwijzing zit nu in de QR-code.",
 			"subtitle": "Vanaf 20 januari 2027 mogen gebruiksaanwijzingen digitaal worden aangeboden. QRcodly maakt er één pagina per model van – meertalig, met eerdere versies en een knop om een papieren exemplaar aan te vragen.",
 			"cta": "Nu uitproberen",
 			"secondary": "Zo werkt het",
 			"point1": "Geen implementatieproject",
 			"point2": "Geen app nodig voor je klanten",
-			"point3": "Onderdeel van QRcodly Pro"
+			"point3": "Pro vanaf {annual} €/maand bij jaarlijkse betaling"
 		},
 		"band": {
 			"label": "MACHINEVERORDENING (EU) 2023/1230",
@@ -2480,6 +2618,28 @@
 			"r6Answer": "Online zolang je Pro-abonnement loopt – houd rekening met de 10 jaar",
 			"note": "QRcodly levert de technische functies voor digitale handleidingen. Of je handleiding aan de verordening voldoet, hangt af van inhoud, talen en termijnen – dat blijft bij de fabrikant. Deze pagina is geen juridisch advies."
 		},
+		"plate": {
+			"label": "TYPEPLAATJE",
+			"title": "Wat je op het typeplaatje kunt zetten.",
+			"text": "De verordening schrijft geen QR-code en geen vaste tekst voor. Op de machine moet wel staan hoe je bij de handleiding komt. Dat kan er zo uitzien:",
+			"ex1Title": "Kort, naast de code",
+			"ex1Text": "Gebruiksaanwijzing:\ndocs.jouw-bedrijf.nl/u/bs-400",
+			"ex2Title": "Tweetalig voor de export",
+			"ex2Text": "Gebruiksaanwijzing / Instructions:\ndocs.jouw-bedrijf.nl/u/bs-400",
+			"ex3Title": "Geen plek op de machine? Op de verpakking of een begeleidend document",
+			"ex3Text": "Gebruiksaanwijzing voor model BS-400/2 online:\ndocs.jouw-bedrijf.nl/u/bs-400",
+			"tip1": "Zet het adres er altijd in gewone tekst bij, voor als de code bekrast raakt.",
+			"tip2": "Test de code op het echte plaatje voordat je de hele serie drukt.",
+			"tip3": "Gebruik je eigen domein, dan staat je bedrijfsnaam op het plaatje."
+		},
+		"scope": {
+			"label": "MODEL OF MACHINE",
+			"title": "Eén code per model of per machine?",
+			"modelTitle": "Per model",
+			"modelText": "Genoeg als voor alle machines van een model dezelfde handleiding geldt. Eén code, één pagina – hoeveel je er ook bouwt.",
+			"machineTitle": "Per machine",
+			"machineText": "Handig bij maatwerk of als elke machine eigen documenten heeft. Dan maak je per machine een aparte pagina."
+		},
 		"compare": {
 			"label": "VERGELIJKING",
 			"title": "Meer dan een QR-code naar een pdf.",
@@ -2509,7 +2669,11 @@
 			"q4": "Heb ik een code per machine nodig?",
 			"a4": "Nee, één code per model is genoeg – de verordening vraagt om een handleiding die bij het model past.",
 			"q5": "Wat kost het?",
-			"a5": "Productpagina’s horen bij QRcodly Pro, zonder instapkosten. De actuele prijzen vind je op onze prijzenpagina."
+			"a5": "Productpagina’s horen bij QRcodly Pro: {annual} € per maand bij jaarlijkse betaling of {monthly} € bij maandelijkse betaling, zonder instapkosten.",
+			"q6": "Vanaf wanneer geldt de Machineverordening – en hoe zit het met oudere machines?",
+			"a6": "De Machineverordening (EU) 2023/1230 geldt vanaf 20 januari 2027 en vervangt de Machinerichtlijn 2006/42/EG. Machines die vóór die datum volgens de richtlijn in de handel zijn gebracht, mogen verder worden verkocht (art. 52). De regels voor digitale gebruiksaanwijzingen gelden dus voor machines die vanaf 20 januari 2027 in de handel worden gebracht.",
+			"q7": "Hoe lang moet de digitale gebruiksaanwijzing online blijven?",
+			"a7": "Gedurende de verwachte levensduur van de machine en ten minste tien jaar nadat deze in de handel is gebracht (art. 10, lid 7). Bij QRcodly blijft de pagina online zolang je Pro-abonnement loopt – houd daar rekening mee."
 		},
 		"cta": {
 			"title": "Klaar voor 20 januari?",
@@ -2587,7 +2751,15 @@
 				"q7": "Wat gebeurt er als ik een korte URL verwijder?",
 				"a7": "Wanneer je een korte URL verwijdert, wordt deze permanent inactief. Iedereen die op de link klikt, ziet een 404-pagina. Deze actie kan niet ongedaan worden gemaakt, dus overweeg de URL te deactiveren als je deze later nog nodig zou kunnen hebben.",
 				"q8": "Kan ik korte URL's aanmaken via de API?",
-				"a8": "Ja, met Pro. Met de REST API maak, wijzig en beheer je korte URL's via code. Details en authenticatie staan in de API-documentatie."
+				"a8": "Ja, met Pro. Met de REST API maak, wijzig en beheer je korte URL's via code. Details en authenticatie staan in de API-documentatie.",
+				"q9": "Wat is een alias?",
+				"a9": "Een alias is een tweede, leesbaar adres voor een korte URL op je eigen domein, bijvoorbeeld go.jouwmerk.nl/u/zomerfeest naast go.jouwmerk.nl/u/x7k9m. De korte URL blijft bestaan en blijft werken, en beide adressen leiden naar dezelfde bestemming. Aliassen zitten in Pro, voor alle links op je eigen domein.",
+				"q10": "Kan ik later nog een alias toevoegen?",
+				"a10": "Ja. Je kunt de alias kiezen bij het aanmaken van een korte URL of hem op elk moment later toevoegen in je dashboard, ook bij dynamische QR-codes die al gedrukt zijn. De QR-code zelf verandert daarbij niet. De link moet op je eigen domein staan; het domein ligt vast bij het aanmaken van de link en kan daarna niet meer worden gewijzigd.",
+				"q11": "Wat gebeurt er met mijn statistieken als ik een alias gebruik?",
+				"a11": "Al je bestaande cijfers blijven behouden. Bezoeken via de alias tellen mee in dezelfde statistiek als bezoeken via de korte URL; bij QR-codes worden ze dus samen met de scans geteld. Er komt geen tweede, aparte statistiek.",
+				"q12": "Kan ik een alias wijzigen of aan een andere link geven?",
+				"a12": "Ja. Je kunt de alias op elk moment wijzigen of verwijderen. Het oude alias-adres leidt daarna niet meer naar je link, terwijl de korte URL hetzelfde blijft. Een verwijderde alias is weer vrij, zodat je hem aan een andere link op hetzelfde domein kunt geven. Gedrukte QR-codes bevatten altijd de korte URL en blijven daardoor werken."
 			},
 			"analytics": {
 				"q1": "Welke analyses biedt QRcodly?",
@@ -2611,9 +2783,15 @@
 				"q4": "Heb ik een account nodig om QR-codes te maken?",
 				"a4": "Nee! Je kunt statische QR-codes maken en downloaden zonder account. Registratie (gratis) ontgrendelt echter dynamische QR-codes, analyses, URL-verkorting en dashboardbeheer.",
 				"q5": "Kan ik facturen krijgen voor mijn Pro-abonnement?",
-				"a5": "Ja. Na de aankoop van het Pro-plan worden alle facturen automatisch gegenereerd. Je kunt ze op elk moment bekijken en downloaden in je dashboard onder Instellingen → Facturering → Facturen en bonnen.",
-				"q6": "Hoe verwijder ik mijn account?",
-				"a6": "Onder Instellingen → Profiel kun je onderaan de pagina de verwijdering van je account aanvragen. Het verwijderen is definitief en kan niet ongedaan worden gemaakt: we wissen je persoonsgegevens en alles wat je hebt aangemaakt, zoals QR-codes, korte URL's, sjablonen en statistieken. Daarna werken je dynamische QR-codes en korte URL's niet meer. Tot we je account verwijderen, is het alleen-lezen: je kunt alles bekijken en verwijderen, maar niets nieuws aanmaken of wijzigen. De aanvraag kun je daar intrekken. Alleen facturen bewaren we, zo lang als de wet voorschrijft."
+				"a5": "Ja. Je krijgt voor elke betaling een factuur als pdf. Je vindt ze direct na aankoop in je account onder Instellingen → Facturering → ‘Facturen & betaling’. Daar beheer je ook je betaalgegevens.",
+				"q6": "Krijg ik één factuur per maand of één voor het hele jaar?",
+				"a6": "Dat hangt af van je betaalwijze. Bij maandelijkse betaling krijg je elke maand een factuur voor het maandbedrag. Bij jaarlijkse betaling krijg je één factuur voor de volledige twaalf maanden. Heb je één factuur voor het hele jaar nodig, kies dan voor jaarlijkse betaling.",
+				"q7": "Zijn de prijzen inclusief of exclusief btw?",
+				"a7": "De vermelde prijzen zijn eindprijzen: je betaalt precies het bedrag dat op de prijspagina staat. Er komt geen btw bovenop en er staat ook geen btw op de factuur.",
+				"q8": "Kan ik per jaar betalen, en hoe lang loopt het abonnement dan?",
+				"a8": "Ja. Bij het upgraden kies je tussen maandelijkse en jaarlijkse betaling. Bij jaarlijkse betaling betaal je één keer voor het hele jaar en geldt Pro twaalf maanden vanaf de aankoopdatum. Daarna wordt het abonnement automatisch met twaalf maanden verlengd; je kunt op elk moment online opzeggen tegen het einde van de looptijd.",
+				"q9": "Hoe verwijder ik mijn account?",
+				"a9": "Onder Instellingen → Profiel kun je onderaan de pagina de verwijdering van je account aanvragen. We sturen je dan een e-mail waarin je de verwijdering bevestigt. Het verwijderen is definitief en kan niet ongedaan worden gemaakt: we wissen je persoonsgegevens en alles wat je hebt aangemaakt, zoals QR-codes, korte URL's en sjablonen. Daarna werken je dynamische QR-codes en korte URL's niet meer. Tot we je account verwijderen, is het alleen-lezen: je kunt alles bekijken en verwijderen, maar niets nieuws aanmaken of wijzigen. De aanvraag kun je daar intrekken. Alleen facturen bewaren we, zo lang als de wet voorschrijft."
 			}
 		}
 	},
@@ -4273,6 +4451,71 @@
 			"ctaLabel": "Gratis QR-code maken"
 		}
 	},
+	"girocodeTool": {
+		"metaTitle": "EPC-QR-code maken – gratis QR-code voor overboekingen",
+		"metaDescription": "Maak gratis een EPC-QR-code: vul ontvanger, IBAN, bedrag en omschrijving in en download de code voor facturen of donatieoproepen.",
+		"breadcrumb": "EPC-QR-codegenerator",
+		"hero": {
+			"title": "Maak een EPC-QR-code voor overboekingen",
+			"subtitle": "Vul ontvanger, IBAN en bedrag in en download je EPC-QR-code. Wie hem scant met de bankapp, krijgt de overboeking al ingevuld."
+		},
+		"trust": {
+			"item1": "Gratis, zonder registratie",
+			"item2": "EPC-standaard voor SEPA-overboekingen",
+			"item3": "Download als PNG, SVG, JPEG of WebP"
+		},
+		"steps": {
+			"title": "In drie stappen naar je EPC-QR-code",
+			"subtitle": "Zonder account, zonder installatie.",
+			"step1": {
+				"title": "Ontvanger en IBAN invullen",
+				"description": "De naam van de begunstigde en het IBAN zijn genoeg. Voor overboekingen binnen de Europese Economische Ruimte heb je geen BIC nodig."
+			},
+			"step2": {
+				"title": "Bedrag en omschrijving toevoegen",
+				"description": "Vul het bedrag in en als omschrijving bijvoorbeeld het factuurnummer. Laat je het bedrag leeg, dan vult de betaler het zelf in."
+			},
+			"step3": {
+				"title": "Downloaden en gebruiken",
+				"description": "Download de EPC-QR-code en zet hem op je factuur, brief of donatieoproep."
+			}
+		},
+		"tips": {
+			"title": "Tips voor EPC-QR-codes op facturen",
+			"tip1": {
+				"title": "Factuurnummer als omschrijving",
+				"description": "Zo koppel je elke betaling meteen. De omschrijving mag maximaal 140 tekens lang zijn."
+			},
+			"tip2": {
+				"title": "Vul altijd het bedrag in",
+				"description": "Staat het bedrag in de code, dan kan niemand zich vertypen. Leeg laten is alleen zinvol bij donaties."
+			},
+			"tip3": {
+				"title": "Groot genoeg afdrukken",
+				"description": "Reken op ongeveer 3 × 3 cm en laat een witte rand rond de code, zodat elke telefooncamera hem herkent."
+			},
+			"tip4": {
+				"title": "Test voor het versturen",
+				"description": "Scan de code één keer met je eigen bankapp en controleer of ontvanger, IBAN en bedrag kloppen."
+			}
+		},
+		"faq": {
+			"title": "Veelgestelde vragen over de EPC-QR-code",
+			"viewAll": "Alle FAQ's bekijken",
+			"q1": "Wat is een EPC-QR-code?",
+			"a1": "Een EPC-QR-code is een QR-code volgens de standaard van de European Payments Council (EPC). Hij bevat alles voor een SEPA-overboeking: ontvanger, IBAN, bedrag en omschrijving. Wie hem scant met een bankapp, hoeft de overboeking alleen nog te controleren en te bevestigen.",
+			"q2": "Welke bankapps lezen EPC-QR-codes?",
+			"a2": "Veel bankapps in Duitsland, Oostenrijk en andere SEPA-landen kunnen betaal-QR-codes scannen, vaak via een optie ‘Scannen’. In het overboekingsformulier van je app zie je meestal of dat kan.",
+			"q3": "Heb ik de BIC nodig?",
+			"a3": "Nee. Voor overboekingen binnen de Europese Economische Ruimte is het IBAN genoeg, daarom is het veld BIC optioneel.",
+			"q4": "Kan ik het bedrag openlaten?",
+			"a4": "Ja. Zonder bedrag vult de betaler zelf het bedrag in – handig voor donaties of vrijwillige bijdragen. Op facturen vul je het bedrag het best altijd in.",
+			"q5": "Kost de EPC-QR-code iets en verloopt hij?",
+			"a5": "Nee. De EPC-QR-code is een statische QR-code: alle gegevens zitten in de code zelf. Hij is gratis, verloopt nooit en werkt zonder QRcodly-account. Aanpassen kan daarom niet – voor een nieuwe factuur maak je een nieuwe code.",
+			"q6": "Zijn er grenzen voor bedrag en tekst?",
+			"a6": "EPC-QR-codes zijn bedoeld voor overboekingen in euro. Het bedrag mag tot € 999.999.999,99 gaan, de naam van de ontvanger tot 70 en de omschrijving tot 140 tekens."
+		}
+	},
 	"hostedPage": {
 		"madeWith": "Gemaakt met",
 		"createOwn": "Maak je eigen QR-code",
@@ -4414,7 +4657,7 @@
 			"label": "Voor fabrikanten",
 			"title": "Gebruiksaanwijzingen digitaal beschikbaar stellen?",
 			"text": "Productpagina’s bundelen handleiding, veiligheidsinformatie en conformiteitsverklaring per model – met een archief van eerdere versies.",
-			"cta": "Productpagina’s bekijken"
+			"cta": "Naar de digitale handleiding"
 		},
 		"faq": {
 			"title": "Veelgestelde vragen",
@@ -4522,7 +4765,8 @@
 			"eyebrow": "Integraties",
 			"title": "Werkt waar je al werkt.",
 			"subtitle": "Maak codes in je browser of opmaakprogramma en stuur scandata naar de analytics die je al gebruikt.",
-			"api": "Maak, wijzig en beheer QR-codes en korte links vanuit je eigen software met een API-sleutel."
+			"api": "Maak, wijzig en beheer QR-codes en korte links vanuit je eigen software met een API-sleutel.",
+			"newBadge": "Nieuw"
 		},
 		"cta": {
 			"title": "Je eerste QR-code in één minuut.",
@@ -4565,6 +4809,238 @@
 			"dynamic": "Dynamische QR-codes die je na het printen nog kunt wijzigen",
 			"statistics": "Scanstatistieken voor elke code",
 			"noCreditCard": "Geen creditcard vereist"
+		}
+	},
+	"announcements": {
+		"trigger": "Wat is nieuw",
+		"title": "Wat is nieuw",
+		"unseen": "Nieuwe berichten",
+		"new": "Nieuw",
+		"learnMore": "Meer informatie",
+		"faq": "Veelgestelde vragen",
+		"items": {
+			"shortUrlAlias": {
+				"title": "Aliassen voor korte URL's",
+				"summary": "Geef links op je domein een tweede, leesbaar adres.",
+				"description": "Naast de vaste korte URL kan een link nu een alias krijgen, zoals /u/zomerfeest. Gemaakt voor alles wat mensen lezen of overtypen: flyers, nieuwsbrieven, social media.",
+				"points": {
+					"parallel": "Werkt naast de korte URL, dus gedrukte QR-codes blijven geldig.",
+					"anytime": "Stel hem op elk moment in, wijzig hem of geef hem aan een andere link.",
+					"stats": "Bezoeken via de alias tellen mee in dezelfde statistiek."
+				},
+				"requirement": "Beschikbaar met Pro voor links op je eigen domein.",
+				"cta": {
+					"shortUrls": "Naar je korte URL's",
+					"domains": "Domein koppelen",
+					"plans": "Pro bekijken"
+				},
+				"preview": {
+					"domain": "go.jouwmerk.nl",
+					"alias": "zomerfeest",
+					"visits": "Bezoeken"
+				}
+			},
+			"scanIpExclusions": {
+				"title": "IP-adressen uitsluiten",
+				"summary": "Scans vanuit je eigen netwerk tellen niet meer mee in je statistieken.",
+				"description": "Wie zijn QR-codes op kantoor test, vertekent snel de eigen cijfers. Voeg je kantoornetwerk of IP-adres toe in de instellingen bij Statistieken, dan worden scans vanaf daar niet meer geteld.",
+				"points": {
+					"oneClick": "Neem je huidige IP-adres met één klik over.",
+					"integrations": "Geldt ook voor je analytics-integraties.",
+					"futureOnly": "Geldt voor toekomstige scans; je bestaande statistieken blijven ongewijzigd."
+				},
+				"requirement": "Beschikbaar met Pro, voor maximaal 10 IP-adressen of -bereiken.",
+				"cta": {
+					"settings": "Naar de statistiekinstellingen",
+					"plans": "Pro bekijken"
+				},
+				"preview": {
+					"office": "Kantoor-wifi",
+					"visitors": "Bezoekers",
+					"scans": "Scans",
+					"excluded": "Uitgesloten",
+					"notCounted": "niet geteld"
+				}
+			}
+		}
+	},
+	"guides": {
+		"common": {
+			"moreTitle": "Verder lezen",
+			"checklist": {
+				"title": "Checklist: digitale gebruiksaanwijzing",
+				"text": "Twaalf punten om af te vinken en te printen, met verwijzingen naar de Machineverordening."
+			},
+			"plate": {
+				"title": "QR-code op het typeplaatje",
+				"text": "Wat op het plaatje hoort, hoe groot de code moet zijn en wat je voor het drukken controleert."
+			},
+			"ctaTitle": "Handleidingen achter een QR-code.",
+			"ctaText": "Met QRcodly maak je per model één pagina met je pdf’s en print je de bijbehorende QR-code.",
+			"ctaButton": "Productpagina’s bekijken",
+			"sourcesTitle": "Bronnen",
+			"sources": {
+				"regulation": "Verordening (EU) 2023/1230 betreffende machines (EUR-Lex)",
+				"dguv": "DGUV Test: digitale gebruiksaanwijzing, voor machines nu al toegestaan (Duits)",
+				"densoMargin": "DENSO WAVE: marge rond de QR-code (Engels)",
+				"densoErrorCorrection": "DENSO WAVE: foutcorrectie (Engels)"
+			},
+			"note": "Laatst gecontroleerd: {date}. Deze pagina geeft algemene informatie en is geen juridisch advies. Vraag een juridisch of CE-adviseur welke regels voor jouw product gelden."
+		},
+		"checklist": {
+			"metaTitle": "Checklist: digitale gebruiksaanwijzing volgens de Machineverordening",
+			"metaDescription": "Twaalf punten om af te vinken: wat Machineverordening (EU) 2023/1230 eist van digitale gebruiksaanwijzingen. Met artikelen, om te printen of als pdf op te slaan.",
+			"breadcrumb": "Checklist digitale gebruiksaanwijzing",
+			"eyebrow": "Checklist",
+			"title": "Digitale gebruiksaanwijzing: de checklist bij de Machineverordening",
+			"subtitle": "Vanaf 20 januari 2027 geldt de EU-Machineverordening. Die staat digitale gebruiksaanwijzingen toe, maar stelt voorwaarden. Hier vink je ze één voor één af.",
+			"print": "Printen of opslaan als pdf",
+			"tip": "Onze tip",
+			"article": "Art. {article}",
+			"paragraph": "Art. {article}, lid {paragraph}",
+			"before": {
+				"title": "1. Vooraf duidelijk hebben",
+				"applies": {
+					"title": "Valt de machine onder de nieuwe verordening?",
+					"text": "Die geldt voor machines die vanaf 20 januari 2027 in de handel worden gebracht."
+				},
+				"private": {
+					"title": "Kunnen ook particulieren de machine gebruiken?",
+					"text": "Dan moet de essentiële veiligheidsinformatie op papier worden meegeleverd. Dat geldt ook als de machine niet voor hen bedoeld is, maar dat gebruik te voorzien is."
+				},
+				"countries": {
+					"title": "Aan welke landen lever je?",
+					"text": "Elk land bepaalt in welke taal de gebruiksaanwijzing er moet zijn."
+				}
+			},
+			"content": {
+				"title": "2. Inhoud",
+				"model": {
+					"title": "Is het model duidelijk vermeld?",
+					"text": "Uit de gebruiksaanwijzing moet duidelijk blijken bij welk productmodel hij hoort."
+				},
+				"declaration": {
+					"title": "Is de EU-conformiteitsverklaring te vinden?",
+					"text": "Die zit bij de machine, of de gebruiksaanwijzing noemt het internetadres of de code waarmee je hem vindt."
+				},
+				"versions": {
+					"title": "Zijn oudere versies er nog?",
+					"text": "Wie een oudere machine heeft, heeft de handleiding nodig die erbij past. Verwijder oude versies dus niet zomaar."
+				}
+			},
+			"access": {
+				"title": "3. Toegang",
+				"plate": {
+					"title": "Staat op de machine hoe je bij de gebruiksaanwijzing komt?",
+					"text": "Alleen als dat niet mogelijk is, mag de aanwijzing op de verpakking of in een begeleidend document."
+				},
+				"download": {
+					"title": "Kun je de gebruiksaanwijzing printen, downloaden en opslaan?",
+					"text": "Gebruikers moeten er altijd bij kunnen, zeker als de machine uitvalt."
+				},
+				"test": {
+					"title": "Heb je de toegang zelf getest?",
+					"text": "Scan de code met meerdere telefoons, het liefst op de plek van de machine. Inloggen zou niet nodig moeten zijn."
+				}
+			},
+			"duration": {
+				"title": "4. Papier en duur",
+				"paper": {
+					"title": "Kun je een papieren versie leveren?",
+					"text": "Wie er bij de aankoop om vraagt, krijgt die binnen een maand gratis. Spreek af wie print en verstuurt."
+				},
+				"online": {
+					"title": "Blijft de gebruiksaanwijzing lang genoeg online?",
+					"text": "Vereist is de verwachte levensduur van de machine, en minstens tien jaar nadat die in de handel is gebracht. Verkoop je een model jarenlang, dan telt ook de laatst verkochte machine. Voor een digitale conformiteitsverklaring geldt een vergelijkbare termijn (lid 8)."
+				},
+				"provider": {
+					"title": "Wat gebeurt er als je van aanbieder wisselt?",
+					"text": "Bewaar alle pdf’s ook zelf. Met een eigen domein bepaal jij waar het adres op het plaatje naartoe leidt."
+				}
+			},
+			"us": {
+				"title": "Wat QRcodly voor je doet, en wat niet.",
+				"doesTitle": "Dit krijg je",
+				"does1": "Eén pagina per model met handleiding, veiligheidsinformatie en conformiteitsverklaring als pdf.",
+				"does2": "Meerdere talen, en eerdere versies blijven beschikbaar.",
+				"does3": "Een QR-code die hetzelfde blijft als je een bestand vervangt.",
+				"does4": "Een knop waarmee klanten je per e-mail om een papieren versie vragen.",
+				"notTitle": "Dit blijft bij jou",
+				"not1": "We controleren niet of je handleiding volledig en juist is.",
+				"not2": "Papieren versies print en verstuur je zelf.",
+				"not3": "De pagina is online zolang je Pro-abonnement loopt. Stopt het, dan gaat de pagina offline. Als fabrikant moet je ervoor zorgen dat de handleiding lang genoeg beschikbaar blijft."
+			},
+			"faq": {
+				"title": "Veelgestelde vragen",
+				"q1": "Is een QR-code verplicht?",
+				"a1": "Nee. De verordening eist alleen dat op de machine staat hoe je bij de digitale gebruiksaanwijzing komt. Een QR-code is een praktische manier, een internetadres een andere.",
+				"q2": "Moet de gebruiksaanwijzing nu digitaal zijn?",
+				"a2": "Nee. Je mag hem digitaal aanbieden, maar het hoeft niet. Papier blijft toegestaan.",
+				"q3": "Hoe zit het met machines die vóór 20 januari 2027 in de handel zijn gebracht?",
+				"a3": "Daarvoor geldt de Machinerichtlijn 2006/42/EG. Volgens DGUV Test staat de bijgewerkte gids bij de richtlijn (§ 255) ook digitale gebruiksaanwijzingen toe.",
+				"q4": "Geldt dit ook voor niet voltooide machines?",
+				"a4": "Daarvoor gelden eigen regels in artikel 11. Ook de montagehandleiding mag digitaal zijn, onder vergelijkbare voorwaarden: die moet bijvoorbeeld minstens tien jaar online blijven."
+			}
+		},
+		"plate": {
+			"metaTitle": "QR-code op het typeplaatje: formaat, inhoud en materiaal",
+			"metaDescription": "Hoe groot moet de QR-code op het typeplaatje zijn en wat moet ernaast staan? Met formaattabel, verplichte gegevens uit de Machineverordening en druktips.",
+			"breadcrumb": "QR-code op het typeplaatje",
+			"eyebrow": "Gids",
+			"title": "Zo zet je een QR-code goed op het typeplaatje",
+			"subtitle": "Een plaatje gaat jaren mee, en een fout erop helaas ook. Hier lees je wat erop hoort, hoe groot de code moet zijn en wat je voor de serie test.",
+			"must": {
+				"title": "Wat op de machine moet staan",
+				"text": "Artikel 10 van de Machineverordening eist deze gegevens. Passen ze niet op de machine, dan mogen ze op de verpakking of in de meegeleverde documenten.",
+				"m1": "Model en serie of type",
+				"m2": "Bouwjaar, dus het jaar waarin de fabricage is voltooid",
+				"m3": "Partij- of serienummer, als dat er is",
+				"m4": "Naam of merk, postadres en website van de fabrikant",
+				"m5": "E-mailadres of een ander digitaal contact",
+				"m6": "Bij een digitale handleiding: hoe je erbij komt",
+				"note": "De lijst is niet volledig: daar komen de CE-markering en, afhankelijk van de machine, andere gegevens bij."
+			},
+			"size": {
+				"title": "Hoe groot moet de QR-code zijn?",
+				"text": "Hoe langer het adres, hoe meer modules (vierkantjes) de code heeft en hoe meer ruimte hij nodig heeft. De tabel toont de zijde inclusief witte marge, bij foutcorrectie Q.",
+				"address": "Lengte van het adres",
+				"module": "{size, number} mm per module",
+				"upTo": "tot {count} tekens",
+				"note": "Dit zijn afgeronde richtwaarden, geen eisen uit een norm. ‘https://’ telt mee. Als vuistregel moet de code minstens een tiende zo breed zijn als de afstand waarop je scant. Kies bij twijfel het grotere formaat."
+			},
+			"tips": {
+				"title": "Zo blijft de code leesbaar",
+				"t1Title": "Hoge foutcorrectie",
+				"t1Text": "Waar codes vuil worden, noemt QR-code-uitvinder DENSO WAVE de niveaus Q of H. QRcodly maakt codes met niveau Q.",
+				"t2Title": "Houd de marge vrij",
+				"t2Text": "Rondom de code moeten vier modules vrij blijven. Geen tekst, geen lijn, geen schroef.",
+				"t3Title": "Donker op licht, liefst mat",
+				"t3Text": "Spiegelend metaal maakt scannen lastig. Vraag de maker van de plaatjes om een proefstuk op het echte materiaal.",
+				"t4Title": "Goed bereikbaar",
+				"t4Text": "De code moet te scannen zijn zonder een kap te openen of in de gevarenzone te komen."
+			},
+			"steps": {
+				"title": "Voordat je de hele serie drukt",
+				"s1Title": "Zet het adres er in gewone tekst bij",
+				"s1Text": "Zo kom je ook bij de handleiding als de code beschadigd is.",
+				"s2Title": "Gebruik een kort adres",
+				"s2Text": "Minder tekens betekent minder modules, dus de code blijft ook op kleine plaatjes leesbaar.",
+				"s3Title": "Gebruik je eigen domein",
+				"s3Text": "Dan staat je bedrijfsnaam op het plaatje en bepaal je ook later waar het adres naartoe leidt.",
+				"s4Title": "Exporteer als SVG",
+				"s4Text": "SVG blijft in elk formaat scherp. Een kleine PNG wordt wazig als je hem vergroot.",
+				"s5Title": "Test een proefstuk",
+				"s5Text": "Scan een afgewerkt plaatje met meerdere telefoons, ook bij weinig licht en op de latere afstand."
+			},
+			"faq": {
+				"title": "Veelgestelde vragen",
+				"q1": "Kan ik de code na het drukken nog wijzigen?",
+				"a1": "De gedrukte code niet, maar wel wat erachter zit. Bij een QRcodly-productpagina vervang je de pdf’s en blijft de code op het plaatje gelijk.",
+				"q2": "Is één code genoeg voor alle machines van een model?",
+				"a2": "Ja, als voor alle machines dezelfde handleiding geldt. Maatwerk met eigen documenten heeft een eigen pagina met een eigen code nodig.",
+				"q3": "Wat gebeurt er met de code als ik mijn QRcodly-abonnement stop?",
+				"a3": "De productpagina gaat dan offline en de code leidt niet meer naar de handleiding. Met een eigen domein kun je dat naar een andere server laten wijzen en de handleiding daar op hetzelfde adres aanbieden."
+			}
 		}
 	}
 }

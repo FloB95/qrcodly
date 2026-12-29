@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { ArrowPathIcon, ArrowRightIcon, CubeIcon } from '@heroicons/react/24/outline';
+import { ArrowPathIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Container from '@/components/ui/container';
@@ -10,6 +10,7 @@ import { SUPPORTED_LANGUAGES } from '@/i18n/routing';
 import type { DefaultPageParams } from '@/types/page';
 import { ProductFaqSection } from '@/components/products/ProductFaqSection';
 import { FaqJsonLd } from '@/components/seo/FaqJsonLd';
+import { DigitalManualBanner } from '@/components/products/hosted-pages/DigitalManualBanner';
 import { TemplatePhone } from '@/components/products/hosted-pages/TemplatePhone';
 import { TemplateGallery } from '@/components/products/hosted-pages/TemplateGallery';
 import { CtaQrMotif } from '@/components/products/CtaQrMotif';
@@ -253,28 +254,7 @@ export default async function Page({ params }: DefaultPageParams) {
 
 					{/* Product pages */}
 					<section className="px-4 pt-24 sm:px-6">
-						<Link
-							href="/products/hosted-pages/digital-manual"
-							className="flex flex-wrap items-center justify-between gap-6 rounded-[24px] bg-gradient-to-r from-gray-900 to-gray-800 px-6 py-8 sm:px-8 text-white transition hover:brightness-110"
-						>
-							<span className="flex max-w-2xl items-start gap-4">
-								<span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/10">
-									<CubeIcon className="size-6 text-amber-400" aria-hidden="true" />
-								</span>
-								<span className="flex min-w-0 flex-col gap-1.5">
-									<span className="font-mono text-xs tracking-[0.14em] text-amber-400 uppercase">
-										{t('manual.label')}
-									</span>
-									<span className="text-2xl font-bold tracking-tight hyphens-auto [overflow-wrap:anywhere]">
-										{t('manual.title')}
-									</span>
-									<span className="text-[15px] text-slate-300">{t('manual.text')}</span>
-								</span>
-							</span>
-							<span className="rounded-xl bg-amber-400 px-5 py-3 font-bold text-slate-900">
-								{t('manual.cta')} →
-							</span>
-						</Link>
+						<DigitalManualBanner locale={locale} />
 					</section>
 				</Container>
 

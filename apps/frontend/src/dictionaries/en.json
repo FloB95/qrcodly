@@ -9,6 +9,64 @@
 		}
 	},
 	"shortUrl": {
+		"alias": {
+			"label": "Alias",
+			"optional": "(optional)",
+			"placeholder": "e.g. summer-party-2026",
+			"hint": "A second, readable address for this link. Spaces and special characters are adjusted as you type.",
+			"unchanged": "This is the current alias.",
+			"tooShort": "At least {min} characters.",
+			"trailingHyphen": "The alias must not end with a hyphen.",
+			"checking": "Checking availability",
+			"available": "{address} is available.",
+			"taken": "This alias is already in use on {domain}.",
+			"notAvailable": "This alias is not available. Please choose another one.",
+			"checkFailed": "Availability could not be checked. You can still try to save.",
+			"systemDomain": "An alias is only available for links on your own domain. The domain is set when a link is created and can’t be changed afterwards.",
+			"createNote": "Your link always gets a fixed short URL as well. The alias is added as a second address. You can change it later, the short URL stays as it is.",
+			"menuSet": "Set alias",
+			"menuChange": "Change alias",
+			"deleteNote": "The alias “{alias}” becomes available again.",
+			"removed": "Alias removed",
+			"addresses": {
+				"shortUrl": "Short URL",
+				"fixed": "Fixed",
+				"fixedHint": "This address never changes. QR codes always contain it.",
+				"fixedHintQrCode": "This address is stored in the QR code and never changes. Printed codes stay valid, whatever you do with the alias.",
+				"changeable": "Changeable",
+				"aliasHint": "Additional address on your domain. Both addresses lead to the same destination and count towards the same statistics.",
+				"none": "No alias yet. Give this link a readable address.",
+				"set": "Set alias",
+				"change": "Change",
+				"remove": "Remove"
+			},
+			"dialog": {
+				"setTitle": "Set alias",
+				"changeTitle": "Change alias",
+				"newLabel": "New alias",
+				"warningTitle": "The previous address stops working",
+				"warningText": "{address} shows an error page after saving. Check first whether you have printed or shared this address.",
+				"unchangedTitle": "This stays unchanged",
+				"unchangedShortUrl": "the short URL {address}",
+				"unchangedQrCodes": "all QR codes, including printed ones",
+				"unchangedStatistics": "the destination and the statistics so far",
+				"save": "Save alias",
+				"change": "Change alias"
+			},
+			"remove": {
+				"title": "Remove alias?",
+				"text": "{address} stops working and shows an error page. The alias becomes available again. The short URL {shortUrl} and all QR codes stay unchanged.",
+				"confirm": "Remove alias"
+			},
+			"saved": {
+				"title": "Alias saved",
+				"description": "It can take up to a minute until the new address works everywhere."
+			},
+			"error": {
+				"title": "Alias could not be saved",
+				"generic": "Please try again."
+			}
+		},
 		"title": "Short URLs",
 		"description": "Shorten, manage, and track your links with detailed analytics",
 		"createBtn": "Create Short URL",
@@ -138,6 +196,7 @@
 		"dynamicDescription": "Dynamic QR codes can be edited after creation, track every scan, and provide detailed statistics – all without needing to reprint the code.",
 		"dynamicBadgeTooltip": "Enables changing content later without a new QR code. <i>Hover for more info</i>",
 		"copyFailed": "Could not copy to clipboard. Please copy manually.",
+		"resizeColumn": "Drag to resize the column, double-click to reset",
 		"showMore": "Show more",
 		"showLess": "Show less",
 		"apiKeyRequired": "API Key Required"
@@ -163,8 +222,8 @@
 		"stat3Label": "Scans & clicks daily"
 	},
 	"metadata": {
-		"title": "Free QR Code Generator & URL Shortener | QRcodly",
-		"description": "Create free QR codes & short URLs online. Custom designs, logos & templates. URL shortener for branded short links. QR codes for WiFi, vCards & more.",
+		"title": "Free Open-Source QR Code Generator & URL Shortener | QRcodly",
+		"description": "Create QR codes and short links for free with an open-source generator: custom designs, logos, templates and dynamic QR codes. No watermarks.",
 		"keywords": "QR code generator, free QR code, QR code maker, create QR code, QR code with logo, custom QR code, dynamic QR code, QR code generator free, online QR code generator, QR code creator, WiFi QR code, vCard QR code, QR code analytics, bulk QR code generator, URL shortener, link shortener, short URL, shorten URL, custom short links, free URL shortener",
 		"structuredData": {
 			"description": "Free online QR code generator and URL shortener with custom designs, logos, and templates. Create dynamic QR codes and branded short links for URLs, WiFi, vCards, and more.",
@@ -223,6 +282,19 @@
 	"analytics": {
 		"totalViews": "Total Scans",
 		"totalClicks": "Total Clicks",
+		"title": "Analytics",
+		"allTime": "All time: {count}",
+		"previousPeriod": "Previous period: {count}",
+		"changeNew": "New",
+		"noDataInRange": "No data in this period",
+		"range": {
+			"label": "Time range",
+			"7d": "Last 7 days",
+			"30d": "Last 30 days",
+			"90d": "Last 90 days",
+			"12m": "Last 12 months",
+			"all": "All time"
+		},
 		"scansUnit": "Scans",
 		"clicksUnit": "Clicks",
 		"viewDetailedAnalytics": "View detailed analytics",
@@ -258,7 +330,8 @@
 			"osUsage": "Used Operating Systems",
 			"countryDistribution": "Distribution by country",
 			"activityOverTime": "Activity Over Time",
-			"activityOverTimeDescription": "Last 30 days"
+			"activityPerDay": "Per day",
+			"activityPerMonth": "Per month"
 		}
 	},
 	"header": {
@@ -277,6 +350,8 @@
 		"toolsLabel": "Free tools",
 		"scannerLink": "QR Code Scanner",
 		"scannerDesc": "Read any QR code right in your browser",
+		"girocodeLink": "EPC QR Code Generator",
+		"girocodeDesc": "Create a QR code for bank transfers",
 		"solutionsBtn": "Solutions",
 		"resourcesBtn": "Resources",
 		"byIndustryLabel": "By industry",
@@ -312,7 +387,11 @@
 		"digitalManualLink": "Digital manual",
 		"digitalManualDesc": "Operating instructions behind a QR code",
 		"hostedPdfLink": "PDF landing page",
-		"hostedPdfDesc": "Share and swap PDFs via QR code"
+		"hostedPdfDesc": "Share and swap PDFs via QR code",
+		"manualChecklistLink": "Digital manual checklist",
+		"manualChecklistDesc": "Digital instructions under the Machinery Regulation",
+		"typePlateLink": "QR code on the type plate",
+		"typePlateDesc": "Size, content and material"
 	},
 	"footer": {
 		"tagline": "The open-source QR code platform. Create, manage, and track QR codes with ease.",
@@ -331,7 +410,10 @@
 		"termsOfService": "Terms of Service",
 		"contact": "Contact",
 		"qrCodeCopyright": "QR code is a registered trademark of DENSO WAVE INCORPORATED. All other trademarks belong to their respective owners.",
-		"scanner": "QR Code Scanner"
+		"scanner": "QR Code Scanner",
+		"girocode": "EPC QR Code Generator",
+		"digitalManual": "Digital manual",
+		"manualChecklist": "Digital manual checklist"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -345,6 +427,16 @@
 		"loader": {
 			"loading": "Loading..."
 		}
+	},
+	"accountDeletionConfirm": {
+		"title": "Confirm the deletion of your account",
+		"description": "By confirming, you request the permanent deletion of your QRcodly account. Until we delete it, it is read-only, and you can withdraw the request in your profile.",
+		"confirmButton": "Confirm deletion now",
+		"confirmedTitle": "The deletion of your account is requested",
+		"confirmedDescription": "Your account is now read-only: you can view and delete everything, but not create or change anything. We will delete it for good, with all its data. Until then you can withdraw the request under Settings → Profile.",
+		"profileButton": "Go to profile",
+		"invalidTitle": "This link is invalid or has expired",
+		"invalidDescription": "The link works for 24 hours and only while the request is open. You can request the deletion again under Settings → Profile."
 	},
 	"accountBanned": {
 		"title": "Account Suspended",
@@ -1085,7 +1177,9 @@
 					"filesHint": "PDFs, covers and logos",
 					"count": "{used} / {limit}",
 					"directHint": "A PDF that opens directly takes no landing page.",
-					"over": "This goes over your plan's limit. Remove something to save."
+					"over": "This goes over your plan's limit. Remove something to save.",
+					"more": "Need more? <contact>Write to us</contact> and we’ll find a solution.",
+					"moreSubject": "More PDF and product pages"
 				},
 				"nextStep": "Next: {step}"
 			},
@@ -1369,8 +1463,8 @@
 		"subtitle": "Everything you need to know about QR codes and QRcodly.",
 		"question1": "What is a QR code?",
 		"answer1": "A QR code (Quick Response Code) is a smart, two-dimensional barcode that can store various types of information, such as website links, text, or contact details. It can be easily captured and deciphered using a smartphone or a dedicated scanner.",
-		"question2": "How do I create a QR code?",
-		"answer2": "With qrcodly.de, you can create your custom QR code in no time: simply enter the desired content and download your freshly generated code directly. Quick and straightforward!",
+		"question2": "How do I create a QR code from a link?",
+		"answer2": "Paste the link into the generator at the top of the page – the QR code appears in the preview right away. Adjust colors, shape and logo, then download it as PNG, SVG, JPEG or WebP. Static QR codes need no account.",
 		"question3": "What is the difference between static and dynamic QR codes?",
 		"answer3": "Static QR codes contain fixed information that cannot be changed after creation. Dynamic QR codes, on the other hand, offer maximum flexibility: you can adjust the linked content at any time after creation and also benefit from scan statistics, with detailed analytics on the Pro plan.",
 		"question4": "Is creating QR codes free?",
@@ -1390,7 +1484,7 @@
 		"question11": "Where is my data hosted?",
 		"answer11": "QRcodly's core infrastructure runs on servers in Germany. We use Clerk for sign-in, Stripe for payments, Amazon SES to send our product news and Sentry and PostHog to find errors and improve the product. Your data is not sold or used for third-party advertising. If you have an account, we occasionally send you product news by email. You can turn this off at any time in the settings or via the link in every email.",
 		"question12": "How do I delete my account?",
-		"answer12": "Go to Settings → Profile and request the deletion of your account at the bottom of the page. Deletion is permanent and cannot be undone: we delete your personal data and everything you created, such as QR codes, short URLs, templates and statistics. Your dynamic QR codes and short URLs stop working afterwards. Until we delete your account, it is read-only: you can view and delete everything, but not create or change anything. You can withdraw the request there. Only invoices are kept, for as long as the law requires.",
+		"answer12": "Go to Settings → Profile and request the deletion of your account at the bottom of the page. We then send you an email in which you confirm the deletion. Deletion is permanent and cannot be undone: we delete your personal data and everything you created, such as QR codes, short URLs and templates. Your dynamic QR codes and short URLs stop working afterwards. Until we delete your account, it is read-only: you can view and delete everything, but not create or change anything. You can withdraw the request there. Only invoices are kept, for as long as the law requires.",
 		"viewAll": "See all FAQs"
 	},
 	"fileUpload": {
@@ -1411,7 +1505,8 @@
 			"billing": "Billing",
 			"apiKeys": "API Keys",
 			"domains": "Domains",
-			"integrations": "Integrations"
+			"integrations": "Integrations",
+			"analytics": "Analytics"
 		},
 		"domains": {
 			"title": "Custom Domains",
@@ -1607,6 +1702,7 @@
 				"reductionWithdrawExplainer": "Keep your current number of extra domains. The scheduled reduction is withdrawn and nothing is charged.",
 				"willDisableHint": "Delete the domains you no longer need before that date — otherwise the most recently added ones are switched off. Until then you keep every slot, so this list can still grow."
 			},
+			"deleteConfirmAliasWarning": "Aliases on this domain are deleted with it and can no longer be reached.",
 			"deleteConfirmQrWarning": "Any QR code already printed with this domain will stop working. The address is baked into the code and cannot be redirected afterwards."
 		},
 		"apiKeys": {
@@ -1756,6 +1852,7 @@
 			"verifyAndSave": "Verify & Save",
 			"emailUpdated": "Email address updated successfully.",
 			"emailAddError": "Failed to add email address. Please try again.",
+			"emailTaken": "This email address is already in use.",
 			"emailNotFound": "Email address not found. Please try again.",
 			"verificationError": "Invalid verification code. Please try again.",
 			"currentPassword": "Current Password",
@@ -1775,20 +1872,23 @@
 			"deletionDescription": "Request the deletion of your account and all its data.",
 			"deletionWarningTitle": "Deletion is permanent and cannot be undone:",
 			"deletionWarning1": "Your personal data and profile are deleted.",
-			"deletionWarning2": "Everything you created is deleted, such as QR codes, short URLs, templates, tags and statistics.",
+			"deletionWarning2": "Everything you created is deleted, such as QR codes, short URLs, templates and tags.",
 			"deletionWarning3": "Your dynamic QR codes and short URLs stop working.",
 			"deletionWarning4": "Only invoices are kept, for as long as the law requires.",
 			"deletionRequestButton": "Request deletion",
 			"deletionConfirmTitle": "Request account deletion?",
-			"deletionConfirmDescription": "We will then delete your account and all its data for good. Until we do, it is read-only: you can view and delete everything, but not create or change anything. You can withdraw the request here.",
+			"deletionConfirmDescription": "We will email you a confirmation link. The deletion is only requested once you confirm it there. After that your account is read-only until we delete it for good, with all its data.",
 			"deletionConfirmButton": "Yes, request deletion",
 			"deletionRequestedAt": "Deletion requested on {date}",
 			"deletionRequestedHint": "Until we delete your account, it is read-only: you can view and delete everything, but not create or change anything. Changed your mind? Withdraw the request.",
+			"deletionPendingTitle": "Waiting for your confirmation by email",
+			"deletionPendingHint": "We sent you an email on {date}. Confirm the deletion with the link in it; it works for 24 hours. Until then nothing about your account changes.",
+			"deletionResend": "Resend email",
 			"deletionBannerTitle": "You requested the deletion of your account",
 			"deletionBannerDescription": "Since your request on {date}, your account is read-only: you can view and delete everything, but not create or change anything. Your QR codes and short URLs keep working until we delete the account.",
 			"deletionBannerCta": "Manage request",
 			"deletionRevoke": "Withdraw request",
-			"deletionRequestedToast": "Your request has been sent.",
+			"deletionRequestedToast": "We sent you an email to confirm.",
 			"deletionRevokedToast": "Your request has been withdrawn.",
 			"deletionError": "That didn't work. Please try again.",
 			"deletionLoadError": "The status of your deletion request could not be loaded."
@@ -1937,6 +2037,45 @@
 				}
 			},
 			"moreIntegrationsTeaser": "More integrations are on the way. <contact>Suggest an integration</contact>"
+		},
+		"analytics": {
+			"title": "Analytics",
+			"description": "Control which scans are counted in the statistics of your QR codes and short URLs.",
+			"exclusionsTitle": "Exclude IP addresses",
+			"exclusionsDescription": "Scans from these IP addresses or ranges are not counted in your statistics and are not forwarded to your analytics integrations. Typical use: your own office network, so your own tests don't skew the numbers.",
+			"ipLabel": "IP address or range",
+			"labelLabel": "Label",
+			"optional": "optional",
+			"labelPlaceholder": "e.g. Office Wi-Fi",
+			"add": "Add",
+			"useCurrentIp": "Use my current IP ({ip})",
+			"useCurrentNetwork": "Use my network ({range})",
+			"invalidIp": "Enter a valid IP address or range, e.g. 203.0.113.7 or 203.0.113.0/24. Ranges must be at least /16 for IPv4 and /32 for IPv6.",
+			"limitReached": "You've reached the maximum of {max} entries. Delete one to add a new one.",
+			"emptyTitle": "No IP addresses excluded yet",
+			"emptyDescription": "All scans are currently counted.",
+			"loadError": "Your excluded IP addresses could not be loaded. Please try again later.",
+			"addedOn": "Added on {date}",
+			"delete": "Delete",
+			"cancel": "Cancel",
+			"deleteConfirmTitle": "Remove IP address?",
+			"deleteConfirmDescription": "Future scans from {ipRange} will be counted in your statistics again.",
+			"addedToast": "IP address excluded",
+			"addedToastDescription": "Future scans from {ipRange} will no longer be counted.",
+			"addedToastSavedAs": "Saved as {ipRange}. Future scans from there will no longer be counted.",
+			"deletedToast": "IP address removed",
+			"deletedToastDescription": "Future scans from {ipRange} will be counted again.",
+			"addErrorTitle": "Could not add IP address",
+			"deleteError": "The IP address could not be removed. Please try again.",
+			"errorDuplicate": "This IP address or range is already on your list.",
+			"errorLimit": "Your plan doesn't allow any more entries. With Pro you can exclude up to {max} IP addresses or ranges.",
+			"errorGeneric": "Something went wrong. Please try again.",
+			"proUpsell": "Excluding IP addresses is a Pro feature. With Pro you can exclude up to {max} IP addresses or ranges, e.g. your office network.",
+			"inactiveWithoutPro": "Your entries are kept, but they only apply again with Pro. Until then, all scans are counted.",
+			"hintNetworkOnly": "Only devices connected to that network are excluded. Scans over mobile data are still counted.",
+			"hintIpv6": "Phones on Wi-Fi often use IPv6. Add the IPv6 range of your network as well, otherwise their scans are still counted.",
+			"hintFutureOnly": "Only future scans are affected. Your existing statistics stay unchanged.",
+			"hintPrivacy": "The IP address of the person scanning is only compared with your list at the moment of the scan. QRcodly does not store it for this and never shows it to you."
 		}
 	},
 	"plans": {
@@ -1977,9 +2116,8 @@
 				"unlimitedTags": "Unlimited tags",
 				"largerBulkImports": "Larger bulk imports (50 rows, 2MB)",
 				"customDomains": "One custom domain included — add more any time",
-				"customShortCodes": "Custom short URL paths (coming soon)",
+				"customShortCodes": "Custom short URL paths (alias) on your domain",
 				"prioritySupport": "Priority support",
-				"teamFeatures": "Team features (coming soon)",
 				"apiAccess": "REST API access",
 				"marketplaceIntegrations": "Third-party integrations",
 				"hostedPages": "Up to 15 PDF and product pages behind your QR codes"
@@ -2400,13 +2538,13 @@
 		"hero": {
 			"badge": "NEW",
 			"audience": "For makers of machines, appliances and tools",
-			"title": "The manual now lives in the QR code.",
+			"title": "The digital manual now lives in the QR code.",
 			"subtitle": "From 20 January 2027, operating instructions may be provided digitally. QRcodly turns them into one page per model – multilingual, with earlier versions and a button for paper copy requests.",
 			"cta": "Try it now",
 			"secondary": "How it works",
 			"point1": "No implementation project",
 			"point2": "No app needed for your customers",
-			"point3": "Part of QRcodly Pro"
+			"point3": "Pro from €{annual}/month billed annually"
 		},
 		"band": {
 			"label": "MACHINERY REGULATION (EU) 2023/1230",
@@ -2480,6 +2618,28 @@
 			"r6Answer": "Online while your Pro plan runs – plan the 10 years in",
 			"note": "QRcodly provides the technical features for digital instructions. Whether your instructions meet the regulation depends on their content, languages and deadlines – that stays with you as the manufacturer. This page is not legal advice."
 		},
+		"plate": {
+			"label": "TYPE PLATE",
+			"title": "What you can put on the type plate.",
+			"text": "The regulation prescribes neither a QR code nor a fixed wording. But the machine must show how to access the instructions. It can look like this:",
+			"ex1Title": "Short, next to the code",
+			"ex1Text": "Instructions:\ndocs.your-company.com/u/bs-400",
+			"ex2Title": "Bilingual for export",
+			"ex2Text": "Instructions / Betriebsanleitung:\ndocs.your-company.com/u/bs-400",
+			"ex3Title": "No room on the machine? On the packaging or accompanying document",
+			"ex3Text": "Instructions for model BS-400/2 online:\ndocs.your-company.com/u/bs-400",
+			"tip1": "Always add the address in plain text, in case the code gets scratched.",
+			"tip2": "Test the code on the real plate before you print the whole series.",
+			"tip3": "Use your own domain, so your company name is on the plate."
+		},
+		"scope": {
+			"label": "MODEL OR MACHINE",
+			"title": "One code per model or per machine?",
+			"modelTitle": "Per model",
+			"modelText": "Enough if the same instructions apply to every machine of a model. One code, one page – no matter how many you build.",
+			"machineTitle": "Per machine",
+			"machineText": "Useful for custom builds or when every machine has its own documents. You then create a separate page for each machine."
+		},
 		"compare": {
 			"label": "COMPARED",
 			"title": "More than a QR code pointing to a PDF.",
@@ -2509,7 +2669,11 @@
 			"q4": "Do I need one code per machine?",
 			"a4": "No, one code per model is enough – the regulation asks for instructions that match the model.",
 			"q5": "What does it cost?",
-			"a5": "Product pages are part of QRcodly Pro, without a setup fee. You find the current prices on our pricing page."
+			"a5": "Product pages are part of QRcodly Pro: €{annual} per month billed annually or €{monthly} billed monthly, without a setup fee.",
+			"q6": "When does the Machinery Regulation apply – and what about older machines?",
+			"a6": "The Machinery Regulation (EU) 2023/1230 applies from 20 January 2027 and replaces the Machinery Directive 2006/42/EC. Machines placed on the market under the Directive before that date may still be sold (Art. 52). The rules on digital instructions therefore concern machines placed on the market from 20 January 2027.",
+			"q7": "How long must the digital instructions stay online?",
+			"a7": "For the expected lifetime of the machine and at least ten years after it was placed on the market (Art. 10(7)). With QRcodly the page stays online as long as your Pro plan runs – plan for that period."
 		},
 		"cta": {
 			"title": "Ready for 20 January?",
@@ -2587,7 +2751,15 @@
 				"q7": "What happens if I delete a short URL?",
 				"a7": "When you delete a short URL, it becomes permanently inactive. Anyone clicking the link will see a 404 page. This action cannot be undone, so consider disabling the URL instead if you may need it later.",
 				"q8": "Can I create short URLs via the API?",
-				"a8": "Yes, with Pro. The REST API lets you create, update and manage short URLs programmatically. See the API documentation for details and authentication."
+				"a8": "Yes, with Pro. The REST API lets you create, update and manage short URLs programmatically. See the API documentation for details and authentication.",
+				"q9": "What is an alias?",
+				"a9": "An alias is a second, readable address for a short URL on your own domain, for example go.yourbrand.com/u/summer-party next to go.yourbrand.com/u/x7k9m. The short URL stays and keeps working, and both addresses lead to the same destination. Aliases come with Pro for every link on your own domain.",
+				"q10": "Can I add an alias later?",
+				"a10": "Yes. You can choose the alias when you create a short URL or add it from your dashboard at any time later, including for dynamic QR codes that are already printed. The QR code itself does not change. The link has to be on your own domain; the domain is set when the link is created and can’t be changed afterwards.",
+				"q11": "What happens to my statistics when I use an alias?",
+				"a11": "All your existing numbers are kept. Visits through the alias count towards the same statistics as visits through the short URL, so for QR codes they are counted together with the scans. There is no second, separate set of statistics.",
+				"q12": "Can I change an alias or give it to another link?",
+				"a12": "Yes. You can change or remove the alias at any time. The old alias address then no longer leads to your link, while the short URL stays the same. A removed alias is free again, so you can give it to another link on the same domain. Printed QR codes always contain the short URL and therefore keep working."
 			},
 			"analytics": {
 				"q1": "What analytics does QRcodly provide?",
@@ -2611,9 +2783,15 @@
 				"q4": "Do I need an account to create QR codes?",
 				"a4": "No! You can create and download static QR codes without an account. However, signing up (free) unlocks dynamic QR codes, analytics, URL shortening, and dashboard management.",
 				"q5": "Can I get invoices for my Pro subscription?",
-				"a5": "Yes. After purchasing the Pro plan, all invoices are automatically generated. You can view and download them anytime in your dashboard under Settings → Billing → Invoices & Receipts.",
-				"q6": "How do I delete my account?",
-				"a6": "Go to Settings → Profile and request the deletion of your account at the bottom of the page. Deletion is permanent and cannot be undone: we delete your personal data and everything you created, such as QR codes, short URLs, templates and statistics. Your dynamic QR codes and short URLs stop working afterwards. Until we delete your account, it is read-only: you can view and delete everything, but not create or change anything. You can withdraw the request there. Only invoices are kept, for as long as the law requires."
+				"a5": "Yes. You get a PDF invoice for every payment. It's available right after purchase in your account under Settings → Billing → “Invoices & Payment”, where you can also manage your payment details.",
+				"q6": "Do I get one invoice per month or one for the whole year?",
+				"a6": "That depends on your billing cycle. With monthly billing you get one invoice each month for the monthly amount. With annual billing you get a single invoice covering the full twelve months. If you need one invoice for the whole year, choose annual billing.",
+				"q7": "Are the prices gross or net? Is VAT added?",
+				"a7": "The prices shown are final prices: you pay exactly the amount listed on the pricing page. No VAT is added on top, and none is shown on the invoice.",
+				"q8": "Can I pay annually, and how long does the subscription run?",
+				"a8": "Yes. When you upgrade, you choose between monthly and annual billing. With annual billing you pay once for the whole year, and Pro runs for twelve months from the purchase date. It then renews automatically for another twelve months, and you can cancel online at any time, effective at the end of the term.",
+				"q9": "How do I delete my account?",
+				"a9": "Go to Settings → Profile and request the deletion of your account at the bottom of the page. We then send you an email in which you confirm the deletion. Deletion is permanent and cannot be undone: we delete your personal data and everything you created, such as QR codes, short URLs and templates. Your dynamic QR codes and short URLs stop working afterwards. Until we delete your account, it is read-only: you can view and delete everything, but not create or change anything. You can withdraw the request there. Only invoices are kept, for as long as the law requires."
 			}
 		}
 	},
@@ -4273,6 +4451,71 @@
 			"ctaLabel": "Create a free QR code"
 		}
 	},
+	"girocodeTool": {
+		"metaTitle": "EPC QR Code Generator – Free QR Code for Bank Transfers",
+		"metaDescription": "Create an EPC QR code (GiroCode) for free: enter recipient, IBAN, amount and reference, then download the code for invoices or donation appeals.",
+		"breadcrumb": "EPC QR Code Generator",
+		"hero": {
+			"title": "Create an EPC QR code for bank transfers",
+			"subtitle": "Enter recipient, IBAN and amount, then download your EPC QR code. Anyone who scans it with their banking app gets the transfer already filled in."
+		},
+		"trust": {
+			"item1": "Free, no sign-up",
+			"item2": "EPC standard for SEPA transfers",
+			"item3": "Download as PNG, SVG, JPEG or WebP"
+		},
+		"steps": {
+			"title": "Your EPC QR code in three steps",
+			"subtitle": "No account, nothing to install.",
+			"step1": {
+				"title": "Enter recipient and IBAN",
+				"description": "The recipient's name and IBAN are enough. You don't need the BIC for transfers within the European Economic Area."
+			},
+			"step2": {
+				"title": "Add amount and reference",
+				"description": "Enter the amount and a reference such as the invoice number. Leave the amount empty and the payer enters it themselves."
+			},
+			"step3": {
+				"title": "Download and use it",
+				"description": "Download the EPC QR code and add it to your invoice, letter or donation appeal."
+			}
+		},
+		"tips": {
+			"title": "Tips for EPC QR codes on invoices",
+			"tip1": {
+				"title": "Use the invoice number as reference",
+				"description": "That way you can match every payment straight away. The reference can be up to 140 characters long."
+			},
+			"tip2": {
+				"title": "Include the amount",
+				"description": "If the amount is in the code, nobody can mistype it. Leaving it empty only makes sense for donations."
+			},
+			"tip3": {
+				"title": "Print it large enough",
+				"description": "Allow about 3 × 3 cm and leave a white margin around the code so every phone camera can read it."
+			},
+			"tip4": {
+				"title": "Test before sending",
+				"description": "Scan the code once with your own banking app and check that recipient, IBAN and amount are correct."
+			}
+		},
+		"faq": {
+			"title": "EPC QR code FAQ",
+			"viewAll": "View all FAQs",
+			"q1": "What is an EPC QR code?",
+			"a1": "An EPC QR code – called GiroCode in Germany – is a QR code based on the standard of the European Payments Council (EPC). It holds everything a SEPA credit transfer needs: recipient, IBAN, amount and reference. Scanned with a banking app, the transfer only has to be checked and approved.",
+			"q2": "Which banking apps can read EPC QR codes?",
+			"a2": "Many banking apps in Germany, Austria and other SEPA countries can scan payment QR codes, often under “Scan” or “Photo transfer”. You can usually see in the transfer form whether your app supports it.",
+			"q3": "Do I need the BIC?",
+			"a3": "No. For transfers within the European Economic Area the IBAN is enough, which is why the BIC field is optional.",
+			"q4": "Can I leave the amount open?",
+			"a4": "Yes. Without an amount the payer enters the sum themselves – handy for donations or voluntary contributions. On invoices you should always include the amount.",
+			"q5": "Does the EPC QR code cost anything, and does it expire?",
+			"a5": "No. The EPC QR code is a static QR code: all details are stored in the code itself. It is free, never expires and works without a QRcodly account. In return it can't be changed – for a new invoice you create a new code.",
+			"q6": "Are there limits for amount and text?",
+			"a6": "EPC QR codes are meant for transfers in euros. The amount can be up to €999,999,999.99, the recipient's name up to 70 and the reference up to 140 characters long."
+		}
+	},
 	"hostedPage": {
 		"madeWith": "Made with",
 		"createOwn": "Create your own QR code",
@@ -4414,7 +4657,7 @@
 			"label": "For manufacturers",
 			"title": "Providing operating instructions digitally?",
 			"text": "Product pages bundle instructions, safety information and declaration of conformity per model – with an archive of earlier versions.",
-			"cta": "View product pages"
+			"cta": "Go to digital manuals"
 		},
 		"faq": {
 			"title": "Frequently asked questions",
@@ -4522,7 +4765,8 @@
 			"eyebrow": "Integrations",
 			"title": "Works where you already work.",
 			"subtitle": "Create codes in your browser or layout tool and send scan data to the analytics you already use.",
-			"api": "Create, update and manage QR codes and short links from your own software with an API key."
+			"api": "Create, update and manage QR codes and short links from your own software with an API key.",
+			"newBadge": "New"
 		},
 		"cta": {
 			"title": "Your first QR code takes a minute.",
@@ -4565,6 +4809,238 @@
 			"dynamic": "Dynamic QR codes you can still change after printing",
 			"statistics": "Scan statistics for every code",
 			"noCreditCard": "No credit card required"
+		}
+	},
+	"announcements": {
+		"trigger": "What’s new",
+		"title": "What’s new",
+		"unseen": "New entries",
+		"new": "New",
+		"learnMore": "Learn more",
+		"faq": "FAQ",
+		"items": {
+			"shortUrlAlias": {
+				"title": "Aliases for short URLs",
+				"summary": "Give links on your domain a second, readable address.",
+				"description": "Next to its fixed short URL, a link can now have an alias like /u/summer-party. Made for everything people read or type: flyers, newsletters, social media.",
+				"points": {
+					"parallel": "Works alongside the short URL, so printed QR codes stay valid.",
+					"anytime": "Set it, change it or give it to another link at any time.",
+					"stats": "Visits through the alias count towards the same statistics."
+				},
+				"requirement": "Available with Pro for links on your own domain.",
+				"cta": {
+					"shortUrls": "Go to your short URLs",
+					"domains": "Connect a domain",
+					"plans": "See Pro"
+				},
+				"preview": {
+					"domain": "go.yourbrand.com",
+					"alias": "summer-party",
+					"visits": "Visits"
+				}
+			},
+			"scanIpExclusions": {
+				"title": "Exclude IP addresses",
+				"summary": "Scans from your own network no longer count in your statistics.",
+				"description": "Testing your QR codes at the office quickly skews your own numbers. Add your office network or IP address in the Analytics settings, and scans from there are no longer counted.",
+				"points": {
+					"oneClick": "Add your current IP address in one click.",
+					"integrations": "Also applies to your analytics integrations.",
+					"futureOnly": "Applies to future scans; your existing statistics stay unchanged."
+				},
+				"requirement": "Available with Pro, for up to 10 IP addresses or ranges.",
+				"cta": {
+					"settings": "Go to analytics settings",
+					"plans": "See Pro"
+				},
+				"preview": {
+					"office": "Office Wi-Fi",
+					"visitors": "Visitors",
+					"scans": "Scans",
+					"excluded": "Excluded",
+					"notCounted": "not counted"
+				}
+			}
+		}
+	},
+	"guides": {
+		"common": {
+			"moreTitle": "Read more",
+			"checklist": {
+				"title": "Checklist: digital instructions for use",
+				"text": "Twelve points to tick off and print, with references to the Machinery Regulation."
+			},
+			"plate": {
+				"title": "QR code on the type plate",
+				"text": "What belongs on the plate, how large the code should be and what to check before printing."
+			},
+			"ctaTitle": "Instructions behind a QR code.",
+			"ctaText": "With QRcodly you create one page per model with your PDFs and print the matching QR code.",
+			"ctaButton": "View product pages",
+			"sourcesTitle": "Sources",
+			"sources": {
+				"regulation": "Regulation (EU) 2023/1230 on machinery (EUR-Lex)",
+				"dguv": "DGUV Test: digital instructions already permitted for machinery (German)",
+				"densoMargin": "DENSO WAVE: margin around the QR code",
+				"densoErrorCorrection": "DENSO WAVE: error correction"
+			},
+			"note": "Last checked: {date}. This page is general information, not legal advice. Ask a CE or legal adviser which rules apply to your product."
+		},
+		"checklist": {
+			"metaTitle": "Checklist: digital instructions under the Machinery Regulation",
+			"metaDescription": "Twelve points to tick off: what Machinery Regulation (EU) 2023/1230 requires for digital instructions. With article references, to print or save as a PDF.",
+			"breadcrumb": "Digital manual checklist",
+			"eyebrow": "Checklist",
+			"title": "Digital instructions for use: the Machinery Regulation checklist",
+			"subtitle": "The EU Machinery Regulation applies from 20 January 2027. It allows digital instructions for use, but sets conditions. Tick them off here one by one.",
+			"print": "Print or save as PDF",
+			"tip": "Our tip",
+			"article": "Art. {article}",
+			"paragraph": "Art. {article}({paragraph})",
+			"before": {
+				"title": "1. Clarify first",
+				"applies": {
+					"title": "Is the machine covered by the new regulation?",
+					"text": "It applies to machinery placed on the market from 20 January 2027."
+				},
+				"private": {
+					"title": "Could non-professionals use the machine?",
+					"text": "Then the essential safety information must be supplied on paper. This also applies if the machine is not intended for them but such use is foreseeable."
+				},
+				"countries": {
+					"title": "Which countries do you supply?",
+					"text": "Each country determines the language in which the instructions must be available."
+				}
+			},
+			"content": {
+				"title": "2. Content",
+				"model": {
+					"title": "Is the model clearly named?",
+					"text": "The instructions must clearly describe the product model they belong to."
+				},
+				"declaration": {
+					"title": "Can people get to the EU declaration of conformity?",
+					"text": "It accompanies the machine, or the instructions give the internet address or code where it can be found."
+				},
+				"versions": {
+					"title": "Are older versions still available?",
+					"text": "Owners of an older machine need the instructions that match it. So don’t simply delete old versions."
+				}
+			},
+			"access": {
+				"title": "3. Access",
+				"plate": {
+					"title": "Does the machine show how to access the instructions?",
+					"text": "Only if that is not possible may the information go on the packaging or in an accompanying document."
+				},
+				"download": {
+					"title": "Can the instructions be printed, downloaded and saved?",
+					"text": "Users must be able to access them at all times, especially when the machine breaks down."
+				},
+				"test": {
+					"title": "Have you tested the access yourself?",
+					"text": "Scan the code with several phones, ideally where the machine will stand. No login should be needed."
+				}
+			},
+			"duration": {
+				"title": "4. Paper and duration",
+				"paper": {
+					"title": "Can you supply a paper version?",
+					"text": "Users who ask for it at the time of purchase get it free of charge within one month. Decide who prints and ships it."
+				},
+				"online": {
+					"title": "Do the instructions stay online long enough?",
+					"text": "The requirement is the expected lifetime of the machine, and at least ten years after it is placed on the market. If you sell a model for years, the last machine sold counts too. A similar period applies to a digital declaration of conformity (paragraph 8)."
+				},
+				"provider": {
+					"title": "What happens if you change provider?",
+					"text": "Keep all PDFs yourself as well. With your own domain, you decide where the address on the plate leads."
+				}
+			},
+			"us": {
+				"title": "What QRcodly does for you – and what it doesn’t.",
+				"doesTitle": "What you get",
+				"does1": "One page per model with instructions, safety information and declaration of conformity as PDFs.",
+				"does2": "Several languages, and earlier versions stay available.",
+				"does3": "A QR code that stays the same when you replace a file.",
+				"does4": "A button that lets customers ask you for a paper version by e-mail.",
+				"notTitle": "What stays with you",
+				"not1": "We don’t check whether your instructions are complete and correct.",
+				"not2": "You print and ship paper versions yourself.",
+				"not3": "The page is online as long as your Pro subscription runs. When it ends, the page goes offline. As the manufacturer, you have to make sure the instructions stay available long enough."
+			},
+			"faq": {
+				"title": "Frequently asked questions",
+				"q1": "Is a QR code mandatory?",
+				"a1": "No. The regulation only requires the machine to show how to access the digital instructions. A QR code is a practical way, a web address is another.",
+				"q2": "Do instructions have to be digital now?",
+				"a2": "No. You may provide them digitally, but you don’t have to. Paper instructions are still allowed.",
+				"q3": "What about machinery placed on the market before 20 January 2027?",
+				"a3": "It falls under the Machinery Directive 2006/42/EC. According to DGUV Test, the updated guide to the directive (§ 255) also allows digital instructions.",
+				"q4": "Does this also apply to partly completed machinery?",
+				"a4": "It has its own rules in Article 11. Assembly instructions may be digital too, under similar conditions: for example, they must stay online for at least ten years."
+			}
+		},
+		"plate": {
+			"metaTitle": "QR code on the type plate: size, content and material",
+			"metaDescription": "How large should the QR code on a type plate be, and what must be next to it? With a size table, the details the Machinery Regulation requires and printing tips.",
+			"breadcrumb": "QR code on the type plate",
+			"eyebrow": "Guide",
+			"title": "How to put a QR code on a type plate",
+			"subtitle": "A plate lasts for many years, and so does a mistake on it. Here is what belongs on it, how large the code should be and what to test before the full run.",
+			"must": {
+				"title": "What must be on the machine",
+				"text": "Article 10 of the Machinery Regulation requires these details. If they don’t fit on the machine, they may go on the packaging or in the accompanying documents.",
+				"m1": "Model and series or type",
+				"m2": "Year of construction, meaning the year in which manufacturing was completed",
+				"m3": "Batch or serial number, if there is one",
+				"m4": "Name or trade mark, postal address and website of the manufacturer",
+				"m5": "E-mail address or another digital contact",
+				"m6": "For digital instructions: how to access them",
+				"note": "This list is not complete: the CE marking and, depending on the machine, further details are added."
+			},
+			"size": {
+				"title": "How large does the QR code need to be?",
+				"text": "The longer the address, the more modules (small squares) the code has and the more space it needs. The table shows the edge length including the white margin, at error correction level Q.",
+				"address": "Length of the address",
+				"module": "{size, number} mm per module",
+				"upTo": "up to {count} characters",
+				"note": "These are rounded guide values, not requirements from a standard. “https://” counts too. As a rule of thumb, the code should be at least one tenth as wide as the distance it is scanned from. If in doubt, choose the larger version."
+			},
+			"tips": {
+				"title": "How the code stays readable",
+				"t1Title": "High error correction",
+				"t1Text": "For places where codes get dirty, QR code inventor DENSO WAVE names levels Q or H. QRcodly creates codes with level Q.",
+				"t2Title": "Keep the margin clear",
+				"t2Text": "Four modules of space must stay free all around the code. No text, no line, no screw.",
+				"t3Title": "Dark on light, ideally matt",
+				"t3Text": "Reflective metal makes scanning difficult. Ask the plate maker for a sample on the real material.",
+				"t4Title": "Easy to reach",
+				"t4Text": "It should be possible to scan the code without opening a cover or reaching into the danger zone."
+			},
+			"steps": {
+				"title": "Before you print the full run",
+				"s1Title": "Add the address in plain text",
+				"s1Text": "That way people can still get to the instructions if the code is damaged.",
+				"s2Title": "Use a short address",
+				"s2Text": "Fewer characters mean fewer modules, so the code stays readable even on small plates.",
+				"s3Title": "Use your own domain",
+				"s3Text": "Then your company name is on the plate, and you can still decide later where the address leads.",
+				"s4Title": "Export as SVG",
+				"s4Text": "SVG stays sharp at any size. A small PNG gets blurry when enlarged.",
+				"s5Title": "Test a sample",
+				"s5Text": "Scan a finished plate with several phones, also in poor light and from the later distance."
+			},
+			"faq": {
+				"title": "Frequently asked questions",
+				"q1": "Can I change the code after printing?",
+				"a1": "Not the printed code, but what is behind it. With a QRcodly product page you replace the PDFs and the code on the plate stays the same.",
+				"q2": "Is one code enough for all machines of a model?",
+				"a2": "Yes, if the same instructions apply to all of them. Custom builds with their own documents need their own page with its own code.",
+				"q3": "What happens to the code if I end my QRcodly subscription?",
+				"a3": "The product page then goes offline and the code no longer leads to the instructions. If you use your own domain, you can point it to another server and offer the instructions there at the same address."
+			}
 		}
 	}
 }

@@ -9,7 +9,7 @@
 # One image for every environment; settings come in as environment variables (src/env.ts).
 # The OpenAPI spec the tools are generated from is bundled (src/openapi.json).
 
-ARG NODE_IMAGE=node:24.22.1-bookworm-slim
+ARG NODE_IMAGE=node:24.24.0-bookworm-slim
 ARG PNPM_VERSION=11.13.1
 
 # ── base ─────────────────────────────────────────────────────────────────────
@@ -18,7 +18,6 @@ ARG PNPM_VERSION
 RUN npm install -g pnpm@${PNPM_VERSION}
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY patches ./patches
 COPY packages/eslint-config/package.json packages/eslint-config/
 COPY packages/typescript-config/package.json packages/typescript-config/
 COPY apps/mcp-server/package.json apps/mcp-server/

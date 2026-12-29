@@ -7,6 +7,8 @@ import { ProductStatsBar } from '@/components/products/ProductStatsBar';
 import { DynamicVsStatic } from '@/components/products/DynamicVsStatic';
 import { ProductTestimonial } from '@/components/products/ProductTestimonial';
 import { INHOTEL_TESTIMONIAL } from '@/lib/testimonials';
+import { DigitalManualBanner } from '@/components/products/hosted-pages/DigitalManualBanner';
+import Container from '@/components/ui/container';
 import { CrossProductCards } from '@/components/products/CrossProductCards';
 import { ProductFaqSection } from '@/components/products/ProductFaqSection';
 import { ProductCtaSection } from '@/components/products/ProductCtaSection';
@@ -201,6 +203,14 @@ export default async function Page({ params }: DefaultPageParams) {
 					cases={useCases}
 					learnMoreLabel={t('useCases.learnMore')}
 				/>
+
+				<section className="pb-12 sm:pb-20">
+					<Container>
+						<div className="sm:px-6 lg:px-8">
+							<DigitalManualBanner locale={locale} />
+						</div>
+					</Container>
+				</section>
 
 				<CrossProductCards
 					title={t('crossProducts.title')}

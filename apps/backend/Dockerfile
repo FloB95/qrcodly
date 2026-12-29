@@ -15,7 +15,7 @@
 # Migrations are NOT run on start (unlike `pnpm start`): with several replicas they would race.
 # In Kubernetes a Job runs them once per rollout, before the new pods start.
 
-ARG NODE_IMAGE=node:24.22.1-bookworm-slim
+ARG NODE_IMAGE=node:24.24.0-bookworm-slim
 ARG PNPM_VERSION=11.13.1
 
 # ── base ─────────────────────────────────────────────────────────────────────
@@ -25,7 +25,6 @@ RUN npm install -g pnpm@${PNPM_VERSION}
 WORKDIR /app
 # Only the manifests: the dependency layers below are cached until one of them changes
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY patches ./patches
 COPY packages/shared/package.json packages/shared/
 COPY packages/db/package.json packages/db/
 COPY packages/eslint-config/package.json packages/eslint-config/

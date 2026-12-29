@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { TableCell, TableRow } from '@/components/ui/table';
+import { ResizableTableCell } from '../column-widths';
 import { Badge } from '@/components/ui/badge';
 import { ApiKeyListItemActions } from './ApiKeyListItemActions';
 import { EditApiKeyDialog } from './EditApiKeyDialog';
@@ -53,10 +54,14 @@ export function ApiKeyListItem({ apiKey, handleRevalidate }: ApiKeyListItemProps
 	return (
 		<>
 			<TableRow className={cn(isRevoking && 'opacity-50 pointer-events-none')}>
-				<TableCell className="font-medium">{apiKey.name ?? '—'}</TableCell>
-				<TableCell>{apiKey.description ?? ''}</TableCell>
+				<ResizableTableCell column="name" autoMaxWidth={280} className="font-medium">
+					{apiKey.name ?? '—'}
+				</ResizableTableCell>
+				<ResizableTableCell column="description" autoMaxWidth={320}>
+					{apiKey.description ?? ''}
+				</ResizableTableCell>
 
-				<TableCell>
+				<ResizableTableCell column="scopes">
 					{hasFullAccess ? (
 						<Badge>{t('scopesFullAccess')}</Badge>
 					) : (
@@ -68,11 +73,17 @@ export function ApiKeyListItem({ apiKey, handleRevalidate }: ApiKeyListItemProps
 							})}
 						</div>
 					)}
-				</TableCell>
+				</ResizableTableCell>
 
-				<TableCell className="text-muted-foreground">{expiresAt}</TableCell>
-				<TableCell className="text-muted-foreground">{lastUsedAt}</TableCell>
-				<TableCell className="text-muted-foreground">{createdAt}</TableCell>
+				<ResizableTableCell column="expiresAt" className="text-muted-foreground">
+					{expiresAt}
+				</ResizableTableCell>
+				<ResizableTableCell column="lastUsedAt" className="text-muted-foreground">
+					{lastUsedAt}
+				</ResizableTableCell>
+				<ResizableTableCell column="createdAt" className="text-muted-foreground">
+					{createdAt}
+				</ResizableTableCell>
 
 				<TableCell className="px-2 sticky right-0 sticky-action-cell">
 					<ApiKeyListItemActions

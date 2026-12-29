@@ -10,12 +10,12 @@
 # NEXT_PUBLIC_* values are inlined into the bundle by `next build`, so they are build args, not
 # runtime env: one image per environment (prod, staging — .github/workflows/container.yml).
 # None of them is secret, they all end up in the browser. Server-only values (CLERK_SECRET_KEY,
-# INTERNAL_API_SECRET, AXIOM_*, API_INTERNAL_URL) are read at runtime and never enter the image.
+# INTERNAL_API_SECRET, API_INTERNAL_URL) are read at runtime and never enter the image.
 #
 # The build fetches the API spec for the docs pages (src/lib/openapi.ts) — from OPENAPI_URL if
 # set, otherwise from NEXT_PUBLIC_API_URL. That address must be reachable from the build.
 
-ARG NODE_IMAGE=node:24.22.1-bookworm-slim
+ARG NODE_IMAGE=node:24.24.0-bookworm-slim
 ARG PNPM_VERSION=11.13.1
 
 # ── build ────────────────────────────────────────────────────────────────────
@@ -28,7 +28,6 @@ WORKDIR /app
 
 # 1) Dependencies — own layer, cached until a manifest or the lockfile changes
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY patches ./patches
 COPY packages/shared/package.json packages/shared/
 COPY packages/eslint-config/package.json packages/eslint-config/
 COPY packages/typescript-config/package.json packages/typescript-config/
@@ -46,6 +45,7 @@ ARG NEXT_PUBLIC_API_URL
 ARG NEXT_PUBLIC_SHORT_URL_DOMAIN
 ARG NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
 ARG NEXT_PUBLIC_CLERK_JS_URL=/__clerk-js/dist/clerk.browser.min.js
+ARG NEXT_PUBLIC_CLERK_UI_URL=/__clerk-ui/dist/ui.browser.js
 ARG NEXT_PUBLIC_POSTHOG_KEY
 ARG NEXT_PUBLIC_POSTHOG_HOST
 ARG NEXT_PUBLIC_SENTRY_DSN

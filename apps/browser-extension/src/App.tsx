@@ -1,22 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
 import { ClerkProvider, Show, useUser } from '@clerk/chrome-extension';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { IntlProvider } from 'use-intl';
+import { IntlProvider, useTranslations } from 'use-intl';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Toaster } from '@/components/ui/toaster';
 import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { QrcodlyLogo } from '@/components/QrcodlyLogo';
 import { getQueryClient } from '@ext/lib/queryClient';
 import { loadMessages, getPreferredLocale } from '@ext/lib/i18n';
 import type { SupportedLanguages } from '@ext/shims/i18n-routing';
 import { deDE, enUS, frFR, itIT, esES, nlNL, plPL, ruRU } from '@clerk/localizations';
 import { ExtensionQrGenerator } from '@ext/components/ExtensionQrGenerator';
+import { ExtensionShortUrl } from '@ext/components/ExtensionShortUrl';
 
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 const SYNC_HOST = import.meta.env.VITE_CLERK_SYNC_HOST;
 const FRONTEND_URL = import.meta.env.VITE_FRONTEND_URL ?? 'https://www.qrcodly.de';
 
 const queryClient = getQueryClient();
+
+type ExtensionTab = 'qrCode' | 'shortUrl';
+const TAB_STORAGE_KEY = 'qrcodly-tab';
 
 const localeMap: Record<string, typeof enUS> = {
 	en: enUS,
@@ -62,6 +67,17 @@ function ProfileAvatar() {
 }
 
 function ExtensionLayout() {
+	const t = useTranslations();
+	const [tab, setTab] = useState<ExtensionTab>(() =>
+		localStorage.getItem(TAB_STORAGE_KEY) === 'shortUrl' ? 'shortUrl' : 'qrCode',
+	);
+
+	const changeTab = (value: string) => {
+		const next = value as ExtensionTab;
+		localStorage.setItem(TAB_STORAGE_KEY, next);
+		setTab(next);
+	};
+
 	return (
 		<div className="flex flex-col">
 			<header className="flex items-center justify-between border-b bg-white/90 px-4 py-2 backdrop-blur">
@@ -69,7 +85,18 @@ function ExtensionLayout() {
 				<ProfileAvatar />
 			</header>
 			<div className="overflow-y-auto p-4" style={{ maxHeight: 'calc(600px - 49px)' }}>
-				<ExtensionQrGenerator />
+				<Tabs value={tab} onValueChange={changeTab}>
+					<TabsList className="mb-4 grid w-full grid-cols-2">
+						<TabsTrigger value="qrCode">{t('collection.tabQrCode')}</TabsTrigger>
+						<TabsTrigger value="shortUrl">{t('shortUrl.title')}</TabsTrigger>
+					</TabsList>
+					<TabsContent value="qrCode">
+						<ExtensionQrGenerator />
+					</TabsContent>
+					<TabsContent value="shortUrl">
+						<ExtensionShortUrl />
+					</TabsContent>
+				</Tabs>
 			</div>
 		</div>
 	);

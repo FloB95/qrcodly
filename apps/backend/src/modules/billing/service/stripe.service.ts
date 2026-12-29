@@ -3,6 +3,10 @@ import Stripe from 'stripe';
 import { env } from '@/core/config/env';
 import { Logger } from '@/core/logging';
 import { trackExternal } from '@/core/metrics';
+import {
+	DOMAIN_ADDON_PRODUCT,
+	SUBSCRIPTION_PRODUCT_METADATA_KEY,
+} from './subscription-product.resolver';
 
 /**
  * Whether the subscription is set to end rather than renew.
@@ -112,6 +116,14 @@ export class StripeService {
 		return customer;
 	}
 
+	/** The user's Stripe customers, found by their Clerk id; unlike findOrCreateCustomer, creates none */
+	async findCustomerIdsByUserId(userId: string): Promise<string[]> {
+		const result = await trackExternal('stripe', 'customers.search', () =>
+			this.stripe.customers.search({ query: `metadata["clerkUserId"]:"${userId}"` }),
+		);
+		return result.data.map((customer) => customer.id);
+	}
+
 	async createCheckoutSession(params: {
 		customerId: string;
 		priceId: string;
@@ -136,7 +148,7 @@ export class StripeService {
 				success_url: params.successUrl,
 				cancel_url: params.cancelUrl,
 				metadata,
-				locale: (params.locale as Stripe.Checkout.SessionCreateParams.Locale) || 'auto',
+				locale: params.locale || 'auto',
 				billing_address_collection: 'auto',
 				subscription_data: { metadata },
 			}),
@@ -409,6 +421,29 @@ export class StripeService {
 		);
 	}
 
+	/**
+	 * Ends a subscription right away, without prorating or a final invoice. One that a schedule
+	 * manages is ended through that schedule, so no planned phase is left to start it again.
+	 */
+	async cancelSubscriptionNow(subscription: Stripe.Subscription): Promise<void> {
+		const scheduleId =
+			typeof subscription.schedule === 'string' ? subscription.schedule : subscription.schedule?.id;
+
+		if (scheduleId) {
+			await trackExternal('stripe', 'subscriptionSchedules.cancel', () =>
+				this.stripe.subscriptionSchedules.cancel(scheduleId, {
+					invoice_now: false,
+					prorate: false,
+				}),
+			);
+			return;
+		}
+
+		await trackExternal('stripe', 'subscriptions.cancel', () =>
+			this.stripe.subscriptions.cancel(subscription.id, { invoice_now: false, prorate: false }),
+		);
+	}
+
 	async createPortalSession(
 		stripeCustomerId: string,
 		locale?: string,
@@ -416,7 +451,7 @@ export class StripeService {
 		return trackExternal('stripe', 'billingPortal.sessions.create', () =>
 			this.stripe.billingPortal.sessions.create({
 				customer: stripeCustomerId,
-				locale: (locale as Stripe.BillingPortal.SessionCreateParams.Locale) || 'auto',
+				locale: locale || 'auto',
 			}),
 		);
 	}
@@ -466,6 +501,21 @@ export class StripeService {
 				subscriptions.push(sub);
 			}
 			return subscriptions;
+		});
+	}
+
+	/** Two checkouts left open (another tab, an old link) could otherwise each start a Pro subscription. */
+	async expireOpenProCheckoutSessions(customerId: string): Promise<void> {
+		await trackExternal('stripe', 'checkout.sessions.expire', async () => {
+			for await (const session of this.stripe.checkout.sessions.list({
+				customer: customerId,
+				status: 'open',
+				limit: 100,
+			})) {
+				const product = session.metadata?.[SUBSCRIPTION_PRODUCT_METADATA_KEY];
+				if (product === DOMAIN_ADDON_PRODUCT) continue;
+				await this.stripe.checkout.sessions.expire(session.id);
+			}
 		});
 	}
 

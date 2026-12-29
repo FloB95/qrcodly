@@ -18,6 +18,7 @@ const server = z
 		DB_NAME: z.string(),
 		TEST_DB_NAME: z.string().default('qrcodly_test'),
 		DB_PORT: z.string(),
+		DB_SSL_CA: z.string().optional(),
 		DB_MIGRATING: z
 			.union([z.boolean(), z.string().transform((val) => val === 'true')])
 			.default(false),
@@ -50,8 +51,6 @@ const server = z
 		S3_PRIVATE_BUCKET_NAME: z.string().min(1),
 		SENTRY_DSN: z.url(),
 		SENTRY_ENVIRONMENT: z.enum(['development', 'production']).default('production'),
-		AXIOM_DATASET: z.string().optional(),
-		AXIOM_TOKEN: z.string().optional(),
 		CLERK_PUBLISHABLE_KEY: z.string(),
 		CLERK_SECRET_KEY: z.string(),
 		CLERK_WEBHOOK_SECRET_KEY: z.string(),
@@ -90,9 +89,6 @@ const server = z
 		ABUSE_ALERT_MAIL: z.string().email().optional(),
 		// who is told about account deletion requests and revocations; defaults to SUPPORT_MAIL
 		ACCOUNT_DELETION_MAIL: z.string().email().optional(),
-		OTEL_METRICS_DATASET: z.string().optional(),
-		OTEL_METRICS_INTERVAL_MS: z.coerce.number().default(60000),
-		OTEL_TRACES_DATASET: z.string().optional(),
 		// clamd scanning every uploaded file for malware; without it production refuses uploads and
 		// development stores them unscanned. clamd needs `AlertExceedsMax yes`, or files above its scan
 		// limits come back clean

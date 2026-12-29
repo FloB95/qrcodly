@@ -162,7 +162,18 @@ export class StripeReconciliationCronJob extends AbstractCronJob {
 					// If the user already has a non-canceled local record, skip.
 					// If they have a canceled record, replace it with the new active one.
 					const byUser = await repository.findByUserId(userId);
-					if (byUser && byUser.status !== 'canceled') continue;
+					if (byUser && byUser.status !== 'canceled') {
+						if (byUser.stripeSubscriptionId !== sub.id) {
+							this.logger.error('stripe.reconciliation.duplicateProSubscription', {
+								stripe: {
+									userId,
+									subscriptionId: sub.id,
+									trackedSubscriptionId: byUser.stripeSubscriptionId,
+								},
+							});
+						}
+						continue;
+					}
 
 					const customerId = typeof sub.customer === 'string' ? sub.customer : sub.customer.id;
 

@@ -22,7 +22,7 @@ export function marketingMetadata(
 	{ title, description }: { title: string; description: string },
 ): Metadata {
 	const url = pageUrl(locale, path);
-	const image = `${env.NEXT_PUBLIC_FRONTEND_URL}/og-image.webp`;
+	const image = `${env.NEXT_PUBLIC_FRONTEND_URL}/og/${locale}.jpg`;
 	return {
 		title,
 		description,

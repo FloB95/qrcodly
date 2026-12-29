@@ -9,6 +9,64 @@
 		}
 	},
 	"shortUrl": {
+		"alias": {
+			"label": "Alias",
+			"optional": "(facoltativo)",
+			"placeholder": "es. festa-estate-2026",
+			"hint": "Un secondo indirizzo leggibile per questo link. Spazi e caratteri speciali vengono adattati mentre scrivi.",
+			"unchanged": "Questo è l’alias attuale.",
+			"tooShort": "Almeno {min} caratteri.",
+			"trailingHyphen": "L’alias non può terminare con un trattino.",
+			"checking": "Verifica della disponibilità",
+			"available": "{address} è disponibile.",
+			"taken": "Questo alias è già in uso su {domain}.",
+			"notAvailable": "Questo alias non è disponibile. Scegline un altro.",
+			"checkFailed": "Non è stato possibile verificare la disponibilità. Puoi comunque provare a salvare.",
+			"systemDomain": "Un alias è disponibile solo per i link sul tuo dominio. Il dominio viene fissato alla creazione del link e non si può più cambiare.",
+			"createNote": "Il tuo link riceve sempre anche un URL breve fisso. L’alias si aggiunge come secondo indirizzo. Puoi cambiarlo in seguito, l’URL breve resta com’è.",
+			"menuSet": "Imposta alias",
+			"menuChange": "Cambia alias",
+			"deleteNote": "L’alias «{alias}» torna disponibile.",
+			"removed": "Alias rimosso",
+			"addresses": {
+				"shortUrl": "URL breve",
+				"fixed": "Fisso",
+				"fixedHint": "Questo indirizzo non cambia mai. I codici QR lo contengono sempre.",
+				"fixedHintQrCode": "Questo indirizzo è salvato nel codice QR e non cambia mai. I codici stampati restano validi, qualunque cosa tu faccia con l’alias.",
+				"changeable": "Modificabile",
+				"aliasHint": "Indirizzo aggiuntivo sul tuo dominio. Entrambi gli indirizzi portano alla stessa destinazione e contano nella stessa statistica.",
+				"none": "Ancora nessun alias. Dai a questo link un indirizzo leggibile.",
+				"set": "Imposta alias",
+				"change": "Cambia",
+				"remove": "Rimuovi"
+			},
+			"dialog": {
+				"setTitle": "Imposta alias",
+				"changeTitle": "Cambia alias",
+				"newLabel": "Nuovo alias",
+				"warningTitle": "L’indirizzo precedente smetterà di funzionare",
+				"warningText": "{address} mostrerà una pagina di errore dopo il salvataggio. Controlla prima se hai stampato o condiviso questo indirizzo.",
+				"unchangedTitle": "Questo resta invariato",
+				"unchangedShortUrl": "l’URL breve {address}",
+				"unchangedQrCodes": "tutti i codici QR, anche quelli già stampati",
+				"unchangedStatistics": "la destinazione e la statistica finora",
+				"save": "Salva alias",
+				"change": "Cambia alias"
+			},
+			"remove": {
+				"title": "Rimuovere l’alias?",
+				"text": "{address} smetterà di funzionare e mostrerà una pagina di errore. L’alias torna disponibile. L’URL breve {shortUrl} e tutti i codici QR restano invariati.",
+				"confirm": "Rimuovi alias"
+			},
+			"saved": {
+				"title": "Alias salvato",
+				"description": "Può volerci fino a un minuto prima che il nuovo indirizzo funzioni ovunque."
+			},
+			"error": {
+				"title": "Impossibile salvare l’alias",
+				"generic": "Riprova."
+			}
+		},
 		"title": "URL brevi",
 		"description": "Accorcia, gestisci e monitora i tuoi link con analisi dettagliate",
 		"createBtn": "Crea URL breve",
@@ -138,6 +196,7 @@
 		"dynamicDescription": "I codici QR dinamici possono essere modificati dopo la creazione, tracciano ogni scansione e forniscono statistiche dettagliate – senza dover ristampare il codice.",
 		"dynamicBadgeTooltip": "Consente di modificare il contenuto successivamente senza un nuovo codice QR. <i>Passa il mouse per maggiori informazioni</i>",
 		"copyFailed": "Impossibile copiare negli appunti. Si prega di copiare manualmente.",
+		"resizeColumn": "Trascina per ridimensionare la colonna, doppio clic per ripristinare",
 		"showMore": "Mostra di più",
 		"showLess": "Mostra meno",
 		"apiKeyRequired": "Chiave API richiesta"
@@ -223,6 +282,19 @@
 	"analytics": {
 		"totalViews": "Scansioni totali",
 		"totalClicks": "Clic totali",
+		"title": "Statistiche",
+		"allTime": "Totale: {count}",
+		"previousPeriod": "Periodo precedente: {count}",
+		"changeNew": "Nuovo",
+		"noDataInRange": "Nessun dato in questo periodo",
+		"range": {
+			"label": "Periodo",
+			"7d": "Ultimi 7 giorni",
+			"30d": "Ultimi 30 giorni",
+			"90d": "Ultimi 90 giorni",
+			"12m": "Ultimi 12 mesi",
+			"all": "Dall'inizio"
+		},
 		"scansUnit": "Scansioni",
 		"clicksUnit": "Clic",
 		"viewDetailedAnalytics": "Visualizza analisi dettagliate",
@@ -258,7 +330,8 @@
 			"osUsage": "Sistemi operativi utilizzati",
 			"countryDistribution": "Distribuzione per paese",
 			"activityOverTime": "Attività nel tempo",
-			"activityOverTimeDescription": "Ultimi 30 giorni"
+			"activityPerDay": "Al giorno",
+			"activityPerMonth": "Al mese"
 		}
 	},
 	"header": {
@@ -277,6 +350,8 @@
 		"toolsLabel": "Strumenti gratuiti",
 		"scannerLink": "Scanner di codici QR",
 		"scannerDesc": "Leggi qualsiasi codice QR nel browser",
+		"girocodeLink": "Generatore di QR code EPC",
+		"girocodeDesc": "Crea un codice QR per i bonifici",
 		"solutionsBtn": "Soluzioni",
 		"resourcesBtn": "Risorse",
 		"byIndustryLabel": "Per settore",
@@ -312,7 +387,11 @@
 		"digitalManualLink": "Manuale digitale",
 		"digitalManualDesc": "Istruzioni dietro un codice QR",
 		"hostedPdfLink": "Landing page PDF",
-		"hostedPdfDesc": "Condividi e sostituisci PDF con un QR code"
+		"hostedPdfDesc": "Condividi e sostituisci PDF con un QR code",
+		"manualChecklistLink": "Checklist manuale digitale",
+		"manualChecklistDesc": "Istruzioni digitali secondo il regolamento macchine",
+		"typePlateLink": "Codice QR sulla targhetta",
+		"typePlateDesc": "Dimensioni, contenuto e materiale"
 	},
 	"footer": {
 		"tagline": "La piattaforma open source per codici QR. Crea, gestisci e monitora i codici QR con facilità.",
@@ -331,7 +410,10 @@
 		"termsOfService": "Termini di servizio",
 		"contact": "Contatto",
 		"qrCodeCopyright": "QR code is a registered trademark of DENSO WAVE INCORPORATED. All other trademarks belong to their respective owners.",
-		"scanner": "Scanner di codici QR"
+		"scanner": "Scanner di codici QR",
+		"girocode": "Generatore di QR code EPC",
+		"digitalManual": "Manuale digitale",
+		"manualChecklist": "Checklist manuale digitale"
 	},
 	"contentElements": {
 		"iconPicker": {
@@ -345,6 +427,16 @@
 		"loader": {
 			"loading": "Caricamento..."
 		}
+	},
+	"accountDeletionConfirm": {
+		"title": "Conferma la cancellazione del tuo account",
+		"description": "Confermando richiedi la cancellazione definitiva del tuo account QRcodly. Finché non lo cancelliamo è in sola lettura e puoi ritirare la richiesta nel tuo profilo.",
+		"confirmButton": "Conferma ora la cancellazione",
+		"confirmedTitle": "La cancellazione del tuo account è stata richiesta",
+		"confirmedDescription": "Il tuo account è ora in sola lettura: puoi vedere ed eliminare tutto, ma non creare o modificare nulla. Lo cancelleremo definitivamente con tutti i dati. Fino ad allora puoi ritirare la richiesta in Impostazioni → Profilo.",
+		"profileButton": "Vai al profilo",
+		"invalidTitle": "Questo link non è valido o è scaduto",
+		"invalidDescription": "Il link è valido per 24 ore e solo finché la richiesta è aperta. Puoi richiedere di nuovo la cancellazione in Impostazioni → Profilo."
 	},
 	"accountBanned": {
 		"title": "Account sospeso",
@@ -1094,7 +1186,9 @@
 					"filesHint": "PDF, copertine e loghi",
 					"count": "{used} / {limit}",
 					"directHint": "Un PDF che si apre direttamente non occupa nessuna landing page.",
-					"over": "Così superi il limite del tuo piano. Rimuovi qualcosa per salvare."
+					"over": "Così superi il limite del tuo piano. Rimuovi qualcosa per salvare.",
+					"more": "Te ne servono di più? <contact>Scrivici</contact>, troveremo una soluzione.",
+					"moreSubject": "Più pagine PDF e prodotto"
 				},
 				"nextStep": "Avanti: {step}"
 			},
@@ -1369,8 +1463,8 @@
 		"subtitle": "Tutto quello che devi sapere sui codici QR e QRcodly.",
 		"question1": "Cos'è un codice QR?",
 		"answer1": "Un codice QR (Quick Response Code) è un codice a barre intelligente e bidimensionale che può memorizzare vari tipi di informazioni, come link a siti web, testo o dettagli di contatto. Può essere facilmente catturato e decifrato utilizzando uno smartphone o uno scanner dedicato.",
-		"question2": "Come creo un codice QR?",
-		"answer2": "Con qrcodly.de, puoi creare il tuo codice QR personalizzato in un attimo: inserisci semplicemente il contenuto desiderato e scarica direttamente il codice appena generato. Veloce e semplice!",
+		"question2": "Come creo un codice QR da un link?",
+		"answer2": "Incolla il link nel generatore in alto: il codice QR compare subito nell’anteprima. Personalizza colori, forma e logo e scaricalo in PNG, SVG, JPEG o WebP. Per i codici QR statici non serve un account.",
 		"question3": "Qual è la differenza tra codici QR statici e dinamici?",
 		"answer3": "I codici QR statici contengono informazioni fisse che non possono essere modificate dopo la creazione. I codici QR dinamici, d'altra parte, offrono la massima flessibilità: puoi regolare il contenuto collegato in qualsiasi momento dopo la creazione e beneficiare anche delle statistiche di scansione, con analisi dettagliate nel piano Pro.",
 		"question4": "La creazione di codici QR è gratuita?",
@@ -1390,7 +1484,7 @@
 		"question11": "Dove vengono ospitati i miei dati?",
 		"answer11": "L'infrastruttura principale di QRcodly gira su server in Germania. Usiamo Clerk per l'accesso, Stripe per i pagamenti, Amazon SES per l'invio delle novità sul prodotto e Sentry e PostHog per trovare errori e migliorare il prodotto. I tuoi dati non vengono venduti né usati per la pubblicità di terzi. Se hai un account, ogni tanto ricevi da QRcodly novità sul prodotto via email. Puoi disattivarle in qualsiasi momento nelle impostazioni o tramite il link presente in ogni email.",
 		"question12": "Come elimino il mio account?",
-		"answer12": "In Impostazioni → Profilo, in fondo alla pagina, puoi richiedere la cancellazione del tuo account. La cancellazione è definitiva e non può essere annullata: eliminiamo i tuoi dati personali e tutto ciò che hai creato, come codici QR, URL brevi, modelli e statistiche. Dopo, i tuoi codici QR dinamici e gli URL brevi smetteranno di funzionare. Finché non cancelliamo il tuo account, è in sola lettura: puoi vedere ed eliminare tutto, ma non creare o modificare nulla. Lì puoi anche ritirare la richiesta. Conserviamo solo le fatture, per il tempo previsto dalla legge.",
+		"answer12": "In Impostazioni → Profilo, in fondo alla pagina, puoi richiedere la cancellazione del tuo account. Poi ti inviamo un'e-mail in cui confermi la cancellazione. La cancellazione è definitiva e non può essere annullata: eliminiamo i tuoi dati personali e tutto ciò che hai creato, come codici QR, URL brevi e modelli. Dopo, i tuoi codici QR dinamici e gli URL brevi smetteranno di funzionare. Finché non cancelliamo il tuo account, è in sola lettura: puoi vedere ed eliminare tutto, ma non creare o modificare nulla. Lì puoi anche ritirare la richiesta. Conserviamo solo le fatture, per il tempo previsto dalla legge.",
 		"viewAll": "Vedi tutte le FAQ"
 	},
 	"fileUpload": {
@@ -1411,7 +1505,8 @@
 			"billing": "Fatturazione",
 			"apiKeys": "Chiavi API",
 			"domains": "Domini",
-			"integrations": "Integrazioni"
+			"integrations": "Integrazioni",
+			"analytics": "Statistiche"
 		},
 		"domains": {
 			"title": "Domini Personalizzati",
@@ -1607,6 +1702,7 @@
 				"reductionWithdrawExplainer": "Mantieni il numero attuale di domini aggiuntivi. La riduzione programmata viene ritirata e non viene addebitato nulla.",
 				"willDisableHint": "Elimina entro quella data i domini che non ti servono più, altrimenti verranno disattivati quelli aggiunti più di recente. Fino ad allora mantieni tutti i tuoi posti, quindi questo elenco può ancora allungarsi."
 			},
+			"deleteConfirmAliasWarning": "Gli alias di questo dominio vengono eliminati insieme ad esso e non sono più raggiungibili.",
 			"deleteConfirmQrWarning": "I codici QR già stampati con questo dominio smetteranno di funzionare. L'indirizzo è incorporato nel codice e non può essere reindirizzato in seguito."
 		},
 		"apiKeys": {
@@ -1756,6 +1852,7 @@
 			"verifyAndSave": "Verifica e Salva",
 			"emailUpdated": "Indirizzo email aggiornato con successo.",
 			"emailAddError": "Impossibile aggiungere l'indirizzo email. Riprova.",
+			"emailTaken": "Questo indirizzo e-mail è già in uso.",
 			"emailNotFound": "Indirizzo email non trovato. Riprova.",
 			"verificationError": "Codice di verifica non valido. Riprova.",
 			"currentPassword": "Password Attuale",
@@ -1775,20 +1872,23 @@
 			"deletionDescription": "Richiedi la cancellazione del tuo account e di tutti i suoi dati.",
 			"deletionWarningTitle": "La cancellazione è definitiva e non può essere annullata:",
 			"deletionWarning1": "I tuoi dati personali e il tuo profilo vengono cancellati.",
-			"deletionWarning2": "Viene cancellato tutto ciò che hai creato, come codici QR, URL brevi, modelli, etichette e statistiche.",
+			"deletionWarning2": "Viene cancellato tutto ciò che hai creato, come codici QR, URL brevi, modelli ed etichette.",
 			"deletionWarning3": "I tuoi codici QR dinamici e gli URL brevi smetteranno di funzionare.",
 			"deletionWarning4": "Conserviamo solo le fatture, per il tempo previsto dalla legge.",
 			"deletionRequestButton": "Richiedi la cancellazione",
 			"deletionConfirmTitle": "Richiedere la cancellazione del tuo account?",
-			"deletionConfirmDescription": "Poi cancelleremo definitivamente il tuo account con tutti i dati. Fino ad allora è in sola lettura: puoi vedere ed eliminare tutto, ma non creare o modificare nulla. Puoi ritirare la richiesta qui.",
+			"deletionConfirmDescription": "Ti inviamo un'e-mail con un link di conferma. La cancellazione è richiesta solo dopo che l'avrai confermata lì. Poi il tuo account resta in sola lettura finché non lo cancelliamo definitivamente con tutti i dati.",
 			"deletionConfirmButton": "Sì, richiedi la cancellazione",
 			"deletionRequestedAt": "Cancellazione richiesta il {date}",
 			"deletionRequestedHint": "Finché non cancelliamo il tuo account, è in sola lettura: puoi vedere ed eliminare tutto, ma non creare o modificare nulla. Hai cambiato idea? Ritira la richiesta.",
+			"deletionPendingTitle": "In attesa della tua conferma via e-mail",
+			"deletionPendingHint": "Ti abbiamo inviato un'e-mail il {date}. Conferma la cancellazione con il link al suo interno; è valido per 24 ore. Fino ad allora nel tuo account non cambia nulla.",
+			"deletionResend": "Invia di nuovo l'e-mail",
 			"deletionBannerTitle": "Hai richiesto la cancellazione del tuo account",
 			"deletionBannerDescription": "Dalla tua richiesta del {date} il tuo account è in sola lettura: puoi vedere ed eliminare tutto, ma non creare o modificare nulla. I tuoi codici QR e URL brevi continuano a funzionare finché non cancelliamo l'account.",
 			"deletionBannerCta": "Gestisci richiesta",
 			"deletionRevoke": "Ritira la richiesta",
-			"deletionRequestedToast": "La tua richiesta è stata inviata.",
+			"deletionRequestedToast": "Ti abbiamo inviato un'e-mail di conferma.",
 			"deletionRevokedToast": "La tua richiesta è stata ritirata.",
 			"deletionError": "Non ha funzionato. Riprova.",
 			"deletionLoadError": "Impossibile caricare lo stato della tua richiesta di cancellazione."
@@ -1937,6 +2037,45 @@
 				}
 			},
 			"moreIntegrationsTeaser": "Altre integrazioni in arrivo. <contact>Suggerisci un'integrazione</contact>"
+		},
+		"analytics": {
+			"title": "Statistiche",
+			"description": "Decidi quali scansioni vengono conteggiate nelle statistiche dei tuoi codici QR e URL brevi.",
+			"exclusionsTitle": "Escludi indirizzi IP",
+			"exclusionsDescription": "Le scansioni da questi indirizzi o intervalli IP non vengono conteggiate nelle tue statistiche né inoltrate alle tue integrazioni di analisi. Uso tipico: la rete del tuo ufficio, così i tuoi test non falsano i numeri.",
+			"ipLabel": "Indirizzo IP o intervallo",
+			"labelLabel": "Etichetta",
+			"optional": "opzionale",
+			"labelPlaceholder": "es. Wi-Fi dell'ufficio",
+			"add": "Aggiungi",
+			"useCurrentIp": "Usa il mio IP attuale ({ip})",
+			"useCurrentNetwork": "Usa la mia rete ({range})",
+			"invalidIp": "Inserisci un indirizzo IP o un intervallo valido, ad es. 203.0.113.7 o 203.0.113.0/24. Gli intervalli devono essere almeno /16 per IPv4 e /32 per IPv6.",
+			"limitReached": "Hai raggiunto il massimo di {max} voci. Eliminane una per aggiungerne una nuova.",
+			"emptyTitle": "Nessun indirizzo IP escluso",
+			"emptyDescription": "Al momento vengono conteggiate tutte le scansioni.",
+			"loadError": "Impossibile caricare i tuoi indirizzi IP esclusi. Riprova più tardi.",
+			"addedOn": "Aggiunto il {date}",
+			"delete": "Elimina",
+			"cancel": "Annulla",
+			"deleteConfirmTitle": "Rimuovere l'indirizzo IP?",
+			"deleteConfirmDescription": "Le prossime scansioni da {ipRange} verranno di nuovo conteggiate nelle tue statistiche.",
+			"addedToast": "Indirizzo IP escluso",
+			"addedToastDescription": "Le prossime scansioni da {ipRange} non verranno più conteggiate.",
+			"addedToastSavedAs": "Salvato come {ipRange}. Le prossime scansioni da lì non verranno più conteggiate.",
+			"deletedToast": "Indirizzo IP rimosso",
+			"deletedToastDescription": "Le prossime scansioni da {ipRange} verranno di nuovo conteggiate.",
+			"addErrorTitle": "Impossibile aggiungere l'indirizzo IP",
+			"deleteError": "Impossibile rimuovere l'indirizzo IP. Riprova.",
+			"errorDuplicate": "Questo indirizzo IP o intervallo è già nella tua lista.",
+			"errorLimit": "Il tuo piano non consente altre voci. Con Pro puoi escludere fino a {max} indirizzi o intervalli IP.",
+			"errorGeneric": "Qualcosa è andato storto. Riprova.",
+			"proUpsell": "Escludere indirizzi IP è una funzione Pro. Con Pro puoi escludere fino a {max} indirizzi o intervalli IP, ad esempio la rete del tuo ufficio.",
+			"inactiveWithoutPro": "Le tue voci restano salvate, ma tornano a valere solo con Pro. Fino ad allora vengono conteggiate tutte le scansioni.",
+			"hintNetworkOnly": "Vengono esclusi solo i dispositivi connessi a quella rete. Le scansioni con i dati mobili vengono comunque conteggiate.",
+			"hintIpv6": "Sul Wi-Fi gli smartphone usano spesso IPv6. Aggiungi anche l'intervallo IPv6 della tua rete, altrimenti le loro scansioni vengono comunque conteggiate.",
+			"hintFutureOnly": "Vale solo per le scansioni future. Le statistiche esistenti restano invariate.",
+			"hintPrivacy": "L'indirizzo IP di chi scansiona viene confrontato con la tua lista solo al momento della scansione. QRcodly non lo salva a questo scopo e non te lo mostra mai."
 		}
 	},
 	"plans": {
@@ -1977,9 +2116,8 @@
 				"unlimitedTags": "Tag illimitati",
 				"largerBulkImports": "Importazioni in blocco più grandi (50 righe, 2MB)",
 				"customDomains": "Un dominio personalizzato incluso — aggiungine altri quando vuoi",
-				"customShortCodes": "Percorsi URL brevi personalizzati (in arrivo)",
+				"customShortCodes": "Percorsi URL brevi personalizzati (alias) sul tuo dominio",
 				"prioritySupport": "Supporto prioritario",
-				"teamFeatures": "Funzionalità team (in arrivo)",
 				"apiAccess": "Accesso alle API REST",
 				"marketplaceIntegrations": "Integrazioni di terze parti",
 				"hostedPages": "Fino a 15 pagine PDF e pagine prodotto dietro i tuoi QR code"
@@ -2400,13 +2538,13 @@
 		"hero": {
 			"badge": "NOVITÀ",
 			"audience": "Per produttori di macchine, apparecchi e utensili",
-			"title": "Le istruzioni per l’uso ora sono nel codice QR.",
+			"title": "Le istruzioni per l’uso digitali ora sono nel codice QR.",
 			"subtitle": "Dal 20 gennaio 2027 le istruzioni per l’uso possono essere fornite in formato digitale. QRcodly ne fa una pagina per modello: multilingue, con le versioni precedenti e un pulsante per richiedere la copia cartacea.",
 			"cta": "Provalo ora",
 			"secondary": "Come funziona",
 			"point1": "Nessun progetto di implementazione",
 			"point2": "Nessuna app per i tuoi clienti",
-			"point3": "Incluso in QRcodly Pro"
+			"point3": "Pro da {annual} €/mese con pagamento annuale"
 		},
 		"band": {
 			"label": "REGOLAMENTO MACCHINE (UE) 2023/1230",
@@ -2480,6 +2618,28 @@
 			"r6Answer": "Online finché il tuo piano Pro è attivo – tieni conto dei 10 anni",
 			"note": "QRcodly offre le funzioni tecniche per le istruzioni digitali. Se le tue istruzioni rispettano il regolamento dipende da contenuto, lingue e scadenze, che restano responsabilità del fabbricante. Questa pagina non è una consulenza legale."
 		},
+		"plate": {
+			"label": "TARGHETTA",
+			"title": "Cosa puoi scrivere sulla targhetta.",
+			"text": "Il regolamento non impone né un codice QR né un testo preciso. Sulla macchina deve però essere indicato come accedere alle istruzioni. Ad esempio così:",
+			"ex1Title": "Breve, accanto al codice",
+			"ex1Text": "Istruzioni per l’uso:\ndocs.tua-azienda.it/u/bs-400",
+			"ex2Title": "Bilingue per l’export",
+			"ex2Text": "Istruzioni per l’uso / Instructions:\ndocs.tua-azienda.it/u/bs-400",
+			"ex3Title": "Non c’è spazio sulla macchina? Sull’imballaggio o su un documento allegato",
+			"ex3Text": "Istruzioni per il modello BS-400/2 online:\ndocs.tua-azienda.it/u/bs-400",
+			"tip1": "Aggiungi sempre l’indirizzo in chiaro, nel caso il codice si graffi.",
+			"tip2": "Prova il codice sulla targhetta reale prima di stampare tutta la serie.",
+			"tip3": "Usa il tuo dominio: così sulla targhetta compare il nome della tua azienda."
+		},
+		"scope": {
+			"label": "MODELLO O MACCHINA",
+			"title": "Un codice per modello o per macchina?",
+			"modelTitle": "Per modello",
+			"modelText": "Basta se le stesse istruzioni valgono per tutte le macchine di un modello. Un codice, una pagina, a prescindere da quante ne produci.",
+			"machineTitle": "Per macchina",
+			"machineText": "Utile per le costruzioni speciali o se ogni macchina ha i propri documenti. In questo caso crei una pagina per ogni macchina."
+		},
 		"compare": {
 			"label": "A CONFRONTO",
 			"title": "Più di un codice QR che porta a un PDF.",
@@ -2509,7 +2669,11 @@
 			"q4": "Serve un codice per ogni macchina?",
 			"a4": "No, basta un codice per modello: il regolamento chiede istruzioni corrispondenti al modello.",
 			"q5": "Quanto costa?",
-			"a5": "Le pagine prodotto fanno parte di QRcodly Pro, senza costi di attivazione. I prezzi aggiornati sono nella nostra pagina dei prezzi."
+			"a5": "Le pagine prodotto fanno parte di QRcodly Pro: {annual} € al mese con pagamento annuale o {monthly} € con pagamento mensile, senza costi di attivazione.",
+			"q6": "Da quando si applica il Regolamento macchine e cosa succede alle macchine più vecchie?",
+			"a6": "Il Regolamento (UE) 2023/1230 relativo alle macchine si applica dal 20 gennaio 2027 e sostituisce la Direttiva 2006/42/CE. Le macchine immesse sul mercato secondo la Direttiva prima di tale data possono continuare a essere vendute (art. 52). Le regole sulle istruzioni digitali riguardano quindi le macchine immesse sul mercato dal 20 gennaio 2027.",
+			"q7": "Per quanto tempo le istruzioni digitali devono restare online?",
+			"a7": "Per la durata di vita prevista della macchina e per almeno dieci anni dopo la sua immissione sul mercato (art. 10, paragrafo 7). Con QRcodly la pagina resta online finché il tuo piano Pro è attivo: tienine conto."
 		},
 		"cta": {
 			"title": "Pronto per il 20 gennaio?",
@@ -2587,7 +2751,15 @@
 				"q7": "Cosa succede se elimino un URL breve?",
 				"a7": "Quando elimini un URL breve, diventa permanentemente inattivo. Chiunque clicchi sul link vedrà una pagina 404. Questa azione non può essere annullata, quindi considera di disattivare l'URL se potresti averne bisogno in seguito.",
 				"q8": "Posso creare URL brevi tramite l'API?",
-				"a8": "Sì, con Pro. La REST API permette di creare, aggiornare e gestire gli URL brevi via codice. Dettagli e autenticazione sono nella documentazione dell'API."
+				"a8": "Sì, con Pro. La REST API permette di creare, aggiornare e gestire gli URL brevi via codice. Dettagli e autenticazione sono nella documentazione dell'API.",
+				"q9": "Che cos'è un alias?",
+				"a9": "Un alias è un secondo indirizzo leggibile per un URL breve sul tuo dominio, ad esempio go.tuobrand.it/u/festa-estate accanto a go.tuobrand.it/u/x7k9m. L'URL breve resta e continua a funzionare, ed entrambi gli indirizzi portano alla stessa destinazione. Gli alias sono inclusi in Pro per tutti i link sul tuo dominio.",
+				"q10": "Posso aggiungere un alias in un secondo momento?",
+				"a10": "Sì. Puoi scegliere l'alias quando crei un URL breve oppure aggiungerlo in qualsiasi momento dalla tua dashboard, anche per codici QR dinamici già stampati. Il codice QR in sé non cambia. Il link deve trovarsi sul tuo dominio; il dominio viene fissato alla creazione del link e non si può più cambiare.",
+				"q11": "Cosa succede alle mie statistiche se uso un alias?",
+				"a11": "Tutti i tuoi dati esistenti restano. Le visite tramite l'alias contano nella stessa statistica delle visite tramite l'URL breve; per i codici QR si sommano quindi alle scansioni. Non esiste una seconda statistica separata.",
+				"q12": "Posso cambiare un alias o assegnarlo a un altro link?",
+				"a12": "Sì. Puoi cambiare o rimuovere l'alias in qualsiasi momento. Il vecchio indirizzo alias non porta più al tuo link, mentre l'URL breve resta invariato. Un alias rimosso torna libero, quindi puoi assegnarlo a un altro link sullo stesso dominio. I codici QR stampati contengono sempre l'URL breve e quindi continuano a funzionare."
 			},
 			"analytics": {
 				"q1": "Quali analisi fornisce QRcodly?",
@@ -2611,9 +2783,15 @@
 				"q4": "Ho bisogno di un account per creare codici QR?",
 				"a4": "No! Puoi creare e scaricare codici QR statici senza un account. Tuttavia, la registrazione (gratuita) sblocca codici QR dinamici, analisi, accorciamento URL e gestione dashboard.",
 				"q5": "Posso ricevere fatture per il mio abbonamento Pro?",
-				"a5": "Sì. Dopo l'acquisto del piano Pro, tutte le fatture vengono generate automaticamente. Puoi visualizzarle e scaricarle in qualsiasi momento nella tua dashboard in Impostazioni → Fatturazione → Fatture e ricevute.",
-				"q6": "Come elimino il mio account?",
-				"a6": "In Impostazioni → Profilo, in fondo alla pagina, puoi richiedere la cancellazione del tuo account. La cancellazione è definitiva e non può essere annullata: eliminiamo i tuoi dati personali e tutto ciò che hai creato, come codici QR, URL brevi, modelli e statistiche. Dopo, i tuoi codici QR dinamici e gli URL brevi smetteranno di funzionare. Finché non cancelliamo il tuo account, è in sola lettura: puoi vedere ed eliminare tutto, ma non creare o modificare nulla. Lì puoi anche ritirare la richiesta. Conserviamo solo le fatture, per il tempo previsto dalla legge."
+				"a5": "Sì. Ricevi una fattura in PDF per ogni pagamento. La trovi subito dopo l'acquisto nel tuo account in Impostazioni → Fatturazione → «Fatture e pagamento», dove puoi anche gestire i tuoi dati di pagamento.",
+				"q6": "Ricevo una fattura al mese o una per tutto l'anno?",
+				"a6": "Dipende dalla modalità di pagamento. Con il pagamento mensile ricevi una fattura ogni mese per l'importo mensile. Con il pagamento annuale ricevi un'unica fattura per tutti i dodici mesi. Se ti serve una sola fattura per tutto l'anno, scegli il pagamento annuale.",
+				"q7": "I prezzi sono lordi o netti? Viene aggiunta l'IVA?",
+				"a7": "I prezzi indicati sono prezzi finali: paghi esattamente l'importo riportato nella pagina dei prezzi. L'IVA non viene aggiunta e non compare in fattura.",
+				"q8": "Posso pagare annualmente e quanto dura l'abbonamento?",
+				"a8": "Sì. Quando passi a Pro scegli tra pagamento mensile e annuale. Con il pagamento annuale paghi una sola volta per tutto l'anno e Pro vale per dodici mesi dalla data di acquisto. Poi l'abbonamento si rinnova automaticamente per altri dodici mesi e puoi disdirlo online in qualsiasi momento, con effetto alla fine del periodo.",
+				"q9": "Come elimino il mio account?",
+				"a9": "In Impostazioni → Profilo, in fondo alla pagina, puoi richiedere la cancellazione del tuo account. Poi ti inviamo un'e-mail in cui confermi la cancellazione. La cancellazione è definitiva e non può essere annullata: eliminiamo i tuoi dati personali e tutto ciò che hai creato, come codici QR, URL brevi e modelli. Dopo, i tuoi codici QR dinamici e gli URL brevi smetteranno di funzionare. Finché non cancelliamo il tuo account, è in sola lettura: puoi vedere ed eliminare tutto, ma non creare o modificare nulla. Lì puoi anche ritirare la richiesta. Conserviamo solo le fatture, per il tempo previsto dalla legge."
 			}
 		}
 	},
@@ -4273,6 +4451,71 @@
 			"ctaLabel": "Crea un codice QR gratis"
 		}
 	},
+	"girocodeTool": {
+		"metaTitle": "Generatore di codici QR EPC – QR gratis per bonifici SEPA",
+		"metaDescription": "Crea gratis un codice QR EPC: inserisci beneficiario, IBAN, importo e causale e scarica il codice per fatture o raccolte fondi.",
+		"breadcrumb": "Generatore di codici QR EPC",
+		"hero": {
+			"title": "Crea un codice QR EPC per i bonifici",
+			"subtitle": "Inserisci beneficiario, IBAN e importo e scarica il tuo codice QR EPC. Chi lo scansiona con l’app della banca trova il bonifico già compilato."
+		},
+		"trust": {
+			"item1": "Gratis, senza registrazione",
+			"item2": "Standard EPC per bonifici SEPA",
+			"item3": "Download in PNG, SVG, JPEG o WebP"
+		},
+		"steps": {
+			"title": "Il tuo codice QR EPC in tre passaggi",
+			"subtitle": "Senza account e senza installare nulla.",
+			"step1": {
+				"title": "Inserisci beneficiario e IBAN",
+				"description": "Bastano il nome del beneficiario e l’IBAN. Per i bonifici nello Spazio economico europeo il BIC non serve."
+			},
+			"step2": {
+				"title": "Aggiungi importo e causale",
+				"description": "Inserisci l’importo e come causale, per esempio, il numero di fattura. Se lasci vuoto l’importo, lo inserisce chi paga."
+			},
+			"step3": {
+				"title": "Scarica e usa",
+				"description": "Scarica il codice QR EPC e inseriscilo in fattura, lettera o raccolta fondi."
+			}
+		},
+		"tips": {
+			"title": "Consigli per i codici QR EPC in fattura",
+			"tip1": {
+				"title": "Il numero di fattura come causale",
+				"description": "Così abbini subito ogni pagamento. La causale può avere fino a 140 caratteri."
+			},
+			"tip2": {
+				"title": "Inserisci sempre l’importo",
+				"description": "Se l’importo è nel codice, nessuno può sbagliare a digitarlo. Lasciarlo vuoto ha senso solo per le donazioni."
+			},
+			"tip3": {
+				"title": "Stampa in formato adeguato",
+				"description": "Prevedi circa 3 × 3 cm e lascia un margine bianco intorno al codice, così ogni fotocamera lo riconosce."
+			},
+			"tip4": {
+				"title": "Prova prima di inviare",
+				"description": "Scansiona il codice una volta con la tua app bancaria e controlla che beneficiario, IBAN e importo siano corretti."
+			}
+		},
+		"faq": {
+			"title": "Domande frequenti sul codice QR EPC",
+			"viewAll": "Vedi tutte le FAQ",
+			"q1": "Che cos’è un codice QR EPC?",
+			"a1": "Un codice QR EPC è un codice QR basato sullo standard dello European Payments Council (EPC). Contiene tutto ciò che serve per un bonifico SEPA: beneficiario, IBAN, importo e causale. Scansionandolo con un’app bancaria, il bonifico va solo controllato e confermato.",
+			"q2": "Quali app bancarie leggono i codici QR EPC?",
+			"a2": "Molte app bancarie in Germania, Austria e altri Paesi SEPA possono scansionare i codici QR di pagamento, spesso con la funzione «Scansiona». Di solito vedi direttamente nel modulo del bonifico se la tua app lo supporta.",
+			"q3": "Mi serve il BIC?",
+			"a3": "No. Per i bonifici all’interno dello Spazio economico europeo basta l’IBAN, per questo il campo BIC è facoltativo.",
+			"q4": "Posso lasciare l’importo libero?",
+			"a4": "Sì. Senza importo, chi paga inserisce la somma da sé – comodo per donazioni o contributi liberi. Nelle fatture conviene inserire sempre l’importo.",
+			"q5": "Il codice QR EPC costa qualcosa e scade?",
+			"a5": "No. Il codice QR EPC è un codice QR statico: tutti i dati sono contenuti nel codice stesso. È gratuito, non scade mai e funziona senza account QRcodly. In compenso non si può modificare: per una nuova fattura crei un nuovo codice.",
+			"q6": "Ci sono limiti per importo e testo?",
+			"a6": "I codici QR EPC sono pensati per bonifici in euro. L’importo può arrivare a 999.999.999,99 €, il nome del beneficiario a 70 caratteri e la causale a 140."
+		}
+	},
 	"hostedPage": {
 		"madeWith": "Creato con",
 		"createOwn": "Crea il tuo codice QR",
@@ -4414,7 +4657,7 @@
 			"label": "Per i produttori",
 			"title": "Mettere a disposizione le istruzioni per l’uso in digitale?",
 			"text": "Le pagine prodotto raccolgono istruzioni, avvertenze di sicurezza e dichiarazione di conformità per modello, con archivio delle versioni precedenti.",
-			"cta": "Vedi le pagine prodotto"
+			"cta": "Scopri il manuale digitale"
 		},
 		"faq": {
 			"title": "Domande frequenti",
@@ -4522,7 +4765,8 @@
 			"eyebrow": "Integrazioni",
 			"title": "Funziona dove lavori già.",
 			"subtitle": "Crea codici nel browser o nel programma di impaginazione e invia i dati di scansione agli strumenti di analisi che già usi.",
-			"api": "Crea, aggiorna e gestisci codici QR e link brevi dal tuo software con una chiave API."
+			"api": "Crea, aggiorna e gestisci codici QR e link brevi dal tuo software con una chiave API.",
+			"newBadge": "Nuovo"
 		},
 		"cta": {
 			"title": "Il tuo primo codice QR in un minuto.",
@@ -4565,6 +4809,238 @@
 			"dynamic": "Codici QR dinamici che puoi modificare anche dopo la stampa",
 			"statistics": "Statistiche di scansione per ogni codice",
 			"noCreditCard": "Nessuna carta di credito richiesta"
+		}
+	},
+	"announcements": {
+		"trigger": "Novità",
+		"title": "Novità",
+		"unseen": "Nuovi contenuti",
+		"new": "Nuovo",
+		"learnMore": "Scopri di più",
+		"faq": "Domande frequenti",
+		"items": {
+			"shortUrlAlias": {
+				"title": "Alias per gli URL brevi",
+				"summary": "Dai ai link sul tuo dominio un secondo indirizzo leggibile.",
+				"description": "Oltre al suo URL breve fisso, un link ora può avere un alias come /u/festa-estate. Pensato per tutto ciò che si legge o si digita: volantini, newsletter, social media.",
+				"points": {
+					"parallel": "Funziona accanto all’URL breve: i codici QR stampati restano validi.",
+					"anytime": "Impostalo, cambialo o assegnalo a un altro link quando vuoi.",
+					"stats": "Le visite tramite l’alias contano nella stessa statistica."
+				},
+				"requirement": "Disponibile con Pro per i link sul tuo dominio.",
+				"cta": {
+					"shortUrls": "Vai ai tuoi URL brevi",
+					"domains": "Collega un dominio",
+					"plans": "Scopri Pro"
+				},
+				"preview": {
+					"domain": "go.tuobrand.it",
+					"alias": "festa-estate",
+					"visits": "Visite"
+				}
+			},
+			"scanIpExclusions": {
+				"title": "Escludi indirizzi IP",
+				"summary": "Le scansioni dalla tua rete non contano più nelle tue statistiche.",
+				"description": "Se provi i tuoi codici QR in ufficio, falsi subito i tuoi numeri. Aggiungi la rete del tuo ufficio o il tuo indirizzo IP nelle impostazioni Statistiche e le scansioni da lì non verranno più contate.",
+				"points": {
+					"oneClick": "Usa il tuo indirizzo IP attuale con un clic.",
+					"integrations": "Vale anche per le tue integrazioni di analisi.",
+					"futureOnly": "Vale per le scansioni future; le statistiche esistenti restano invariate."
+				},
+				"requirement": "Disponibile con Pro, per un massimo di 10 indirizzi o intervalli IP.",
+				"cta": {
+					"settings": "Vai alle impostazioni Statistiche",
+					"plans": "Scopri Pro"
+				},
+				"preview": {
+					"office": "Wi-Fi dell’ufficio",
+					"visitors": "Visitatori",
+					"scans": "Scansioni",
+					"excluded": "Escluso",
+					"notCounted": "non contata"
+				}
+			}
+		}
+	},
+	"guides": {
+		"common": {
+			"moreTitle": "Continua a leggere",
+			"checklist": {
+				"title": "Checklist: istruzioni per l’uso digitali",
+				"text": "Dodici punti da spuntare e stampare, con i riferimenti al regolamento macchine."
+			},
+			"plate": {
+				"title": "Codice QR sulla targhetta",
+				"text": "Cosa va sulla targhetta, quanto deve essere grande il codice e cosa controllare prima della stampa."
+			},
+			"ctaTitle": "Le istruzioni dietro un codice QR.",
+			"ctaText": "Con QRcodly crei una pagina per modello con i tuoi PDF e stampi il codice QR corrispondente.",
+			"ctaButton": "Vedi le pagine prodotto",
+			"sourcesTitle": "Fonti",
+			"sources": {
+				"regulation": "Regolamento (UE) 2023/1230 relativo alle macchine (EUR-Lex)",
+				"dguv": "DGUV Test: istruzioni digitali, già ammesse per le macchine (in tedesco)",
+				"densoMargin": "DENSO WAVE: margine intorno al codice QR (in inglese)",
+				"densoErrorCorrection": "DENSO WAVE: correzione degli errori (in inglese)"
+			},
+			"note": "Ultima verifica: {date}. Questa pagina offre informazioni generali e non è una consulenza legale. Chiedi a un consulente legale o CE quali regole valgono per il tuo prodotto."
+		},
+		"checklist": {
+			"metaTitle": "Checklist: istruzioni digitali secondo il regolamento macchine",
+			"metaDescription": "Dodici punti da spuntare: cosa richiede il regolamento (UE) 2023/1230 per le istruzioni digitali. Con i riferimenti agli articoli, da stampare o salvare in PDF.",
+			"breadcrumb": "Checklist manuale digitale",
+			"eyebrow": "Checklist",
+			"title": "Istruzioni per l’uso digitali: la checklist del regolamento macchine",
+			"subtitle": "Il regolamento macchine dell’UE si applica dal 20 gennaio 2027. Consente le istruzioni digitali, ma pone delle condizioni. Qui puoi spuntarle una a una.",
+			"print": "Stampa o salva come PDF",
+			"tip": "Il nostro consiglio",
+			"article": "Art. {article}",
+			"paragraph": "Art. {article}, par. {paragraph}",
+			"before": {
+				"title": "1. Da chiarire prima",
+				"applies": {
+					"title": "La macchina rientra nel nuovo regolamento?",
+					"text": "Si applica alle macchine immesse sul mercato dal 20 gennaio 2027."
+				},
+				"private": {
+					"title": "La macchina può essere usata da non professionisti?",
+					"text": "Allora le informazioni di sicurezza essenziali vanno fornite su carta. Vale anche se la macchina non è destinata a loro, ma questo uso è prevedibile."
+				},
+				"countries": {
+					"title": "In quali paesi vendi?",
+					"text": "Ogni paese stabilisce in quale lingua devono essere disponibili le istruzioni."
+				}
+			},
+			"content": {
+				"title": "2. Contenuto",
+				"model": {
+					"title": "Il modello è indicato chiaramente?",
+					"text": "Le istruzioni devono descrivere chiaramente il modello di prodotto a cui corrispondono."
+				},
+				"declaration": {
+					"title": "La dichiarazione di conformità UE è accessibile?",
+					"text": "Accompagna la macchina, oppure le istruzioni riportano l’indirizzo internet o il codice con cui trovarla."
+				},
+				"versions": {
+					"title": "Le versioni precedenti ci sono ancora?",
+					"text": "Chi ha una macchina più vecchia ha bisogno delle istruzioni giuste per quella macchina. Quindi non eliminare semplicemente le vecchie versioni."
+				}
+			},
+			"access": {
+				"title": "3. Accesso",
+				"plate": {
+					"title": "Sulla macchina è scritto come accedere alle istruzioni?",
+					"text": "Solo se non è possibile, l’indicazione può stare sull’imballaggio o in un documento di accompagnamento."
+				},
+				"download": {
+					"title": "Le istruzioni si possono stampare, scaricare e salvare?",
+					"text": "Gli utilizzatori devono potervi accedere in qualsiasi momento, soprattutto se la macchina si guasta."
+				},
+				"test": {
+					"title": "Hai provato l’accesso di persona?",
+					"text": "Scansiona il codice con più telefoni, meglio se nel luogo in cui starà la macchina. Non dovrebbe servire alcun accesso con account."
+				}
+			},
+			"duration": {
+				"title": "4. Carta e durata",
+				"paper": {
+					"title": "Puoi fornire una versione cartacea?",
+					"text": "Chi la chiede al momento dell’acquisto la riceve gratuitamente entro un mese. Stabilisci chi la stampa e la spedisce."
+				},
+				"online": {
+					"title": "Le istruzioni restano online abbastanza a lungo?",
+					"text": "È richiesto il ciclo di vita previsto della macchina, e almeno dieci anni dopo l’immissione sul mercato. Se vendi un modello per anni, conta anche l’ultima macchina venduta. Per una dichiarazione di conformità digitale vale un periodo simile (par. 8)."
+				},
+				"provider": {
+					"title": "Cosa succede se cambi fornitore?",
+					"text": "Conserva tutti i PDF anche da te. Con un tuo dominio decidi tu dove porta l’indirizzo sulla targhetta."
+				}
+			},
+			"us": {
+				"title": "Cosa fa QRcodly per te, e cosa no.",
+				"doesTitle": "Cosa ottieni",
+				"does1": "Una pagina per modello con istruzioni, informazioni di sicurezza e dichiarazione di conformità in PDF.",
+				"does2": "Più lingue, e le versioni precedenti restano disponibili.",
+				"does3": "Un codice QR che resta uguale quando sostituisci un file.",
+				"does4": "Un pulsante con cui i clienti ti chiedono via e-mail una versione cartacea.",
+				"notTitle": "Cosa resta a te",
+				"not1": "Non verifichiamo se le tue istruzioni sono complete e corrette.",
+				"not2": "Le versioni cartacee le stampi e spedisci tu.",
+				"not3": "La pagina è online finché dura il tuo abbonamento Pro. Quando termina, va offline. Come fabbricante devi assicurarti che le istruzioni restino disponibili abbastanza a lungo."
+			},
+			"faq": {
+				"title": "Domande frequenti",
+				"q1": "Il codice QR è obbligatorio?",
+				"a1": "No. Il regolamento richiede solo che sulla macchina sia indicato come accedere alle istruzioni digitali. Un codice QR è un modo pratico, un indirizzo internet è un altro.",
+				"q2": "Ora le istruzioni devono essere digitali?",
+				"a2": "No. Puoi fornirle in formato digitale, ma non sei obbligato. Le istruzioni su carta restano ammesse.",
+				"q3": "E le macchine immesse sul mercato prima del 20 gennaio 2027?",
+				"a3": "Per loro vale la direttiva macchine 2006/42/CE. Secondo DGUV Test, la guida aggiornata alla direttiva (§ 255) ammette anche le istruzioni digitali.",
+				"q4": "Vale anche per le quasi-macchine?",
+				"a4": "Per loro ci sono regole proprie nell’articolo 11. Anche le istruzioni per l’assemblaggio possono essere digitali, a condizioni simili: ad esempio devono restare online almeno dieci anni."
+			}
+		},
+		"plate": {
+			"metaTitle": "Codice QR sulla targhetta: dimensioni, contenuto e materiale",
+			"metaDescription": "Quanto deve essere grande il codice QR sulla targhetta e cosa deve esserci accanto? Con tabella delle dimensioni, dati richiesti dal regolamento macchine e consigli per la stampa.",
+			"breadcrumb": "Codice QR sulla targhetta",
+			"eyebrow": "Guida",
+			"title": "Come mettere un codice QR sulla targhetta",
+			"subtitle": "Una targhetta dura molti anni, e purtroppo anche un errore. Ecco cosa deve contenere, quanto deve essere grande il codice e cosa provare prima della serie.",
+			"must": {
+				"title": "Cosa deve esserci sulla macchina",
+				"text": "L’articolo 10 del regolamento macchine richiede questi dati. Se non ci stanno sulla macchina, possono andare sull’imballaggio o nei documenti allegati.",
+				"m1": "Modello e serie o tipo",
+				"m2": "Anno di costruzione, cioè l’anno in cui si è conclusa la fabbricazione",
+				"m3": "Numero di lotto o di serie, se presente",
+				"m4": "Nome o marchio, indirizzo postale e sito web del fabbricante",
+				"m5": "Indirizzo e-mail o altro contatto digitale",
+				"m6": "Per le istruzioni digitali: come accedervi",
+				"note": "L’elenco non è completo: si aggiungono la marcatura CE e, a seconda della macchina, altri dati."
+			},
+			"size": {
+				"title": "Quanto deve essere grande il codice QR?",
+				"text": "Più lungo è l’indirizzo, più moduli (quadratini) ha il codice e più spazio serve. La tabella indica la lunghezza del lato con margine bianco incluso e correzione degli errori Q.",
+				"address": "Lunghezza dell’indirizzo",
+				"module": "{size, number} mm per modulo",
+				"upTo": "fino a {count} caratteri",
+				"note": "Sono valori indicativi arrotondati, non requisiti di una norma. Conta anche «https://». Come regola pratica, il codice dovrebbe essere largo almeno un decimo della distanza da cui si scansiona. Nel dubbio scegli la misura più grande."
+			},
+			"tips": {
+				"title": "Perché il codice resti leggibile",
+				"t1Title": "Correzione degli errori alta",
+				"t1Text": "Dove i codici si sporcano, DENSO WAVE, inventrice del codice QR, indica i livelli Q o H. QRcodly crea codici con livello Q.",
+				"t2Title": "Lascia libero il margine",
+				"t2Text": "Intorno al codice devono restare liberi quattro moduli. Niente testo, linee o viti.",
+				"t3Title": "Scuro su chiaro, meglio se opaco",
+				"t3Text": "Il metallo riflettente rende difficile la scansione. Chiedi al produttore di targhette un campione sul materiale reale.",
+				"t4Title": "Facile da raggiungere",
+				"t4Text": "Il codice dovrebbe potersi scansionare senza aprire una copertura o entrare nella zona pericolosa."
+			},
+			"steps": {
+				"title": "Prima di stampare tutta la serie",
+				"s1Title": "Aggiungi l’indirizzo in chiaro",
+				"s1Text": "Così si arriva alle istruzioni anche se il codice è danneggiato.",
+				"s2Title": "Usa un indirizzo breve",
+				"s2Text": "Meno caratteri significano meno moduli, e il codice resta leggibile anche su targhette piccole.",
+				"s3Title": "Usa il tuo dominio",
+				"s3Text": "Così sulla targhetta c’è il nome della tua azienda e anche in futuro decidi dove porta l’indirizzo.",
+				"s4Title": "Esporta in SVG",
+				"s4Text": "L’SVG resta nitido a ogni dimensione. Un PNG piccolo si sfoca quando viene ingrandito.",
+				"s5Title": "Prova un campione",
+				"s5Text": "Scansiona una targhetta finita con più telefoni, anche con poca luce e dalla distanza reale."
+			},
+			"faq": {
+				"title": "Domande frequenti",
+				"q1": "Posso cambiare il codice dopo la stampa?",
+				"a1": "Il codice stampato no, ma ciò che c’è dietro sì. In una pagina prodotto QRcodly sostituisci i PDF e il codice sulla targhetta resta uguale.",
+				"q2": "Basta un codice per tutte le macchine di un modello?",
+				"a2": "Sì, se per tutte valgono le stesse istruzioni. Le costruzioni speciali con documenti propri hanno bisogno di una pagina e di un codice propri.",
+				"q3": "Cosa succede al codice se termino l’abbonamento QRcodly?",
+				"a3": "La pagina prodotto va offline e il codice non porta più alle istruzioni. Con un tuo dominio puoi puntarlo a un altro server e offrire lì le istruzioni allo stesso indirizzo."
+			}
 		}
 	}
 }

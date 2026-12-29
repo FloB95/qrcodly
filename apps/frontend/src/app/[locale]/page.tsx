@@ -17,6 +17,7 @@ import { ProductStatsBar } from '@/components/products/ProductStatsBar';
 import { ProductBento } from '@/components/products/ProductBento';
 import { ProductFaqSection } from '@/components/products/ProductFaqSection';
 import { ProductCtaSection } from '@/components/products/ProductCtaSection';
+import { DigitalManualBanner } from '@/components/products/hosted-pages/DigitalManualBanner';
 import { TemplatePhone } from '@/components/products/hosted-pages/TemplatePhone';
 import { QrCustomizationMockup } from '@/components/products/mockups/QrCodesMockups';
 import { DashboardShowcase } from '@/components/marketing/DashboardScene';
@@ -65,7 +66,7 @@ export default async function Page({ params }: DefaultPageParams) {
 			url: 'https://www.qrcodly.de',
 		},
 		featureList: tMeta.raw('structuredData.features'),
-		screenshot: 'https://www.qrcodly.de/og-image.webp',
+		screenshot: `https://www.qrcodly.de/og/${locale}.jpg`,
 	};
 
 	return (
@@ -192,6 +193,14 @@ export default async function Page({ params }: DefaultPageParams) {
 			</section>
 
 			<HomeSolutions locale={locale} />
+
+			<section className="pb-12 sm:pb-20">
+				<Container>
+					<div className="sm:px-6 lg:px-8">
+						<DigitalManualBanner locale={locale} />
+					</div>
+				</Container>
+			</section>
 
 			<HomeIntegrations locale={locale} />
 

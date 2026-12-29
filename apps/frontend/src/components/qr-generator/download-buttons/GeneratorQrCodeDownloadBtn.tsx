@@ -27,6 +27,7 @@ import {
 	hasQrCodeChanged,
 } from '@/lib/qr-code-helpers';
 import { useDownloadQrCode } from '@/hooks/use-download-qr-code';
+import { hostedTrackingProps } from '@/lib/hosted-tracking';
 
 /**
  * Download button for GENERATOR (creating new QR codes)
@@ -95,7 +96,10 @@ export const GeneratorQrCodeDownloadBtn = ({
 
 								updateLatestQrCode({ name: name || null, config, content });
 							}
-							posthog.capture('qr-code-created', { data: content });
+							posthog.capture('qr-code-created', {
+								contentType: content.type,
+								...hostedTrackingProps(content),
+							});
 						},
 						onError: (e: Error) => {
 							const error = e as ApiError;
@@ -114,7 +118,7 @@ export const GeneratorQrCodeDownloadBtn = ({
 							}
 
 							posthog.capture('error:qr-code-created', {
-								qrCode: { config, content },
+								qrCode: { config, contentType: content.type },
 								error: {
 									code: error.code,
 									message: error.message,

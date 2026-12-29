@@ -13,10 +13,12 @@ import {
 import { ApiKeyListItem } from './ApiKeyListItem';
 import { useApiKeysContext } from './ApiKeyContext';
 import { KeyIcon } from '@heroicons/react/24/outline';
+import { ResizableTableHead, useColumnWidths } from '../column-widths';
 
 export function ApiKeyList() {
 	const t = useTranslations('settings.apiKeys');
 	const { apiKeys } = useApiKeysContext();
+	const columns = useColumnWidths('qrcodly:api-key-table-column-widths');
 
 	const handleRevalidate = () => apiKeys.refetch();
 
@@ -62,16 +64,28 @@ export function ApiKeyList() {
 
 	return (
 		<div className="overflow-hidden rounded-lg border">
-			<Table>
+			<Table style={columns.tableStyle}>
 				<TableHeader className="bg-muted sticky top-0 z-10">
 					<TableRow>
-						<TableHead>{t('name')}</TableHead>
-						<TableHead>{t('descriptionLabel')}</TableHead>
-						<TableHead>{t('scopesLabel')}</TableHead>
-						<TableHead>{t('expiresAt')}</TableHead>
-						<TableHead>{t('lastUsedAt')}</TableHead>
-						<TableHead>{t('createdAt')}</TableHead>
-						<TableHead className="w-[100px] sticky right-0 bg-muted z-20 px-2">
+						<ResizableTableHead column="name" columns={columns} autoMaxWidth={280}>
+							{t('name')}
+						</ResizableTableHead>
+						<ResizableTableHead column="description" columns={columns} autoMaxWidth={320}>
+							{t('descriptionLabel')}
+						</ResizableTableHead>
+						<ResizableTableHead column="scopes" columns={columns}>
+							{t('scopesLabel')}
+						</ResizableTableHead>
+						<ResizableTableHead column="expiresAt" columns={columns}>
+							{t('expiresAt')}
+						</ResizableTableHead>
+						<ResizableTableHead column="lastUsedAt" columns={columns}>
+							{t('lastUsedAt')}
+						</ResizableTableHead>
+						<ResizableTableHead column="createdAt" columns={columns}>
+							{t('createdAt')}
+						</ResizableTableHead>
+						<TableHead className="w-[var(--col-rest,100px)] min-w-[100px] sticky right-0 bg-muted z-20 px-2">
 							{t('actions')}
 						</TableHead>
 					</TableRow>

@@ -3,6 +3,7 @@
 import { QrCodeListItem, SkeletonListItem } from './ListItem';
 import { TableLoader } from '@/components/ui/table-loader';
 import { Table, TableBody, TableHead, TableHeader, TableRow } from '../../ui/table';
+import { ResizableTableHead, useColumnWidths, type TColumnWidths } from '../column-widths';
 import { useListQrCodesQuery } from '@/lib/api/qr-code';
 import { QrCodeFilters } from './QrCodeFilters';
 import { useTranslations } from 'next-intl';
@@ -54,10 +55,12 @@ type QrCodeListProps = {
 
 const QrCodeTableHeader = ({
 	isVisible,
+	columns,
 	pageIds = [],
 	selection,
 }: {
 	isVisible: (col: 'content' | 'status' | 'scans' | 'created' | 'tags') => boolean;
+	columns: TColumnWidths;
 	pageIds?: string[];
 	selection?: TRowSelection;
 }) => {
@@ -65,20 +68,46 @@ const QrCodeTableHeader = ({
 	return (
 		<TableHeader className="bg-muted sticky top-0 z-10">
 			<TableRow>
-				<TableHead className="w-[40px] pr-0">
+				<TableHead className="w-[40px] min-w-[40px] max-w-[40px] pr-0">
 					{selection && <SelectPageCheckbox ids={pageIds} selection={selection} />}
 				</TableHead>
-				<TableHead className="w-[60px]">{t('preview')}</TableHead>
-				<TableHead className="pl-[calc(1rem+18px+0.5rem)]">{t('name')}</TableHead>
+				<ResizableTableHead column="preview" columns={columns} className="w-[60px]">
+					{t('preview')}
+				</ResizableTableHead>
+				<ResizableTableHead
+					column="name"
+					columns={columns}
+					autoMaxWidth={280}
+					className="pl-[calc(1rem+18px+0.5rem)]"
+				>
+					{t('name')}
+				</ResizableTableHead>
 				{isVisible('content') && (
-					<TableHead className="hidden lg:table-cell">{t('content')}</TableHead>
+					<ResizableTableHead
+						column="content"
+						columns={columns}
+						autoMaxWidth={250}
+						className="hidden lg:table-cell"
+					>
+						{t('content')}
+					</ResizableTableHead>
 				)}
-				{isVisible('status') && <TableHead>{t('status')}</TableHead>}
-				{isVisible('scans') && <TableHead>{t('scans')}</TableHead>}
+				{isVisible('status') && (
+					<ResizableTableHead column="status" columns={columns}>
+						{t('status')}
+					</ResizableTableHead>
+				)}
+				{isVisible('scans') && (
+					<ResizableTableHead column="scans" columns={columns}>
+						{t('scans')}
+					</ResizableTableHead>
+				)}
 				{isVisible('created') && (
-					<TableHead className="hidden md:table-cell">{t('created')}</TableHead>
+					<ResizableTableHead column="created" columns={columns} className="hidden md:table-cell">
+						{t('created')}
+					</ResizableTableHead>
 				)}
-				<TableHead className="w-[60px] sticky right-0 bg-muted z-20 px-2" />
+				<TableHead className="w-[var(--col-rest,60px)] min-w-[60px] sticky right-0 bg-muted z-20 px-2" />
 			</TableRow>
 		</TableHeader>
 	);
@@ -94,6 +123,7 @@ export const QrCodeList = ({ onBulkImport, onBulkExport }: QrCodeListProps) => {
 	// a selection only makes sense for the list it was made in
 	useEffect(() => clearSelection(), [filters, clearSelection]);
 	const { visibility, toggleColumn, isVisible } = useQrCodeColumnVisibility();
+	const columns = useColumnWidths('qrcodly:qr-table-column-widths');
 
 	const {
 		data: qrCodes,
@@ -111,8 +141,8 @@ export const QrCodeList = ({ onBulkImport, onBulkExport }: QrCodeListProps) => {
 	if (isLoading || !qrCodes) {
 		return (
 			<div className="overflow-hidden rounded-lg border">
-				<Table>
-					<QrCodeTableHeader isVisible={isVisible} />
+				<Table style={columns.tableStyle}>
+					<QrCodeTableHeader isVisible={isVisible} columns={columns} />
 					<TableBody>
 						{Array.from({ length: 5 }).map((_, idx) => (
 							<SkeletonListItem key={idx} visibility={visibility} />
@@ -207,8 +237,13 @@ export const QrCodeList = ({ onBulkImport, onBulkExport }: QrCodeListProps) => {
 			<div className={cn('relative')}>
 				{isRefetching && <TableLoader />}
 				<div className="overflow-hidden rounded-lg border">
-					<Table>
-						<QrCodeTableHeader isVisible={isVisible} pageIds={pageIds} selection={selection} />
+					<Table style={columns.tableStyle}>
+						<QrCodeTableHeader
+							isVisible={isVisible}
+							columns={columns}
+							pageIds={pageIds}
+							selection={selection}
+						/>
 						<TableBody
 							className={cn(
 								isRefetching &&

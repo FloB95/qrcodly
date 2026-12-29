@@ -1,6 +1,5 @@
 import '@/styles/globals.css';
 import { Inter } from 'next/font/google';
-import Script from 'next/script';
 import { Toaster } from '@/components/ui/toaster';
 import Providers from '@/components/provider';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
@@ -10,7 +9,6 @@ import type { DefaultPageParams } from '@/types/page';
 import { getTranslations } from 'next-intl/server';
 import { env } from '@/env';
 import type { Metadata } from 'next';
-import { AxiomWebVitals } from 'next-axiom';
 
 const inter = Inter({
 	subsets: ['latin'],
@@ -66,7 +64,7 @@ export async function generateMetadata({
 			url: baseUrl,
 			images: [
 				{
-					url: `${baseUrl}/og-image.webp`,
+					url: `${baseUrl}/og/${locale}.jpg`,
 					width: 1200,
 					height: 630,
 					alt: 'QRcodly - Free QR Code Generator',
@@ -77,7 +75,7 @@ export async function generateMetadata({
 		},
 		twitter: {
 			card: 'summary_large_image',
-			images: [`${baseUrl}/og-image.webp`],
+			images: [`${baseUrl}/og/${locale}.jpg`],
 		},
 		icons: {
 			apple: '/apple-touch-icon.png',
@@ -131,22 +129,7 @@ export default async function RootLayout({
 				/>
 			</head>
 
-			{/* Google tag (gtag.js) — Google Ads Conversion Tracking */}
-			<Script
-				src="https://www.googletagmanager.com/gtag/js?id=AW-10838865201"
-				strategy="afterInteractive"
-			/>
-			<Script id="google-ads-gtag" strategy="afterInteractive">
-				{`
-					window.dataLayer = window.dataLayer || [];
-					function gtag(){dataLayer.push(arguments);}
-					gtag('js', new Date());
-					gtag('config', 'AW-10838865201');
-				`}
-			</Script>
-
 			<body className={`font-sans ${inter.variable}`} suppressHydrationWarning>
-				<AxiomWebVitals />
 				<NextIntlClientProvider>
 					<Providers locale={locale}>
 						<main className="flex min-h-screen flex-col justify-between bg-linear-to-br from-zinc-100 to-[#fddfbc] px-4 sm:px-0">

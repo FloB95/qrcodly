@@ -23,8 +23,10 @@ export * from './dtos/url-shortener/ShortUrlQueryParamsDto';
 export * from './dtos/url-shortener/CreateShortUrlDto';
 export * from './dtos/url-shortener/UpdateShortUrlDto';
 export * from './dtos/url-shortener/AnalyticsResponseDto';
+export * from './dtos/url-shortener/AnalyticsQueryDto';
 export * from './dtos/url-shortener/types/safety';
 export * from './dtos/url-shortener/SafetyIncidentResponseDto';
+export * from './dtos/url-shortener/ShortUrlAliasDto';
 
 export * from './dtos/qr-code-share/CreateQrCodeShareDto';
 export * from './dtos/qr-code-share/UpdateQrCodeShareDto';
@@ -34,6 +36,8 @@ export * from './dtos/custom-domain';
 export * from './dtos/billing';
 
 export * from './dtos/analytics-integration';
+
+export * from './dtos/scan-ip-exclusion';
 
 export * from './dtos/hosted-page/HostedUploadDto';
 export * from './dtos/hosted-page/PublicHostedPageResponseDto';
@@ -59,6 +63,7 @@ export * from './dtos/user-survey/SubmitUserSurveyDto';
 export * from './dtos/user-survey/UserSurveyStatusResponseDto';
 
 export * from './dtos/account/AccountDeletionRequestResponseDto';
+export * from './dtos/account/ConfirmAccountDeletionDto';
 
 export * from './dtos/newsletter/NewsletterContentLocale';
 export * from './dtos/newsletter/NewsletterSubscriptionStatus';
@@ -79,6 +84,7 @@ export * from './schemas/SafeUrl';
 export * from './schemas/QrCode';
 export * from './schemas/QrCodeConfigTemplate';
 export * from './schemas/ShortUrl';
+export * from './schemas/ShortUrlAlias';
 export * from './schemas/QrCodeShare';
 export * from './schemas/CustomDomain';
 export * from './schemas/AnalyticsSchema';

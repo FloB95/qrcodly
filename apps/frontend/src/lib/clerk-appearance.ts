@@ -9,6 +9,15 @@ const field = {
 	backgroundColor: '#ffffff',
 };
 
+/**
+ * For every Clerk dialog. The backdrop dims the page like our own dialogs instead of the theme's
+ * solid black, and takes pointer events back: one of our dialogs may be open underneath and
+ * switches them off outside itself, which would leave Clerk's dialog dead to the mouse.
+ */
+export const clerkDialogElements: ClerkAppearanceTheme['elements'] = {
+	modalBackdrop: { pointerEvents: 'auto', backgroundColor: 'rgb(0 0 0 / 0.5)' },
+};
+
 export const authAppearance: ClerkAppearanceTheme = {
 	variables: {
 		borderRadius: '0.75rem',

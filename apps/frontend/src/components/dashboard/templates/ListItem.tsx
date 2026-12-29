@@ -44,6 +44,7 @@ import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
 import { SelectRowCheckbox } from '../table-selection';
+import { ResizableTableCell } from '../column-widths';
 import type { TRowSelection } from '@/hooks/use-row-selection';
 
 export const TemplateListItem = ({
@@ -156,10 +157,10 @@ export const TemplateListItem = ({
 				data-state={selection?.selected.has(template.id) ? 'selected' : undefined}
 				className={cn(isDeleting && 'opacity-50')}
 			>
-				<TableCell className="w-[40px] py-2 pr-0">
+				<TableCell className="w-[40px] min-w-[40px] max-w-[40px] py-2 pr-0">
 					{selection && <SelectRowCheckbox id={template.id} selection={selection} />}
 				</TableCell>
-				<TableCell className="w-[72px] py-2 pr-2">
+				<ResizableTableCell column="preview" className="py-2 pr-2">
 					<HoverCard openDelay={200} closeDelay={100}>
 						<HoverCardTrigger asChild>
 							<Link
@@ -205,9 +206,9 @@ export const TemplateListItem = ({
 							</Link>
 						</HoverCardContent>
 					</HoverCard>
-				</TableCell>
+				</ResizableTableCell>
 
-				<TableCell className="py-2">
+				<ResizableTableCell column="name" className="py-2">
 					<div className="flex items-center gap-2 min-w-0">
 						<div
 							className="group relative min-w-0 cursor-pointer"
@@ -218,7 +219,7 @@ export const TemplateListItem = ({
 							}}
 						>
 							<div className="flex items-center gap-2 min-w-0">
-								<span className="truncate text-sm font-medium max-w-[200px]">
+								<span className="truncate text-sm font-medium">
 									{template.name && template.name !== '' ? (
 										template.name
 									) : (
@@ -235,13 +236,16 @@ export const TemplateListItem = ({
 							</div>
 						</div>
 					</div>
-				</TableCell>
+				</ResizableTableCell>
 
-				<TableCell className="hidden md:table-cell py-2 text-sm text-muted-foreground">
+				<ResizableTableCell
+					column="created"
+					className="hidden md:table-cell py-2 text-sm text-muted-foreground"
+				>
 					{formatDate(template.createdAt)}
-				</TableCell>
+				</ResizableTableCell>
 
-				<TableCell className="w-[60px] py-2 px-2 sticky right-0 sticky-action-cell">
+				<TableCell className="py-2 px-2 text-right sticky right-0 sticky-action-cell">
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
 							<Button variant="ghost" className="h-8 w-8 p-0" disabled={isDeleting}>

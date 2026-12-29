@@ -6,8 +6,8 @@
  * exporter, an SDK bug or an exhausted cardinality limit must not be able to fail the operation
  * that happened to be measured.
  *
- * Note this only guards the *recording* side. Export to Axiom already happens out-of-band in the
- * PeriodicExportingMetricReader, where failures are contained by the SDK and never surface here.
+ * Note this only guards the *recording* side. Prometheus scrapes the metrics out-of-band from the
+ * exporter's own port, so failures there never surface here.
  */
 export function safely(emit: () => void): void {
 	try {

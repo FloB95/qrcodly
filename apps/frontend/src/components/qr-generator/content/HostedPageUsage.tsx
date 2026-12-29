@@ -5,6 +5,12 @@ import { getHostedUsage, type TQrCodeContent } from '@shared/schemas';
 import { cn } from '@/lib/utils';
 import { useHostedPageUsageQuery } from '@/lib/api/hosted-page';
 
+/** Share of a limit, in percent, from which the bar warns and more room is offered. */
+const NEARLY_FULL = 80;
+
+const shareOf = (row: UsageRow) =>
+	row.limit > 0 ? Math.min(100, Math.round((row.used / row.limit) * 100)) : 100;
+
 type UsageRow = { key: 'landingPages' | 'files'; used: number; limit: number };
 
 /**
@@ -43,6 +49,7 @@ export function HostedPageUsage({ draft, qrCodeId, direct }: HostedPageUsageProp
 	if (!rows) return null;
 
 	const over = rows.some((row) => row.used > row.limit);
+	const nearlyFull = rows.some((row) => shareOf(row) >= NEARLY_FULL);
 
 	return (
 		<div
@@ -54,8 +61,7 @@ export function HostedPageUsage({ draft, qrCodeId, direct }: HostedPageUsageProp
 			<p className="text-xs font-medium text-muted-foreground">{t('title')}</p>
 			<dl className="mt-2 space-y-2">
 				{rows.map((row) => {
-					const share =
-						row.limit > 0 ? Math.min(100, Math.round((row.used / row.limit) * 100)) : 100;
+					const share = shareOf(row);
 					const rowOver = row.used > row.limit;
 					return (
 						<div key={row.key}>
@@ -88,7 +94,7 @@ export function HostedPageUsage({ draft, qrCodeId, direct }: HostedPageUsageProp
 								<div
 									className={cn(
 										'h-full rounded-full transition-[width]',
-										rowOver ? 'bg-red-500' : share >= 80 ? 'bg-amber-500' : 'bg-slate-900',
+										rowOver ? 'bg-red-500' : share >= NEARLY_FULL ? 'bg-amber-500' : 'bg-slate-900',
 									)}
 									style={{ width: `${share}%` }}
 								/>
@@ -100,6 +106,20 @@ export function HostedPageUsage({ draft, qrCodeId, direct }: HostedPageUsageProp
 			{(over || direct) && (
 				<p className={cn('mt-2 text-xs', over ? 'text-red-700' : 'text-muted-foreground')}>
 					{over ? t('over') : t('directHint')}
+				</p>
+			)}
+			{nearlyFull && (
+				<p className="mt-2 text-xs text-foreground">
+					{t.rich('more', {
+						contact: (chunks) => (
+							<a
+								href={`mailto:info@qrcodly.de?subject=${encodeURIComponent(t('moreSubject'))}`}
+								className="font-medium underline"
+							>
+								{chunks}
+							</a>
+						),
+					})}
 				</p>
 			)}
 		</div>

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { TConfigTemplateResponseDto } from '@shared/schemas';
-import { ApiError, blobToDataUrl, QrcodlyApi } from '../lib/api-client';
-import { getAutoPlaceSizeMm, placePngInActiveDocument, PRINT_QR_PX } from '../lib/indesign';
+import { ApiError, QrcodlyApi } from '../lib/api-client';
+import { getAutoPlaceSizeMm, placePdfInActiveDocument } from '../lib/indesign';
 import { BrandHeader } from '../components/Logo';
 import { Button } from '../components/Button';
 import { QrPreview } from '../components/QrPreview';
@@ -113,14 +113,13 @@ export function CreateScreen({ apiKey, onDone, onCancel }: Props) {
 
 		if (newQr.qrCodeData) {
 			try {
-				const blob = await api.renderQrPng({
+				const pdf = await api.renderQr({
 					config: newQr.config,
 					data: newQr.qrCodeData,
-					sizePx: PRINT_QR_PX,
+					format: 'pdf',
 					printSizeMm: getAutoPlaceSizeMm(),
 				});
-				const dataUrl = await blobToDataUrl(blob);
-				await placePngInActiveDocument(dataUrl, newQr.name ?? newQr.id);
+				await placePdfInActiveDocument(pdf, newQr.name ?? newQr.id);
 			} catch (err) {
 				// The QR was created successfully server-side — only placement failed.
 				// Surface the error but still return the user to the list so they can

@@ -22,7 +22,7 @@ function UpgradeRedirect() {
 	const router = useRouter();
 	const searchParams = useSearchParams();
 	const { isLoaded, isSignedIn } = useAuth();
-	const { hasProPlan, isLoading } = useHasProPlan();
+	const { hasProPlan, hasUnpaidSubscription, isLoading } = useHasProPlan();
 	const createCheckoutSession = useCreateCheckoutSession();
 	const startedRef = useRef(false);
 
@@ -40,7 +40,7 @@ function UpgradeRedirect() {
 			return;
 		}
 		if (isLoading) return;
-		if (hasProPlan) {
+		if (hasProPlan || hasUnpaidSubscription) {
 			router.replace('/dashboard/settings/billing');
 			return;
 		}
@@ -55,15 +55,6 @@ function UpgradeRedirect() {
 		if (startedRef.current) return;
 		startedRef.current = true;
 
-		// Pro-intent signups skip /signup-success, so fire the signup conversion here
-		if (isNewSignup && typeof window.gtag === 'function') {
-			window.gtag('event', 'conversion', {
-				send_to: 'AW-10838865201/nuV5CNm-pY0cELHqr7Ao',
-				value: 1.0,
-				currency: 'EUR',
-			});
-		}
-
 		posthog.capture('subscription:checkout_started', {
 			source: isNewSignup ? 'signup_pro_intent' : 'signin_pro_intent',
 			period,
@@ -71,7 +62,17 @@ function UpgradeRedirect() {
 		sessionStorage.setItem('upgrade_checkout_started', 'true');
 		createCheckoutSession.mutate({ priceId, locale });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isLoaded, isSignedIn, isLoading, hasProPlan, isNewSignup, period, priceId, locale]);
+	}, [
+		isLoaded,
+		isSignedIn,
+		isLoading,
+		hasProPlan,
+		hasUnpaidSubscription,
+		isNewSignup,
+		period,
+		priceId,
+		locale,
+	]);
 
 	return (
 		<div className="flex min-h-screen flex-col items-center justify-center px-6 text-center">

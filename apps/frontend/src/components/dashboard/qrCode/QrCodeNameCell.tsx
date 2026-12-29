@@ -1,7 +1,6 @@
 import { PencilIcon } from '@heroicons/react/24/solid';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useTranslations } from 'next-intl';
-import { TableCell } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import type { TQrCodeWithRelationsResponseDto } from '@shared/schemas';
@@ -10,6 +9,7 @@ import { QrCodeIcon } from './QrCodeIcon';
 import { QrCodeTagBadges } from './QrCodeTagBadges';
 import { QrCodeTagSelector } from './QrCodeTagSelector';
 import type { QrCodeColumnVisibility } from './hooks/useQrCodeColumnVisibility';
+import { ResizableTableCell } from '../column-widths';
 
 const stopContextMenu = (e: React.MouseEvent) => e.stopPropagation();
 
@@ -31,7 +31,7 @@ export const QrCodeNameCell = ({
 	const [nameRef, isNameTruncated, checkNameTruncation] = useIsTruncated<HTMLSpanElement>();
 
 	return (
-		<TableCell className="py-2 max-w-[280px]">
+		<ResizableTableCell column="name" autoMaxWidth={280} className="py-2">
 			<div className="flex items-center gap-2 min-w-0">
 				<QrCodeIcon type={qr.content.type} />
 				<div className="flex flex-col gap-1 min-w-0">
@@ -51,7 +51,7 @@ export const QrCodeNameCell = ({
 										<span
 											ref={nameRef}
 											onMouseEnter={checkNameTruncation}
-											className="truncate text-sm font-medium max-w-[200px]"
+											className="truncate text-sm font-medium"
 										>
 											{qr.name && qr.name !== '' ? (
 												qr.name
@@ -103,6 +103,6 @@ export const QrCodeNameCell = ({
 					)}
 				</div>
 			</div>
-		</TableCell>
+		</ResizableTableCell>
 	);
 };

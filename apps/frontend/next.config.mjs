@@ -1,5 +1,4 @@
 import { withSentryConfig } from '@sentry/nextjs';
-import { withAxiom } from 'next-axiom';
 import { env } from './src/env.js';
 import createNextIntlPlugin from 'next-intl/plugin';
 import path from 'path';
@@ -85,8 +84,11 @@ const config = {
 		return [
 			{
 				source: '/__clerk-js/:path*',
-				// Muss zur SDK-Generation passen: @clerk/nextjs 7.x lädt clerk-js major 6
 				destination: 'https://cdn.jsdelivr.net/npm/@clerk/clerk-js@6/:path*',
+			},
+			{
+				source: '/__clerk-ui/:path*',
+				destination: 'https://cdn.jsdelivr.net/npm/@clerk/ui@1/:path*',
 			},
 		];
 	},
@@ -112,7 +114,6 @@ const config = {
 	},
 };
 
-// Combine both Sentry and Axiom configurations
 const sentryOptions = {
 	org: 'fb-development',
 	project: 'qrcodly',
@@ -132,6 +133,4 @@ const sentryOptions = {
 const withNextIntl = createNextIntlPlugin();
 const withMDX = createMDX();
 
-export default withBundleAnalyzer(
-	withAxiom(withNextIntl(withMDX(withSentryConfig(config, sentryOptions)))),
-);
+export default withBundleAnalyzer(withNextIntl(withMDX(withSentryConfig(config, sentryOptions))));

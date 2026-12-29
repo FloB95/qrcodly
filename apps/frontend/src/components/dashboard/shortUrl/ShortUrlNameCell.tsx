@@ -2,12 +2,12 @@ import { PencilIcon } from '@heroicons/react/24/solid';
 import { LinkIcon } from '@heroicons/react/24/outline';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useTranslations } from 'next-intl';
-import { TableCell } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import type { TShortUrlWithCustomDomainResponseDto } from '@shared/schemas';
 import { useIsTruncated } from '@/hooks/use-is-truncated';
 import { ShortUrlTagBadges } from './ShortUrlTagBadges';
 import { ShortUrlTagSelector } from './ShortUrlTagSelector';
+import { ResizableTableCell } from '../column-widths';
 
 const stopPropagation = (e: React.MouseEvent) => e.stopPropagation();
 
@@ -22,7 +22,7 @@ export const ShortUrlNameCell = ({ shortUrl, onEditName }: ShortUrlNameCellProps
 	const [nameRef, isNameTruncated, checkNameTruncation] = useIsTruncated<HTMLSpanElement>();
 
 	return (
-		<TableCell className="py-2 max-w-[280px]">
+		<ResizableTableCell column="name" autoMaxWidth={280} className="py-2">
 			<div className="flex items-center gap-2 min-w-0">
 				<LinkIcon className="size-4 shrink-0 text-muted-foreground" />
 				<div className="flex flex-col gap-1 min-w-0">
@@ -41,7 +41,7 @@ export const ShortUrlNameCell = ({ shortUrl, onEditName }: ShortUrlNameCellProps
 										<span
 											ref={nameRef}
 											onMouseEnter={checkNameTruncation}
-											className="truncate text-sm font-medium max-w-[200px]"
+											className="truncate text-sm font-medium"
 										>
 											{shortUrl.name && shortUrl.name !== '' ? (
 												shortUrl.name
@@ -79,6 +79,6 @@ export const ShortUrlNameCell = ({ shortUrl, onEditName }: ShortUrlNameCellProps
 					)}
 				</div>
 			</div>
-		</TableCell>
+		</ResizableTableCell>
 	);
 };

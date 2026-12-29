@@ -11,6 +11,8 @@ type MetricItem = { label: string; count: number };
 
 export interface AnalyticsDetailsData {
 	dailyData: { date: string; scans: number; visitors: number }[];
+	/** True when each point of `dailyData` is a month */
+	monthly?: boolean;
 	countryMetrics: (MetricItem & { code: string })[];
 	deviceMetrics: MetricItem[];
 	browserMetrics: MetricItem[];
@@ -27,7 +29,12 @@ export const AnalyticsDetails = ({
 	variant: AnalyticsVariant;
 }) => (
 	<>
-		<AnalyticsTimeChart data={data.dailyData} locale={locale} variant={variant} />
+		<AnalyticsTimeChart
+			data={data.dailyData}
+			monthly={data.monthly}
+			locale={locale}
+			variant={variant}
+		/>
 
 		<div className="grid grid-cols-1 lg:grid-cols-2 items-stretch gap-5 py-4">
 			<AnalyticsCountryChart data={data.countryMetrics} />

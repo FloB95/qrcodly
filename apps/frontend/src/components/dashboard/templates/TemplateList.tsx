@@ -18,6 +18,7 @@ import { Input } from '@/components/ui/input';
 import { queryKeys, useListConfigTemplatesQuery } from '@/lib/api/config-template';
 import { useRowSelection } from '@/hooks/use-row-selection';
 import { BulkActionBar, BulkDeleteButton, SelectPageCheckbox } from '../table-selection';
+import { ResizableTableHead, useColumnWidths } from '../column-widths';
 import { TemplateListItem, SkeletonTemplateListItem } from './ListItem';
 import { TableLoader } from '@/components/ui/table-loader';
 import {
@@ -46,6 +47,7 @@ export const TemplateList = ({ onCreateTemplate }: TemplateListProps) => {
 	const [searchValue, setSearchValue] = useState('');
 	const [debouncedSearch] = useDebouncedValue(searchValue, 400);
 	const selection = useRowSelection();
+	const columns = useColumnWidths('qrcodly:template-table-column-widths');
 	const { clear: clearSelection } = selection;
 
 	// a selection only makes sense for the list it was made in
@@ -86,16 +88,22 @@ export const TemplateList = ({ onCreateTemplate }: TemplateListProps) => {
 	const tableHeader = (
 		<TableHeader className="bg-muted sticky top-0 z-10">
 			<TableRow>
-				<TableHead className="w-[40px] pr-0">
+				<TableHead className="w-[40px] min-w-[40px] max-w-[40px] pr-0">
 					<SelectPageCheckbox
 						ids={templates?.data.map((template) => template.id) ?? []}
 						selection={selection}
 					/>
 				</TableHead>
-				<TableHead className="w-[72px]">{t('qrCode.table.preview')}</TableHead>
-				<TableHead>{t('qrCode.table.name')}</TableHead>
-				<TableHead className="hidden md:table-cell">{t('qrCode.table.created')}</TableHead>
-				<TableHead className="w-[60px] sticky right-0 bg-muted z-20 px-2" />
+				<ResizableTableHead column="preview" columns={columns} className="w-[72px]">
+					{t('qrCode.table.preview')}
+				</ResizableTableHead>
+				<ResizableTableHead column="name" columns={columns}>
+					{t('qrCode.table.name')}
+				</ResizableTableHead>
+				<ResizableTableHead column="created" columns={columns} className="hidden md:table-cell">
+					{t('qrCode.table.created')}
+				</ResizableTableHead>
+				<TableHead className="w-[var(--col-rest,60px)] min-w-[60px] sticky right-0 bg-muted z-20 px-2" />
 			</TableRow>
 		</TableHeader>
 	);
@@ -103,7 +111,7 @@ export const TemplateList = ({ onCreateTemplate }: TemplateListProps) => {
 	if (isLoading || !templates) {
 		return (
 			<div className="overflow-hidden rounded-lg border">
-				<Table>
+				<Table style={columns.tableStyle}>
 					{tableHeader}
 					<TableBody>
 						{Array.from({ length: 5 }).map((_, idx) => (
@@ -189,7 +197,7 @@ export const TemplateList = ({ onCreateTemplate }: TemplateListProps) => {
 			<div className={cn('relative')}>
 				{isRefetching && <TableLoader />}
 				<div className="overflow-hidden rounded-lg border">
-					<Table>
+					<Table style={columns.tableStyle}>
 						{tableHeader}
 						<TableBody
 							className={cn(

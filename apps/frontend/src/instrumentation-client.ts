@@ -11,6 +11,13 @@ import { env } from './env';
 // customers' visitors: no session replay or tracing there.
 const isScanPage = typeof window !== 'undefined' && window.location.pathname.startsWith('/u/');
 
+/**
+ * Scripts that do not belong to the app but throw inside its pages: browser extensions, and a
+ * fetch hook injected as `executors/<n>.js` that fails after every request the page makes.
+ * Matched by Sentry against the script that threw, before it rewrites every frame to `app:///…`.
+ */
+const FOREIGN_SCRIPTS = [/^(chrome|moz|safari|safari-web)-extension:\/\//, /\/executors\/\d+\.js/];
+
 Sentry.init({
 	enabled: process.env.NODE_ENV === 'production' && !isScanPage,
 	dsn: env.NEXT_PUBLIC_SENTRY_DSN,
@@ -33,6 +40,8 @@ Sentry.init({
 	// Setting this option to true will print useful information to the console while you're setting up Sentry.
 	debug: false,
 
+	denyUrls: FOREIGN_SCRIPTS,
+
 	// Filter out errors caused by browser extensions and third-party scripts
 	beforeSend(event) {
 		const errorMessage = event.exception?.values?.[0]?.value || '';
@@ -45,18 +54,6 @@ Sentry.init({
 			errorMessage.includes("Failed to execute 'appendChild' on 'Node'") ||
 			errorMessage.includes('The node to be removed is not a child of this node')
 		) {
-			return null;
-		}
-
-		// Filter out errors from browser extensions
-		const frames = event.exception?.values?.[0]?.stacktrace?.frames || [];
-		const isFromExtension = frames.some(
-			(frame) =>
-				frame.filename?.includes('extension://') ||
-				frame.filename?.includes('moz-extension://') ||
-				frame.filename?.includes('chrome-extension://'),
-		);
-		if (isFromExtension) {
 			return null;
 		}
 

@@ -8,8 +8,6 @@ export const env = createEnv({
 	 */
 	server: {
 		NODE_ENV: z.enum(['development', 'test', 'production']),
-		AXIOM_TOKEN: z.string(),
-		AXIOM_DATASET: z.string(),
 		CLERK_SECRET_KEY: z.string(),
 		INTERNAL_API_SECRET: z.string().min(32),
 		// Backend address for server-side calls (in-cluster); unset = NEXT_PUBLIC_API_URL
@@ -38,6 +36,7 @@ export const env = createEnv({
 		NEXT_PUBLIC_STRIPE_ADDON_DOMAIN_PRICE_ID_ANNUAL: z.string(),
 		NEXT_PUBLIC_GOOGLE_API_KEY: z.string(),
 		NEXT_PUBLIC_CLERK_JS_URL: z.string(),
+		NEXT_PUBLIC_CLERK_UI_URL: z.string(),
 	},
 
 	/**
@@ -48,8 +47,6 @@ export const env = createEnv({
 		NODE_ENV: process.env.NODE_ENV,
 		NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
 		API_INTERNAL_URL: process.env.API_INTERNAL_URL,
-		AXIOM_TOKEN: process.env.AXIOM_TOKEN,
-		AXIOM_DATASET: process.env.AXIOM_DATASET,
 		CLERK_SECRET_KEY: process.env.CLERK_SECRET_KEY,
 
 		NEXT_PUBLIC_FRONTEND_URL: process.env.NEXT_PUBLIC_FRONTEND_URL,
@@ -72,6 +69,7 @@ export const env = createEnv({
 		INTERNAL_API_SECRET: process.env.INTERNAL_API_SECRET,
 		NEXT_PUBLIC_GOOGLE_API_KEY: process.env.NEXT_PUBLIC_GOOGLE_API_KEY,
 		NEXT_PUBLIC_CLERK_JS_URL: process.env.NEXT_PUBLIC_CLERK_JS_URL,
+		NEXT_PUBLIC_CLERK_UI_URL: process.env.NEXT_PUBLIC_CLERK_UI_URL,
 	},
 	/**
 	 * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially

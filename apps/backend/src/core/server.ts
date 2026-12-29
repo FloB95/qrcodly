@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { container, inject, singleton } from 'tsyringe';
 import { Logger } from './logging';
 import {
@@ -24,6 +25,7 @@ import { TooManyRequestsError } from './error/http/too-many-requests.error';
 import { BadRequestError } from './error/http/bad-request.error';
 import fastifyCookie from '@fastify/cookie';
 import fastifyRateLimit from '@fastify/rate-limit';
+import fastifyRequestContext from '@fastify/request-context';
 import fastifyCors from '@fastify/cors';
 import { API_CLIENT_HEADER } from '@shared/schemas';
 import { OnShutdown } from './decorators/on-shutdown.decorator';
@@ -56,10 +58,16 @@ export class Server {
 		this.server = fastify({
 			logger: FASTIFY_LOGGING,
 			bodyLimit: 3 * 1024 * 1024, // 3 MB
+			genReqId: () => randomUUID(),
 		});
 	}
 
 	async build() {
+		// First, so every later hook already logs with the request id (see Logger)
+		await this.server.register(fastifyRequestContext, {
+			defaultStoreValues: (request) => ({ requestId: request.id }),
+		});
+
 		// OTel request metrics hooks. Every emission is guarded: this runs on literally every
 		// request, and telemetry must never be able to fail one.
 		this.server.addHook('onRequest', (request, _reply, done) => {

@@ -122,9 +122,10 @@ export class QrcodlyApi {
 		return this.request('/short-url/reserved');
 	}
 
-	async renderQrPng(payload: {
+	async renderQr(payload: {
 		config: TQrCodeOptions;
 		data: string;
+		format: 'png' | 'pdf';
 		sizePx?: number;
 		printSizeMm?: number;
 	}): Promise<Blob> {
@@ -135,7 +136,7 @@ export class QrcodlyApi {
 				'Content-Type': 'application/json',
 				[API_CLIENT_HEADER]: API_CLIENT,
 			},
-			body: JSON.stringify({ ...payload, format: 'png' }),
+			body: JSON.stringify(payload),
 		});
 		if (!response.ok) {
 			let message = `Render failed: ${response.status}`;

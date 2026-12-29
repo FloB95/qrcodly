@@ -10,7 +10,6 @@ export const IN_TEST = env.NODE_ENV === 'test';
 export const API_BASE_PATH: string = '/api/v1';
 export const FASTIFY_LOGGING: boolean = false;
 
-export const CLERK_JWT_TEMPLATE = 'QRcodly';
 export const RATE_LIMIT_TIME_WINDOW: string = '1 minute';
 /** Origins of our own apps: the only `azp` a Clerk session token may carry. */
 export const FIRST_PARTY_ORIGINS: string[] = [
@@ -79,3 +78,6 @@ export const SUPPORT_MAIL: string = 'support@qrcodly.de';
  * Override per environment with ACCOUNT_DELETION_MAIL so stage does not mail the support inbox.
  */
 export const ACCOUNT_DELETION_MAIL: string = env.ACCOUNT_DELETION_MAIL ?? SUPPORT_MAIL;
+
+/** How long the link in the account deletion confirmation mail works. */
+export const ACCOUNT_DELETION_CONFIRMATION_TTL_HOURS = 24;

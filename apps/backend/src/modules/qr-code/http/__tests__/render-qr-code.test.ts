@@ -1,6 +1,8 @@
 import type { FastifyInstance } from 'fastify';
 import { container } from 'tsyringe';
 import { randomUUID } from 'crypto';
+import { inflateSync } from 'zlib';
+import sharp from 'sharp';
 import { eq } from 'drizzle-orm';
 import { QrCodeDefaults, type TRenderQrCodeDto } from '@shared/schemas';
 import { QR_CODE_API_PATH, getTestContext } from './utils';
@@ -103,6 +105,27 @@ describe('renderQrCode', () => {
 			},
 		});
 
+	/** The drawing commands of a rendered PDF without a logo. */
+	const pdfDrawing = (payload: Buffer) => {
+		const pdf = payload.toString('latin1');
+		const start = pdf.indexOf('stream\n') + 'stream\n'.length;
+		return inflateSync(payload.subarray(start, pdf.indexOf('endstream', start))).toString('latin1');
+	};
+
+	const transparentLogo = async () => {
+		const png = await sharp({
+			create: {
+				width: 64,
+				height: 64,
+				channels: 4,
+				background: { r: 225, g: 29, b: 72, alpha: 0.5 },
+			},
+		})
+			.png()
+			.toBuffer();
+		return `data:image/png;base64,${png.toString('base64')}`;
+	};
+
 	it('returns 401 without authentication', async () => {
 		const response = await testServer.inject({
 			method: 'POST',
@@ -127,6 +150,81 @@ describe('renderQrCode', () => {
 		expect(response).toHaveStatusCode(200);
 		expect(response.headers['content-type']).toBe('image/svg+xml');
 		expect(response.rawPayload.toString('utf8')).toMatch(/<svg/);
+	});
+
+	it('renders a vector PDF of the print size when format=pdf', async () => {
+		const response = await render({ format: 'pdf', printSizeMm: 50 });
+		expect(response).toHaveStatusCode(200);
+		expect(response.headers['content-type']).toBe('application/pdf');
+		const pdf = response.rawPayload.toString('latin1');
+		expect(pdf.startsWith('%PDF-')).toBe(true);
+		expect(pdf).toMatch(/\/MediaBox \[0 0 141\.73\d* 141\.73\d*\]/);
+		expect(pdf).not.toContain('/Subtype /Image');
+		expect(pdf).not.toContain('/SMask');
+	});
+
+	it('scales the whole code onto the PDF page', async () => {
+		const response = await render({ format: 'pdf', printSizeMm: 50 });
+
+		expect(pdfDrawing(response.rawPayload)).toMatch(/^0\.14173\d* 0 0 0\.14173\d* 0 0 cm$/m);
+	});
+
+	it('prints pure black in a PDF with black ink alone', async () => {
+		const response = await render({ format: 'pdf' });
+		const drawing = pdfDrawing(response.rawPayload);
+
+		expect(drawing).toContain('/DeviceCMYK cs\n0 0 0 1 scn');
+		expect(drawing).not.toContain('/DeviceRGB cs\n0 0 0 scn');
+	});
+
+	it('keeps every other color of a PDF as chosen', async () => {
+		const response = await render({
+			format: 'pdf',
+			config: {
+				...QrCodeDefaults,
+				dotsOptions: { type: 'square', style: { type: 'rgba', value: 'rgba(255, 0, 0)' } },
+			},
+		});
+
+		expect(pdfDrawing(response.rawPayload)).toContain('/DeviceRGB cs\n1 0 0 scn');
+	});
+
+	it('leaves a fully transparent background out of a PDF', async () => {
+		const response = await render({
+			format: 'pdf',
+			config: {
+				...QrCodeDefaults,
+				backgroundOptions: { style: { type: 'rgba', value: 'rgba(255, 255, 255, 0)' } },
+			},
+		});
+
+		expect(response.rawPayload.toString('latin1')).not.toContain('/ca 0');
+		expect(pdfDrawing(response.rawPayload)).not.toContain('1 1 1 scn');
+	});
+
+	it('draws a logo on a white code into a PDF without transparency', async () => {
+		const response = await render({
+			format: 'pdf',
+			config: { ...QrCodeDefaults, image: await transparentLogo() },
+		});
+		const pdf = response.rawPayload.toString('latin1');
+
+		expect(response).toHaveStatusCode(200);
+		expect(pdf).toContain('/Subtype /Image');
+		expect(pdf).not.toContain('/SMask');
+	});
+
+	it('keeps the transparency of a logo in a PDF where the background shows through', async () => {
+		const response = await render({
+			format: 'pdf',
+			config: {
+				...QrCodeDefaults,
+				image: await transparentLogo(),
+				backgroundOptions: { style: { type: 'hex', value: '#FEF3C7' } },
+			},
+		});
+
+		expect(response.rawPayload.toString('latin1')).toContain('/SMask');
 	});
 
 	it('renders WebP when format=webp', async () => {

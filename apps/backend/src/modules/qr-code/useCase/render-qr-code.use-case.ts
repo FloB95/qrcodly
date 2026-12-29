@@ -1,6 +1,6 @@
 import { createHash } from 'crypto';
 import { inject, injectable } from 'tsyringe';
-import { Resvg } from '@resvg/resvg-js';
+import { renderAsync } from '@resvg/resvg-js';
 import sharp from 'sharp';
 import {
 	convertQrCodeOptionsToLibraryOptions,
@@ -15,12 +15,15 @@ import { env } from '@/core/config/env';
 import { QrCodeLogoService } from '@/core/services/qr-code-logo.service';
 import { Logger } from '@/core/logging';
 import { renderQrCodeSvg } from '../lib/styled-qr-code';
+import { renderQrCodePdf } from '../lib/styled-qr-code/pdf';
 
 const CACHE_TTL_SECONDS = 86_400;
 const CACHE_PREFIX = 'qr_render:';
-const RENDER_TIMEOUT_MS = 5_000;
+// well below Traefik's 60 s read timeout; large print sizes take seconds on shared vCPUs
+const RENDER_TIMEOUT_MS = 20_000;
 // bump when the drawing changes, so cached images and ETags from before are not served again
 const RENDER_VERSION = 3;
+const POINTS_PER_MM = 72 / 25.4;
 
 export type RenderQrCodeResult = {
 	buffer: Buffer;
@@ -97,11 +100,16 @@ export class RenderQrCodeUseCase implements IBaseUseCase {
 		format: TRenderQrCodeFormat,
 		sizePx: number,
 	): Promise<Buffer> {
-		const svgText = await this.generateSvg(dto);
+		const svgText = await this.generateSvg(dto, format);
 
 		if (format === 'svg') return Buffer.from(svgText, 'utf8');
 
-		const pngBuffer = this.rasterize(svgText, sizePx);
+		if (format === 'pdf') {
+			const sizePt = dto.printSizeMm ? dto.printSizeMm * POINTS_PER_MM : sizePx;
+			return renderQrCodePdf(svgText, sizePt);
+		}
+
+		const pngBuffer = await this.rasterize(svgText, sizePx);
 
 		if (format === 'png') {
 			if (dto.printSizeMm) {
@@ -116,19 +124,26 @@ export class RenderQrCodeUseCase implements IBaseUseCase {
 			: sharp(pngBuffer).flatten({ background: '#ffffff' }).jpeg({ quality: 90 }).toBuffer();
 	}
 
-	private async generateSvg(dto: TRenderQrCodeDto): Promise<string> {
+	private async generateSvg(dto: TRenderQrCodeDto, format: TRenderQrCodeFormat): Promise<string> {
 		const { image, ...libraryOptions } = convertQrCodeOptionsToLibraryOptions(dto.config);
 		const logoDataUrl = image ? await this.resolveImage(image) : undefined;
 		const logo = logoDataUrl ? await this.logoService.toLogo(logoDataUrl) : undefined;
-		return renderQrCodeSvg({ ...libraryOptions, data: dto.data }, logo);
+		const drawnLogo =
+			logo && format === 'pdf' && logoSitsOnWhite(dto.config)
+				? await this.logoService.onWhite(logo)
+				: logo;
+		return renderQrCodeSvg({ ...libraryOptions, data: dto.data }, drawnLogo);
 	}
 
-	private rasterize(svgText: string, sizePx: number): Buffer {
-		const resvg = new Resvg(Buffer.from(svgText, 'utf8'), {
+	private async rasterize(svgText: string, sizePx: number): Promise<Buffer> {
+		// off the event loop, so a large render does not hold up every other request;
+		// QR codes contain no text, and scanning the system fonts would cost up to seconds per render
+		const image = await renderAsync(svgText, {
 			fitTo: { mode: 'width', value: sizePx },
 			background: 'rgba(0,0,0,0)',
+			font: { loadSystemFonts: false },
 		});
-		return Buffer.from(resvg.render().asPng());
+		return Buffer.from(image.asPng());
 	}
 
 	private async resolveImage(image: string): Promise<string | undefined> {
@@ -148,6 +163,18 @@ export class RenderQrCodeUseCase implements IBaseUseCase {
 		if (!dataUrl) throw new Error(`Stored logo not found: ${storageKey}`);
 		return dataUrl;
 	}
+}
+
+const OPAQUE_WHITE = /^(#ffffff|rgba?\(255,255,255(,1(\.0+)?)?\))$/i;
+
+/** True when the logo has nothing but plain white behind it: no dots, an opaque white background. */
+function logoSitsOnWhite(config: TRenderQrCodeDto['config']): boolean {
+	const background = config.backgroundOptions.style;
+	return (
+		config.imageOptions.hideBackgroundDots &&
+		background.type !== 'gradient' &&
+		OPAQUE_WHITE.test(background.value.replace(/\s/g, ''))
+	);
 }
 
 function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
