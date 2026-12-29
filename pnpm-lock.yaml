@@ -123,6 +123,9 @@ importers:
       '@fastify/rate-limit':
         specifier: ^11.1.0
         version: 11.3.0
+      '@fastify/request-context':
+        specifier: ^7.0.6
+        version: 7.0.6
       '@fastify/swagger':
         specifier: ^9.8.1
         version: 9.10.0(supports-color@8.1.1)
@@ -2862,6 +2865,9 @@ packages:
 
   '@fastify/rate-limit@11.3.0':
     resolution: {integrity: sha512-n+gmOdTRReRA+UGI/cPAvG4bW4FCDLofInXNkTX42/rkMPy/8ii8LsLWHUU1KC+jJRdBtOD9Zs+Js8168eS/4A==}
+
+  '@fastify/request-context@7.0.6':
+    resolution: {integrity: sha512-yu0xEhqd3A3wSCT5Pe+C+M+mztOSEEI6EYOKOVcg142D6+ccGQVF6FdKKHZr5oU6iwNzQWotTHP07wb4KX/KsQ==}
 
   '@fastify/swagger@9.10.0':
     resolution: {integrity: sha512-29BHpYYAApaxRmdi/yFFmVNihO//RpNl2OkJmkAKsThioo/j4E110DwWDCzje75NlHS/n0YsbnJt7boJfJG4dA==}
@@ -14047,6 +14053,10 @@ snapshots:
       fastify-plugin: 6.0.1
       ip-address: 10.7.7
       toad-cache: 3.7.4
+
+  '@fastify/request-context@7.0.6':
+    dependencies:
+      fastify-plugin: 6.0.1
 
   '@fastify/swagger@9.10.0(supports-color@8.1.1)':
     dependencies:

@@ -1,4 +1,5 @@
 import pino, { type Logger as PinoLogger, type LoggerOptions } from 'pino';
+import { requestContext } from '@fastify/request-context';
 import { logger as sentryLogger } from '@sentry/node';
 import { singleton } from 'tsyringe';
 import { env } from '@/core/config/env';
@@ -27,6 +28,15 @@ const outputOptions: LoggerOptions =
 		: { transport: { target: 'pino-pretty' } };
 
 /**
+ * Ties together all lines one request causes, background work it starts included. Empty outside
+ * of requests (cron jobs, startup).
+ */
+export const requestIdMixin = () => {
+	const requestId = requestContext.get('requestId');
+	return requestId ? { requestId } : {};
+};
+
+/**
  * Implementation of the ILogger interface using Pino.
  */
 @singleton()
@@ -37,6 +47,7 @@ export class Logger implements ILogger {
 		this.logger = pino({
 			level: env.LOG_LEVEL,
 			...outputOptions,
+			mixin: requestIdMixin,
 			name: 'backend-log',
 			enabled: !IN_TEST,
 			serializers: {
