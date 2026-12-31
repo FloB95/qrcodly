@@ -21,7 +21,7 @@ allowBuilds:
 
 catalog:
   zod: 4.6.7
-  '@sentry/node': 10.78.1
+  '@sentry/node': 10.78.2
   dotenv: 17.4.2
   react: '^19.2.1'
   react-dom: '^19.2.1'
