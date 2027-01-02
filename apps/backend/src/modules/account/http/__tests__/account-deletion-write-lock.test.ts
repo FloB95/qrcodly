@@ -6,7 +6,7 @@ import { accountDeletionRequest } from '@/core/db/schemas';
 import { API_BASE_PATH } from '@/core/config/constants';
 import { PlanName } from '@/core/config/plan.config';
 import { Mailer } from '@/core/mailer/mailer';
-import { ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
+import { ClerkClient } from '@/libs/clerk';
 import { CreateQrCodeUseCase } from '@/modules/qr-code/useCase/create-qr-code.use-case';
 import { generateQrCodeDto } from '@/modules/qr-code/http/__tests__/utils';
 import AccountDeletionRequestRepository from '../../domain/repository/account-deletion-request.repository';
@@ -69,7 +69,7 @@ describe('write lock once an account deletion is confirmed', () => {
 	beforeEach(async () => {
 		sendMail = jest.spyOn(container.resolve(Mailer), 'sendMail').mockResolvedValue(undefined);
 		jest
-			.spyOn(container.resolve(ClerkUserInfoService), 'getUserInfo')
+			.spyOn(container.resolve(ClerkClient), 'getUserInfo')
 			.mockResolvedValue({ email: 'owner@example.com', firstName: 'Owner' });
 	});
 

@@ -1,9 +1,9 @@
 import { inject, injectable } from 'tsyringe';
-import { createClerkClient } from '@clerk/fastify';
 import { env } from '@/core/config/env';
 import { Logger } from '@/core/logging';
 import { BadRequestError, ConflictError } from '@/core/error/http';
 import { IBaseUseCase } from '@/core/interface/base-use-case.interface';
+import { ClerkClient } from '@/libs/clerk';
 import { GoogleAdsConversionReporter } from '@/libs/google-data-manager';
 import UserSubscriptionRepository from '../domain/repository/user-subscription.repository';
 import { type TCreateCheckoutSessionDto } from '../domain/dto/create-checkout-session.dto';
@@ -18,8 +18,6 @@ const BILLING_STATUSES = new Set(['active', 'trialing', 'past_due', 'unpaid', 'p
 /** Opens a Stripe checkout for Pro, unless the user already pays for a Pro subscription. */
 @injectable()
 export class StartProCheckoutUseCase implements IBaseUseCase {
-	private clerkClient: ReturnType<typeof createClerkClient>;
-
 	constructor(
 		@inject(StripeService) private readonly stripeService: StripeService,
 		@inject(UserSubscriptionRepository)
@@ -27,9 +25,8 @@ export class StartProCheckoutUseCase implements IBaseUseCase {
 		@inject(Logger) private readonly logger: Logger,
 		@inject(GoogleAdsConversionReporter)
 		private readonly adConversionReporter: GoogleAdsConversionReporter,
-	) {
-		this.clerkClient = createClerkClient({ secretKey: env.CLERK_SECRET_KEY });
-	}
+		@inject(ClerkClient) private readonly clerkClient: ClerkClient,
+	) {}
 
 	async execute(userId: string, dto: TCreateCheckoutSessionDto): Promise<{ url: string }> {
 		const { priceId, locale, successUrl, cancelUrl, adClick } = dto;
@@ -50,7 +47,7 @@ export class StartProCheckoutUseCase implements IBaseUseCase {
 		}
 
 		try {
-			const user = await this.clerkClient.users.getUser(userId);
+			const user = await this.clerkClient.getUser(userId);
 			const email = user.emailAddresses[0]?.emailAddress ?? '';
 			const name = [user.firstName, user.lastName].filter(Boolean).join(' ') || undefined;
 

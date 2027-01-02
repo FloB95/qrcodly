@@ -1,5 +1,5 @@
 import { type User } from '@clerk/fastify';
-import { type TClerkUserMetadataUpdate } from '@/core/interface/clerk-user-info.interface';
+import { type TClerkUserMetadataUpdate } from '@/libs/clerk';
 import {
 	GoogleAdsClickSchema,
 	type TGoogleAdsClick,

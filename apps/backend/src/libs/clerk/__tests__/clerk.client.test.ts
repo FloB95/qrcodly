@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { mock, type MockProxy } from 'jest-mock-extended';
 
-const mockClerk = { users: { getUser: jest.fn(), getUserList: jest.fn() } };
+const mockClerk = { users: { getUser: jest.fn(), getUserList: jest.fn() }, apiKeys: {} };
 jest.mock('@clerk/fastify', () => ({
 	...jest.requireActual('@clerk/fastify'),
 	createClerkClient: jest.fn(() => mockClerk),
@@ -17,17 +17,17 @@ jest.mock('@/core/metrics', () => ({
 }));
 
 import { type Logger } from '@/core/logging';
-import { type ClerkUserInfoService } from '../clerk-user-info.service';
+import { type ClerkClient } from '../clerk.client';
 
-describe('ClerkUserInfoService', () => {
-	let Service: typeof ClerkUserInfoService;
+describe('ClerkClient', () => {
+	let Service: typeof ClerkClient;
 	let logger: MockProxy<Logger>;
-	let service: ClerkUserInfoService;
+	let service: ClerkClient;
 
 	beforeAll(async () => {
 		// the jest setup file loads the service before this file's Clerk mock exists
 		await jest.isolateModulesAsync(async () => {
-			Service = (await import('../clerk-user-info.service')).ClerkUserInfoService;
+			Service = (await import('../clerk.client')).ClerkClient;
 		});
 	});
 
@@ -127,6 +127,12 @@ describe('ClerkUserInfoService', () => {
 			mockClerk.users.getUserList.mockRejectedValue(new Error('Clerk down'));
 
 			await expect(service.listUsers({ limit: 500, offset: 0 })).rejects.toThrow('Clerk down');
+		});
+	});
+
+	describe('apiKeys', () => {
+		it("hands out Clerk's API for API keys", () => {
+			expect(service.apiKeys).toBe(mockClerk.apiKeys);
 		});
 	});
 });

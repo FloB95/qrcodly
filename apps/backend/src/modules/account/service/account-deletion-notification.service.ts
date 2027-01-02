@@ -1,6 +1,6 @@
 import { inject, singleton } from 'tsyringe';
 import { Mailer } from '@/core/mailer/mailer';
-import { ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
+import { ClerkClient } from '@/libs/clerk';
 import { Logger } from '@/core/logging';
 import {
 	ACCOUNT_DELETION_CONFIRMATION_TTL_HOURS,
@@ -21,7 +21,7 @@ const formatTime = (date: Date) => date.toLocaleString('en-GB', { timeZone: DEFA
 export class AccountDeletionNotificationService {
 	constructor(
 		@inject(Mailer) private readonly mailer: Mailer,
-		@inject(ClerkUserInfoService) private readonly clerkUserInfo: ClerkUserInfoService,
+		@inject(ClerkClient) private readonly clerkClient: ClerkClient,
 		@inject(Logger) private readonly logger: Logger,
 	) {}
 
@@ -30,7 +30,7 @@ export class AccountDeletionNotificationService {
 	 * dashboard does not claim a mail is on its way; asking again sends a new link.
 	 */
 	async sendConfirmationLink(userId: string, token: string): Promise<void> {
-		const { email, firstName } = await this.clerkUserInfo.getUserInfo(userId);
+		const { email, firstName } = await this.clerkClient.getUserInfo(userId);
 		if (!email) {
 			throw new ServiceUnavailableError('The confirmation mail could not be sent.');
 		}
@@ -109,7 +109,7 @@ export class AccountDeletionNotificationService {
 
 	private async notify(userId: string, requestedAt: Date, revokedAt?: Date): Promise<void> {
 		try {
-			const { email, firstName } = await this.clerkUserInfo.getUserInfo(userId);
+			const { email, firstName } = await this.clerkClient.getUserInfo(userId);
 			const template = await this.mailer.getTemplate('account-deletion-admin-alert');
 			const html = template({
 				isRevoked: !!revokedAt,

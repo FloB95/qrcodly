@@ -2,18 +2,6 @@ import 'reflect-metadata';
 import { SubscriptionStatusTransitionService } from '../subscription-status-transition.service';
 import type { StatusTransitionInput } from '../subscription-status-transition.service';
 
-// Mock Clerk client
-jest.mock('@clerk/fastify', () => ({
-	createClerkClient: () => ({
-		users: {
-			getUser: jest.fn().mockResolvedValue({
-				emailAddresses: [{ emailAddress: 'test@example.com' }],
-				firstName: 'Test',
-			}),
-		},
-	}),
-}));
-
 // Mock env
 jest.mock('@/core/config/env', () => ({
 	env: {
@@ -37,7 +25,7 @@ const mockCache = {
 	del: jest.fn().mockResolvedValue(undefined),
 };
 
-const mockClerkUserInfoService = {
+const mockClerkClient = {
 	getUserInfo: jest.fn().mockResolvedValue({ email: 'test@example.com', firstName: 'Test' }),
 };
 
@@ -46,7 +34,7 @@ function createService(): SubscriptionStatusTransitionService {
 		mockEventEmitter as any,
 		mockLogger as any,
 		mockCache as any,
-		mockClerkUserInfoService as any,
+		mockClerkClient as any,
 	);
 }
 
@@ -210,15 +198,8 @@ describe('SubscriptionStatusTransitionService', () => {
 	});
 
 	describe('getUserInfo error handling', () => {
-		it('should return empty email on Clerk error', async () => {
-			// Create a service with a failing Clerk client
-			jest.resetModules();
-			const clerkMock = jest.requireMock('@clerk/fastify');
-			clerkMock.createClerkClient = () => ({
-				users: {
-					getUser: jest.fn().mockRejectedValue(new Error('Clerk error')),
-				},
-			});
+		it('should still emit when the Clerk lookup failed and yields an empty email', async () => {
+			mockClerkClient.getUserInfo.mockResolvedValueOnce({ email: '' });
 
 			const errorService = createService();
 

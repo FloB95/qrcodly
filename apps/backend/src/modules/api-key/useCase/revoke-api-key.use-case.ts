@@ -1,7 +1,7 @@
 import { inject, injectable } from 'tsyringe';
 import { type IBaseUseCase } from '@/core/interface/base-use-case.interface';
 import { Logger } from '@/core/logging';
-import { ClerkApiKeysService } from '../service/clerk-api-keys.service';
+import { ClerkClient } from '@/libs/clerk';
 import { ApiKeyNotFoundError } from '../error/http/api-key-not-found.error';
 
 function isClerkClientError(err: unknown): boolean {
@@ -13,14 +13,14 @@ function isClerkClientError(err: unknown): boolean {
 @injectable()
 export class RevokeApiKeyUseCase implements IBaseUseCase {
 	constructor(
-		@inject(ClerkApiKeysService) private readonly clerkApiKeys: ClerkApiKeysService,
+		@inject(ClerkClient) private readonly clerkClient: ClerkClient,
 		@inject(Logger) private readonly logger: Logger,
 	) {}
 
 	async execute(apiKeyId: string, userId: string): Promise<void> {
 		let apiKey;
 		try {
-			apiKey = await this.clerkApiKeys.apiKeys.get(apiKeyId);
+			apiKey = await this.clerkClient.apiKeys.get(apiKeyId);
 		} catch (err) {
 			if (isClerkClientError(err)) throw new ApiKeyNotFoundError();
 			throw err;
@@ -28,7 +28,7 @@ export class RevokeApiKeyUseCase implements IBaseUseCase {
 
 		if (apiKey.subject !== userId) throw new ApiKeyNotFoundError();
 
-		await this.clerkApiKeys.apiKeys.revoke({ apiKeyId });
+		await this.clerkClient.apiKeys.revoke({ apiKeyId });
 
 		this.logger.info('api-key.revoked', { apiKey: { id: apiKeyId, userId } });
 	}

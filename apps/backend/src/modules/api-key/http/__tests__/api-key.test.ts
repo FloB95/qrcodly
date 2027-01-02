@@ -1,7 +1,7 @@
 import { container } from 'tsyringe';
 import { type FastifyInstance } from 'fastify';
 import { resetTestState, TEST_USER_PRO_ID } from '@/tests/shared/test-context';
-import { ClerkApiKeysService } from '../../service/clerk-api-keys.service';
+import { ClerkClient } from '@/libs/clerk';
 import db from '@/core/db';
 import userSubscription from '@/modules/billing/domain/entities/user-subscription.entity';
 import { eq } from 'drizzle-orm';
@@ -75,7 +75,7 @@ describe('api-key endpoints', () => {
 		// Clerk keeps revoked keys and blocks re-creating a key with the same
 		// name + subject ("token_creation_conflict" 409), so we must fully
 		// delete — not just revoke — to keep the tests hermetic across runs.
-		const clerk = container.resolve(ClerkApiKeysService);
+		const clerk = container.resolve(ClerkClient);
 		try {
 			const existing = await clerk.apiKeys.list({
 				subject: TEST_USER_PRO_ID,
@@ -89,7 +89,7 @@ describe('api-key endpoints', () => {
 
 	afterAll(async () => {
 		// Hard-delete any keys created in this run so the next run starts clean.
-		const clerk = container.resolve(ClerkApiKeysService);
+		const clerk = container.resolve(ClerkClient);
 		await Promise.allSettled(createdApiKeyIds.map((id) => clerk.apiKeys.delete(id)));
 
 		if (proSubscriptionId) {

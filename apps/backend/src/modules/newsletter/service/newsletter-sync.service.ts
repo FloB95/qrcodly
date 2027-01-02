@@ -1,5 +1,5 @@
 import { inject, singleton } from 'tsyringe';
-import { ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
+import { ClerkClient } from '@/libs/clerk';
 import {
 	ListmonkApiError,
 	ListmonkClient,
@@ -37,7 +37,7 @@ import { type ISubscriberMatch } from '../domain/subscriber-match.interface';
 export class NewsletterSyncService {
 	constructor(
 		@inject(ListmonkClient) private readonly listmonk: ListmonkClient,
-		@inject(ClerkUserInfoService) private readonly clerkUsers: ClerkUserInfoService,
+		@inject(ClerkClient) private readonly clerkUsers: ClerkClient,
 	) {}
 
 	isEnabled(): boolean {

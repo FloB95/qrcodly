@@ -3,7 +3,7 @@ import { mock, type MockProxy } from 'jest-mock-extended';
 import type { User } from '@clerk/fastify';
 import { type TNewsletterSubscriptionStatus } from '@shared/schemas';
 import { type Logger } from '@/core/logging';
-import { type ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
+import { type ClerkClient } from '@/libs/clerk';
 import { type ListmonkClient, type IListmonkSubscriber } from '@/libs/listmonk';
 import { NewsletterSyncService } from '../../service/newsletter-sync.service';
 import { GetNewsletterSubscriptionUseCase } from '../get-newsletter-subscription.use-case';
@@ -40,13 +40,13 @@ const response = (status: TNewsletterSubscriptionStatus) => ({
 
 describe('GetNewsletterSubscriptionUseCase', () => {
 	let listmonk: MockProxy<ListmonkClient>;
-	let clerkUsers: MockProxy<ClerkUserInfoService>;
+	let clerkUsers: MockProxy<ClerkClient>;
 	let logger: MockProxy<Logger>;
 	let useCase: GetNewsletterSubscriptionUseCase;
 
 	beforeEach(() => {
 		listmonk = mock<ListmonkClient>();
-		clerkUsers = mock<ClerkUserInfoService>();
+		clerkUsers = mock<ClerkClient>();
 		logger = mock<Logger>();
 		listmonk.isEnabled.mockReturnValue(true);
 		listmonk.getListId.mockReturnValue(7);

@@ -5,7 +5,7 @@ import db from '@/core/db';
 import { accountDeletionRequest } from '@/core/db/schemas';
 import { API_BASE_PATH, ACCOUNT_DELETION_MAIL } from '@/core/config/constants';
 import { Mailer } from '@/core/mailer/mailer';
-import { ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
+import { ClerkClient } from '@/libs/clerk';
 import {
 	getTestContext,
 	resetTestState,
@@ -74,7 +74,7 @@ describe('account deletion request', () => {
 	beforeEach(() => {
 		sendMail = jest.spyOn(container.resolve(Mailer), 'sendMail').mockResolvedValue(undefined);
 		jest
-			.spyOn(container.resolve(ClerkUserInfoService), 'getUserInfo')
+			.spyOn(container.resolve(ClerkClient), 'getUserInfo')
 			.mockResolvedValue({ email: OWNER_MAIL, firstName: 'Owner' });
 	});
 
@@ -151,7 +151,7 @@ describe('account deletion request', () => {
 		});
 
 		it('fails when the account has no mail address to confirm with', async () => {
-			jest.spyOn(container.resolve(ClerkUserInfoService), 'getUserInfo').mockResolvedValue({
+			jest.spyOn(container.resolve(ClerkClient), 'getUserInfo').mockResolvedValue({
 				email: '',
 			});
 

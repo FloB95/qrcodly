@@ -18,17 +18,6 @@ jest.mock('tsyringe', () => {
 // Import after mocks are set up
 import { CancellationReminderCronJob } from '../cancellation-reminder.cron-job';
 
-jest.mock('@clerk/fastify', () => ({
-	createClerkClient: jest.fn().mockReturnValue({
-		users: {
-			getUser: jest.fn().mockResolvedValue({
-				emailAddresses: [{ emailAddress: 'user@example.com' }],
-				firstName: 'Jane',
-			}),
-		},
-	}),
-}));
-
 describe('CancellationReminderCronJob', () => {
 	let job: CancellationReminderCronJob;
 	let mockLogger: MockProxy<Logger>;
@@ -37,7 +26,7 @@ describe('CancellationReminderCronJob', () => {
 	let mockAddonRepository: Record<string, jest.Mock>;
 	let mockEnforceCustomDomainLimit: Record<string, jest.Mock>;
 	let mockEntitlementService: Record<string, jest.Mock>;
-	let mockClerkUserInfoService: Record<string, jest.Mock>;
+	let mockClerkClient: Record<string, jest.Mock>;
 
 	const mockSubscription = {
 		userId: 'user-123',
@@ -58,7 +47,11 @@ describe('CancellationReminderCronJob', () => {
 		mockEntitlementService = {
 			getCustomDomainLimit: jest.fn().mockResolvedValue({ baseLimit: 1 }),
 		};
-		mockClerkUserInfoService = {
+		mockClerkClient = {
+			getUser: jest.fn().mockResolvedValue({
+				emailAddresses: [{ emailAddress: 'user@example.com' }],
+				firstName: 'Jane',
+			}),
 			getUserInfo: jest.fn().mockResolvedValue({ email: '', firstName: undefined }),
 		};
 
@@ -77,8 +70,8 @@ describe('CancellationReminderCronJob', () => {
 					return mockEnforceCustomDomainLimit;
 				case 'CustomDomainEntitlementService':
 					return mockEntitlementService;
-				case 'ClerkUserInfoService':
-					return mockClerkUserInfoService;
+				case 'ClerkClient':
+					return mockClerkClient;
 				default:
 					return {};
 			}
@@ -119,16 +112,7 @@ describe('CancellationReminderCronJob', () => {
 	it('should skip user without email address', async () => {
 		mockRepository.findPendingCancellationReminders.mockResolvedValue([mockSubscription]);
 
-		// Override clerk mock for this test
-		const { createClerkClient } = jest.requireMock('@clerk/fastify');
-		createClerkClient.mockReturnValue({
-			users: {
-				getUser: jest.fn().mockResolvedValue({
-					emailAddresses: [],
-					firstName: null,
-				}),
-			},
-		});
+		mockClerkClient.getUser.mockResolvedValue({ emailAddresses: [], firstName: null });
 
 		await (job as unknown as { execute: () => Promise<void> }).execute();
 
@@ -141,17 +125,6 @@ describe('CancellationReminderCronJob', () => {
 
 	it('should log error and continue when sending fails for a subscription', async () => {
 		mockRepository.findPendingCancellationReminders.mockResolvedValue([mockSubscription]);
-
-		// Restore clerk mock to return valid user data
-		const { createClerkClient } = jest.requireMock('@clerk/fastify');
-		createClerkClient.mockReturnValue({
-			users: {
-				getUser: jest.fn().mockResolvedValue({
-					emailAddresses: [{ emailAddress: 'user@example.com' }],
-					firstName: 'Jane',
-				}),
-			},
-		});
 
 		mockMailer.getTemplate.mockRejectedValue(new Error('Template error'));
 

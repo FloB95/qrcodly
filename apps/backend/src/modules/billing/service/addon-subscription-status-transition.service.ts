@@ -7,7 +7,7 @@ import { DomainAddonCancelInitiatedEvent } from '@/core/event/domain-addon-cance
 import { DomainAddonPastDueEvent } from '@/core/event/domain-addon-past-due.event';
 import { DomainAddonReductionScheduledEvent } from '@/core/event/domain-addon-reduction-scheduled.event';
 import { DomainAddonQuantityReducedEvent } from '@/core/event/domain-addon-quantity-reduced.event';
-import { ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
+import { ClerkClient } from '@/libs/clerk';
 
 export interface AddonTransitionInput {
 	userId: string;
@@ -28,7 +28,7 @@ export interface AddonTransitionInput {
 export class AddonSubscriptionStatusTransitionService {
 	constructor(
 		@inject(EventEmitter) private readonly eventEmitter: EventEmitter,
-		@inject(ClerkUserInfoService) private readonly clerkUserInfoService: ClerkUserInfoService,
+		@inject(ClerkClient) private readonly clerkClient: ClerkClient,
 		@inject(Logger) private readonly logger: Logger,
 	) {}
 
@@ -73,7 +73,7 @@ export class AddonSubscriptionStatusTransitionService {
 		scheduledQuantity: number;
 		effectiveAt: Date;
 	}): Promise<void> {
-		const { email, firstName } = await this.clerkUserInfoService.getUserInfo(input.userId);
+		const { email, firstName } = await this.clerkClient.getUserInfo(input.userId);
 
 		this.logger.debug('domainAddon.transition', {
 			subscription: {
@@ -93,7 +93,7 @@ export class AddonSubscriptionStatusTransitionService {
 		stripeSubscriptionId: string;
 		quantity: number;
 	}): Promise<void> {
-		const { email, firstName } = await this.clerkUserInfoService.getUserInfo(input.userId);
+		const { email, firstName } = await this.clerkClient.getUserInfo(input.userId);
 
 		this.logger.debug('domainAddon.transition', {
 			subscription: { userId: input.userId, event: DomainAddonQuantityReducedEvent.eventName },
@@ -112,7 +112,7 @@ export class AddonSubscriptionStatusTransitionService {
 			| typeof DomainAddonPastDueEvent,
 		input: AddonTransitionInput,
 	): Promise<void> {
-		const { email, firstName } = await this.clerkUserInfoService.getUserInfo(input.userId);
+		const { email, firstName } = await this.clerkClient.getUserInfo(input.userId);
 
 		this.logger.debug('domainAddon.transition', {
 			subscription: { userId: input.userId, event: EventClass.eventName },

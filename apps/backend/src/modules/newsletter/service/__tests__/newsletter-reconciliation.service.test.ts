@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import { mock, type MockProxy } from 'jest-mock-extended';
 import type { User } from '@clerk/fastify';
 import { type Logger } from '@/core/logging';
-import { type ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
+import { type ClerkClient } from '@/libs/clerk';
 import { type ListmonkClient, type IListmonkSubscriber } from '@/libs/listmonk';
 import { NewsletterSyncAbortedError } from '../../error/newsletter-sync-aborted.error';
 import { NewsletterReconciliationService } from '../newsletter-reconciliation.service';
@@ -43,7 +43,7 @@ const abortedWith = (reason: NewsletterSyncAbortedError['reason']) =>
 
 describe('NewsletterReconciliationService', () => {
 	let listmonk: MockProxy<ListmonkClient>;
-	let clerkUsers: MockProxy<ClerkUserInfoService>;
+	let clerkUsers: MockProxy<ClerkClient>;
 	let logger: MockProxy<Logger>;
 	let service: NewsletterReconciliationService;
 
@@ -51,7 +51,7 @@ describe('NewsletterReconciliationService', () => {
 
 	beforeEach(() => {
 		listmonk = mock<ListmonkClient>();
-		clerkUsers = mock<ClerkUserInfoService>();
+		clerkUsers = mock<ClerkClient>();
 		logger = mock<Logger>();
 		listmonk.isEnabled.mockReturnValue(true);
 		listmonk.getListId.mockReturnValue(7);

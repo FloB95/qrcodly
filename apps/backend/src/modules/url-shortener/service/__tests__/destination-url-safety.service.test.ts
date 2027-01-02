@@ -7,12 +7,6 @@ import { MaliciousDestinationUrlError } from '../../error/http/malicious-destina
 import { AccountBannedError } from '@/core/error/http';
 import { mock } from 'jest-mock-extended';
 
-// Transitively imported via the url-safety barrel — keep Clerk inert.
-jest.mock('@clerk/fastify', () => ({
-	clerkClient: { users: { updateUserMetadata: jest.fn() } },
-	createClerkClient: jest.fn(() => ({ users: { getUser: jest.fn() } })),
-}));
-
 jest.mock('@/core/config/env', () => ({
 	env: {
 		FRONTEND_URL: 'https://test.qrcodly.de',

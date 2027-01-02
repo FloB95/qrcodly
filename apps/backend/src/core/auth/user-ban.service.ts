@@ -3,7 +3,7 @@ import { KeyCache } from '@/core/cache';
 import { EventEmitter } from '@/core/event';
 import { UserBannedEvent } from '@/core/event/user-banned.event';
 import { Logger } from '@/core/logging';
-import { ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
+import { ClerkClient } from '@/libs/clerk';
 
 const USER_BAN_CACHE_TTL = 60;
 const banCacheKey = (userId: string) => `user_ban:${userId}`;
@@ -20,7 +20,7 @@ export class UserBanService {
 		@inject(KeyCache) private readonly cache: KeyCache,
 		@inject(Logger) private readonly logger: Logger,
 		@inject(EventEmitter) private readonly eventEmitter: EventEmitter,
-		@inject(ClerkUserInfoService) private readonly clerkUsers: ClerkUserInfoService,
+		@inject(ClerkClient) private readonly clerkUsers: ClerkClient,
 	) {}
 
 	async ban(userId: string, params: BanUserParams): Promise<void> {

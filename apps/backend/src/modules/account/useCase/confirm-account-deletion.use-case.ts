@@ -1,7 +1,7 @@
 import { inject, injectable } from 'tsyringe';
 import { IBaseUseCase } from '@/core/interface/base-use-case.interface';
 import { Logger } from '@/core/logging';
-import { ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
+import { ClerkClient } from '@/libs/clerk';
 import AccountDeletionRequestRepository from '../domain/repository/account-deletion-request.repository';
 import { type TAccountDeletionRequest } from '../domain/entities/account-deletion-request.entity';
 import { AccountDeletionLinkInvalidError } from '../error/http/account-deletion-link-invalid.error';
@@ -22,7 +22,7 @@ export class ConfirmAccountDeletionUseCase implements IBaseUseCase {
 		@inject(AccountDeletionNotificationService)
 		private readonly notification: AccountDeletionNotificationService,
 		@inject(AccountWriteLockService) private readonly writeLock: AccountWriteLockService,
-		@inject(ClerkUserInfoService) private readonly clerkUserInfo: ClerkUserInfoService,
+		@inject(ClerkClient) private readonly clerkClient: ClerkClient,
 		@inject(Logger) private readonly logger: Logger,
 	) {}
 
@@ -44,7 +44,7 @@ export class ConfirmAccountDeletionUseCase implements IBaseUseCase {
 		}
 
 		// kept for the goodbye mail: once the account is deleted, Clerk no longer has the address
-		const { email } = await this.clerkUserInfo.getUserInfo(request.userId);
+		const { email } = await this.clerkClient.getUserInfo(request.userId);
 		if (!email) {
 			this.logger.warn('account.deletion-request.email_unknown', { user: { id: request.userId } });
 		}

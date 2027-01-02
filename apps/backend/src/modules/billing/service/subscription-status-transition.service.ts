@@ -6,7 +6,7 @@ import { SubscriptionActiveEvent } from '@/core/event/subscription-active.event'
 import { SubscriptionCanceledEvent } from '@/core/event/subscription-canceled.event';
 import { SubscriptionPastDueEvent } from '@/core/event/subscription-past-due.event';
 import { SubscriptionCancelInitiatedEvent } from '@/core/event/subscription-cancel-initiated.event';
-import { ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
+import { ClerkClient } from '@/libs/clerk';
 
 export interface StatusTransitionInput {
 	userId: string;
@@ -25,7 +25,7 @@ export class SubscriptionStatusTransitionService {
 		@inject(EventEmitter) private readonly eventEmitter: EventEmitter,
 		@inject(Logger) private readonly logger: Logger,
 		@inject(KeyCache) private readonly cache: KeyCache,
-		@inject(ClerkUserInfoService) private readonly clerkUserInfoService: ClerkUserInfoService,
+		@inject(ClerkClient) private readonly clerkClient: ClerkClient,
 	) {}
 
 	async handleTransition(input: StatusTransitionInput): Promise<void> {
@@ -107,7 +107,7 @@ export class SubscriptionStatusTransitionService {
 	}
 
 	private async getUserInfo(userId: string): Promise<{ email: string; firstName?: string }> {
-		return this.clerkUserInfoService.getUserInfo(userId);
+		return this.clerkClient.getUserInfo(userId);
 	}
 
 	private async invalidateUserPlanCache(userId: string): Promise<void> {

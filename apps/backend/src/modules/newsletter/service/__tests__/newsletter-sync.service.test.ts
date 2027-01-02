@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { mock, type MockProxy } from 'jest-mock-extended';
 import type { User } from '@clerk/fastify';
-import { type ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
+import { type ClerkClient } from '@/libs/clerk';
 import { ListmonkApiError, type ListmonkClient, type IListmonkSubscriber } from '@/libs/listmonk';
 import { type INewsletterUser } from '../../domain/newsletter-user.interface';
 import { NewsletterSyncService } from '../newsletter-sync.service';
@@ -30,12 +30,12 @@ const blocklistedHolder = () =>
 
 describe('NewsletterSyncService', () => {
 	let listmonk: MockProxy<ListmonkClient>;
-	let clerkUsers: MockProxy<ClerkUserInfoService>;
+	let clerkUsers: MockProxy<ClerkClient>;
 	let service: NewsletterSyncService;
 
 	beforeEach(() => {
 		listmonk = mock<ListmonkClient>();
-		clerkUsers = mock<ClerkUserInfoService>();
+		clerkUsers = mock<ClerkClient>();
 		listmonk.getListId.mockReturnValue(7);
 		listmonk.findSubscribers.mockResolvedValue([]);
 		service = new NewsletterSyncService(listmonk, clerkUsers);

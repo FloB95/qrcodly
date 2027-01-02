@@ -1,5 +1,5 @@
 import { inject, singleton } from 'tsyringe';
-import { createClerkClient, type ClerkClient } from '@clerk/fastify';
+import { ClerkClient } from '@/libs/clerk';
 import { Logger } from '@/core/logging';
 import { UserBanService } from '@/core/auth';
 import { Mailer } from '@/core/mailer/mailer';
@@ -70,14 +70,13 @@ export interface EscalationResult {
  */
 @singleton()
 export class UrlSafetyEscalationService {
-	private clerk: ClerkClient | null = null;
-
 	constructor(
 		@inject(UserSafetyStandingRepository)
 		private readonly standingRepository: UserSafetyStandingRepository,
 		@inject(UserBanService) private readonly userBanService: UserBanService,
 		@inject(Mailer) private readonly mailer: Mailer,
 		@inject(Logger) private readonly logger: Logger,
+		@inject(ClerkClient) private readonly clerkClient: ClerkClient,
 	) {}
 
 	async recordOffence(params: RecordOffenceParams): Promise<EscalationResult> {
@@ -308,8 +307,7 @@ export class UrlSafetyEscalationService {
 	private async resolveRecipient(
 		userId: string,
 	): Promise<{ email: string; firstName: string } | null> {
-		this.clerk ??= createClerkClient({ secretKey: env.CLERK_SECRET_KEY });
-		const user = await this.clerk.users.getUser(userId);
+		const user = await this.clerkClient.getUser(userId);
 		const email = user.emailAddresses[0]?.emailAddress;
 
 		if (!email) {

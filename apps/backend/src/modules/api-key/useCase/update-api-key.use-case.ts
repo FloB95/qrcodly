@@ -2,7 +2,7 @@ import { inject, injectable } from 'tsyringe';
 import { type IBaseUseCase } from '@/core/interface/base-use-case.interface';
 import { Logger } from '@/core/logging';
 import { type TApiKeyResponseDto, type TUpdateApiKeyDto } from '@shared/schemas';
-import { ClerkApiKeysService } from '../service/clerk-api-keys.service';
+import { ClerkClient } from '@/libs/clerk';
 import { ApiKeyNotFoundError } from '../error/http/api-key-not-found.error';
 import { filterKnownScopes } from '../util/filter-known-scopes';
 
@@ -15,7 +15,7 @@ function isClerkClientError(err: unknown): boolean {
 @injectable()
 export class UpdateApiKeyUseCase implements IBaseUseCase {
 	constructor(
-		@inject(ClerkApiKeysService) private readonly clerkApiKeys: ClerkApiKeysService,
+		@inject(ClerkClient) private readonly clerkClient: ClerkClient,
 		@inject(Logger) private readonly logger: Logger,
 	) {}
 
@@ -26,7 +26,7 @@ export class UpdateApiKeyUseCase implements IBaseUseCase {
 	): Promise<TApiKeyResponseDto> {
 		let existing;
 		try {
-			existing = await this.clerkApiKeys.apiKeys.get(apiKeyId);
+			existing = await this.clerkClient.apiKeys.get(apiKeyId);
 		} catch (err) {
 			if (isClerkClientError(err)) throw new ApiKeyNotFoundError();
 			throw err;
@@ -36,7 +36,7 @@ export class UpdateApiKeyUseCase implements IBaseUseCase {
 
 		let updated;
 		try {
-			updated = await this.clerkApiKeys.apiKeys.update({
+			updated = await this.clerkClient.apiKeys.update({
 				apiKeyId,
 				subject: userId,
 				...(dto.description !== undefined ? { description: dto.description } : {}),

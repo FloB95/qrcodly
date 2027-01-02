@@ -4,7 +4,7 @@ import type { KeyCache } from '@/core/cache';
 import type { Logger } from '@/core/logging';
 import type { EventEmitter } from '@/core/event';
 import { UserBannedEvent } from '@/core/event/user-banned.event';
-import type { ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
+import type { ClerkClient } from '@/libs/clerk';
 import { mock } from 'jest-mock-extended';
 
 describe('UserBanService', () => {
@@ -12,14 +12,14 @@ describe('UserBanService', () => {
 	let mockCache: jest.Mocked<KeyCache>;
 	let mockLogger: jest.Mocked<Logger>;
 	let mockEventEmitter: jest.Mocked<EventEmitter>;
-	let mockClerkUsers: jest.Mocked<ClerkUserInfoService>;
+	let mockClerkUsers: jest.Mocked<ClerkClient>;
 
 	beforeEach(() => {
 		mockCache = mock<KeyCache>();
 		mockCache.set.mockResolvedValue();
 		mockLogger = mock<Logger>();
 		mockEventEmitter = mock<EventEmitter>();
-		mockClerkUsers = mock<ClerkUserInfoService>();
+		mockClerkUsers = mock<ClerkClient>();
 		mockClerkUsers.updateUserMetadata.mockResolvedValue();
 		service = new UserBanService(mockCache, mockLogger, mockEventEmitter, mockClerkUsers);
 	});

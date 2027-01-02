@@ -2,7 +2,6 @@ import { injectable } from 'tsyringe';
 import { container } from 'tsyringe';
 import { CronJob } from '@/core/decorators/cron-job.decorator';
 import { AbstractCronJob } from '@/core/jobs/abstract.cron-job';
-import { createClerkClient } from '@clerk/fastify';
 import { env } from '@/core/config/env';
 import UserSubscriptionRepository from '../domain/repository/user-subscription.repository';
 import UserAddonSubscriptionRepository from '../domain/repository/user-addon-subscription.repository';
@@ -10,7 +9,7 @@ import { DisableProFeaturesUseCase } from '../useCase/disable-pro-features.use-c
 import { EnforceCustomDomainLimitUseCase } from '../useCase/enforce-custom-domain-limit.use-case';
 import { SyncAddonWithProUseCase } from '../useCase/sync-addon-with-pro.use-case';
 import { Mailer } from '@/core/mailer/mailer';
-import { ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
+import { ClerkClient } from '@/libs/clerk';
 
 /**
  * Cron job to process expired subscription grace periods.
@@ -31,7 +30,7 @@ export class ProcessExpiredGracePeriodsCronJob extends AbstractCronJob {
 		const userSubscriptionRepository = container.resolve(UserSubscriptionRepository);
 		const disableProFeaturesUseCase = container.resolve(DisableProFeaturesUseCase);
 		const mailer = container.resolve(Mailer);
-		const clerkClient = createClerkClient({ secretKey: env.CLERK_SECRET_KEY });
+		const clerkClient = container.resolve(ClerkClient);
 
 		// Find all expired and unprocessed grace periods
 		const expiredSubscriptions =
@@ -54,7 +53,7 @@ export class ProcessExpiredGracePeriodsCronJob extends AbstractCronJob {
 				await container.resolve(SyncAddonWithProUseCase).cancelAtPeriodEnd(subscription.userId);
 
 				// Fetch user info from Clerk for email notification
-				const user = await clerkClient.users.getUser(subscription.userId);
+				const user = await clerkClient.getUser(subscription.userId);
 				const email = user.emailAddresses[0]?.emailAddress;
 				const firstName = user.firstName;
 
@@ -99,7 +98,7 @@ export class ProcessExpiredGracePeriodsCronJob extends AbstractCronJob {
 	private async processExpiredAddonGracePeriods(): Promise<void> {
 		const addonSubscriptionRepository = container.resolve(UserAddonSubscriptionRepository);
 		const enforceCustomDomainLimitUseCase = container.resolve(EnforceCustomDomainLimitUseCase);
-		const clerkUserInfoService = container.resolve(ClerkUserInfoService);
+		const clerkClient = container.resolve(ClerkClient);
 		const mailer = container.resolve(Mailer);
 
 		const expired = await addonSubscriptionRepository.findExpiredUnprocessedGracePeriods();
@@ -115,7 +114,7 @@ export class ProcessExpiredGracePeriodsCronJob extends AbstractCronJob {
 				const { disabled } = await enforceCustomDomainLimitUseCase.execute(addon.userId);
 				await addonSubscriptionRepository.markAddonFeaturesDisabled(addon);
 
-				const { email, firstName } = await clerkUserInfoService.getUserInfo(addon.userId);
+				const { email, firstName } = await clerkClient.getUserInfo(addon.userId);
 				if (email) {
 					const template = await mailer.getTemplate('domain-addon-features-disabled');
 					const html = template({

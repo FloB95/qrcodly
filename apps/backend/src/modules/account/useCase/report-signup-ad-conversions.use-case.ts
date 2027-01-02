@@ -2,7 +2,7 @@ import { inject, injectable } from 'tsyringe';
 import { env } from '@/core/config/env';
 import { Logger } from '@/core/logging';
 import { IBaseUseCase } from '@/core/interface/base-use-case.interface';
-import { ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
+import { ClerkClient } from '@/libs/clerk';
 import { GoogleAdsConversionReporter } from '@/libs/google-data-manager';
 import { readSignupAdClick, signupAdConversionMetadata } from '../service/signup-ad-click';
 
@@ -19,7 +19,7 @@ const LOOKBACK_MS = 14 * DAY_MS;
 @injectable()
 export class ReportSignupAdConversionsUseCase implements IBaseUseCase {
 	constructor(
-		@inject(ClerkUserInfoService) private readonly clerkUsers: ClerkUserInfoService,
+		@inject(ClerkClient) private readonly clerkUsers: ClerkClient,
 		@inject(GoogleAdsConversionReporter) private readonly reporter: GoogleAdsConversionReporter,
 		@inject(Logger) private readonly logger: Logger,
 	) {}

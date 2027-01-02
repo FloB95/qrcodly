@@ -10,7 +10,7 @@ import { resetTestState, TEST_USER_PRO_ID } from '@/tests/shared/test-context';
 import { KeyCache } from '@/core/cache/key-cache';
 import { RenderQrCodeUseCase } from '../../useCase/render-qr-code.use-case';
 import { createApiKeyRequest } from '@/modules/api-key/http/__tests__/utils';
-import { ClerkApiKeysService } from '@/modules/api-key/service/clerk-api-keys.service';
+import { ClerkClient } from '@/libs/clerk';
 import db from '@/core/db';
 import userSubscription from '@/modules/billing/domain/entities/user-subscription.entity';
 
@@ -60,7 +60,7 @@ describe('renderQrCode', () => {
 		await container.resolve(KeyCache).flushAllCache();
 
 		// Clerk blocks reusing a key name+subject — clear leftovers before minting
-		const clerk = container.resolve(ClerkApiKeysService);
+		const clerk = container.resolve(ClerkClient);
 		try {
 			const existing = await clerk.apiKeys.list({
 				subject: TEST_USER_PRO_ID,
@@ -83,7 +83,7 @@ describe('renderQrCode', () => {
 	});
 
 	afterAll(async () => {
-		const clerk = container.resolve(ClerkApiKeysService);
+		const clerk = container.resolve(ClerkClient);
 		if (createdApiKeyId) {
 			await Promise.allSettled([clerk.apiKeys.delete(createdApiKeyId)]);
 		}

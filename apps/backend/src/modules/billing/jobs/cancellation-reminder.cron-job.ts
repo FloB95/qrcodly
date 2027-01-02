@@ -2,14 +2,13 @@ import { injectable } from 'tsyringe';
 import { container } from 'tsyringe';
 import { CronJob } from '@/core/decorators/cron-job.decorator';
 import { AbstractCronJob } from '@/core/jobs/abstract.cron-job';
-import { createClerkClient } from '@clerk/fastify';
 import { env } from '@/core/config/env';
 import { CANCELLATION_REMINDER_DAYS_BEFORE, GRACE_PERIOD_DAYS } from '@/core/config/constants';
 import UserSubscriptionRepository from '../domain/repository/user-subscription.repository';
 import UserAddonSubscriptionRepository from '../domain/repository/user-addon-subscription.repository';
 import { EnforceCustomDomainLimitUseCase } from '../useCase/enforce-custom-domain-limit.use-case';
 import { CustomDomainEntitlementService } from '@/core/services/custom-domain-entitlement.service';
-import { ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
+import { ClerkClient } from '@/libs/clerk';
 import { Mailer } from '@/core/mailer/mailer';
 import { hostedPagesOfflineNotice } from '../service/hosted-pages-offline-notice';
 
@@ -41,7 +40,7 @@ export class CancellationReminderCronJob extends AbstractCronJob {
 	private async sendProReminders(): Promise<void> {
 		const repository = container.resolve(UserSubscriptionRepository);
 		const mailer = container.resolve(Mailer);
-		const clerkClient = createClerkClient({ secretKey: env.CLERK_SECRET_KEY });
+		const clerkClient = container.resolve(ClerkClient);
 
 		const subscriptions = await repository.findPendingCancellationReminders(
 			CANCELLATION_REMINDER_DAYS_BEFORE,
@@ -56,7 +55,7 @@ export class CancellationReminderCronJob extends AbstractCronJob {
 
 		for (const subscription of subscriptions) {
 			try {
-				const user = await clerkClient.users.getUser(subscription.userId);
+				const user = await clerkClient.getUser(subscription.userId);
 				const email = user.emailAddresses[0]?.emailAddress;
 				const firstName = user.firstName;
 
@@ -121,7 +120,7 @@ export class CancellationReminderCronJob extends AbstractCronJob {
 		const addonSubscriptionRepository = container.resolve(UserAddonSubscriptionRepository);
 		const entitlementService = container.resolve(CustomDomainEntitlementService);
 		const enforceCustomDomainLimitUseCase = container.resolve(EnforceCustomDomainLimitUseCase);
-		const clerkUserInfoService = container.resolve(ClerkUserInfoService);
+		const clerkClient = container.resolve(ClerkClient);
 		const mailer = container.resolve(Mailer);
 
 		const addons = await addonSubscriptionRepository.findPendingCancellationReminders(
@@ -137,7 +136,7 @@ export class CancellationReminderCronJob extends AbstractCronJob {
 
 		for (const addon of addons) {
 			try {
-				const { email, firstName } = await clerkUserInfoService.getUserInfo(addon.userId);
+				const { email, firstName } = await clerkClient.getUserInfo(addon.userId);
 				if (!email) {
 					this.logger.warn('domainAddon.cancellationReminder.noEmail', {
 						subscription: { userId: addon.userId },
@@ -200,7 +199,7 @@ export class CancellationReminderCronJob extends AbstractCronJob {
 		const addonSubscriptionRepository = container.resolve(UserAddonSubscriptionRepository);
 		const entitlementService = container.resolve(CustomDomainEntitlementService);
 		const enforceCustomDomainLimitUseCase = container.resolve(EnforceCustomDomainLimitUseCase);
-		const clerkUserInfoService = container.resolve(ClerkUserInfoService);
+		const clerkClient = container.resolve(ClerkClient);
 		const mailer = container.resolve(Mailer);
 
 		const addons = await addonSubscriptionRepository.findPendingReductionReminders(
@@ -219,7 +218,7 @@ export class CancellationReminderCronJob extends AbstractCronJob {
 				const { scheduledQuantity, scheduledQuantityEffectiveAt } = addon;
 				if (scheduledQuantity === null || scheduledQuantityEffectiveAt === null) continue;
 
-				const { email, firstName } = await clerkUserInfoService.getUserInfo(addon.userId);
+				const { email, firstName } = await clerkClient.getUserInfo(addon.userId);
 				if (!email) {
 					this.logger.warn('domainAddon.reductionReminder.noEmail', {
 						subscription: { userId: addon.userId },

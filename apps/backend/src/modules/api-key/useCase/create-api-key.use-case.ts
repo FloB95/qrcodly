@@ -3,14 +3,14 @@ import { type IBaseUseCase } from '@/core/interface/base-use-case.interface';
 import { Logger } from '@/core/logging';
 import { PlanName } from '@/core/config/plan.config';
 import { type TCreateApiKeyDto, type TCreateApiKeyResponseDto } from '@shared/schemas';
-import { ClerkApiKeysService } from '../service/clerk-api-keys.service';
+import { ClerkClient } from '@/libs/clerk';
 import { ProPlanRequiredError } from '../error/http/pro-plan-required.error';
 import { filterKnownScopes } from '../util/filter-known-scopes';
 
 @injectable()
 export class CreateApiKeyUseCase implements IBaseUseCase {
 	constructor(
-		@inject(ClerkApiKeysService) private readonly clerkApiKeys: ClerkApiKeysService,
+		@inject(ClerkClient) private readonly clerkClient: ClerkClient,
 		@inject(Logger) private readonly logger: Logger,
 	) {}
 
@@ -21,7 +21,7 @@ export class CreateApiKeyUseCase implements IBaseUseCase {
 	): Promise<TCreateApiKeyResponseDto> {
 		if (plan !== PlanName.PRO) throw new ProPlanRequiredError();
 
-		const apiKey = await this.clerkApiKeys.apiKeys.create({
+		const apiKey = await this.clerkClient.apiKeys.create({
 			name: dto.name,
 			subject: userId,
 			createdBy: userId,

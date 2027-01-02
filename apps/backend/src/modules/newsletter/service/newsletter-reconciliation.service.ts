@@ -1,7 +1,7 @@
 import { inject, singleton } from 'tsyringe';
 import { type TNewsletterContentLocale } from '@shared/schemas';
 import { Logger } from '@/core/logging';
-import { ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
+import { ClerkClient } from '@/libs/clerk';
 import { ListmonkClient, type IListmonkSubscriber } from '@/libs/listmonk';
 import { CLERK_PAGE_SIZE, DELETION_LIMIT_SHARE, MIN_DELETION_LIMIT } from '../config/constants';
 import { storedLocale } from '../domain/newsletter-locale';
@@ -37,7 +37,7 @@ const KEPT_SUBSCRIBER_OUTCOMES: TNewsletterSyncOutcome[] = ['linked', 'email_upd
 export class NewsletterReconciliationService {
 	constructor(
 		@inject(ListmonkClient) private readonly listmonk: ListmonkClient,
-		@inject(ClerkUserInfoService) private readonly clerkUsers: ClerkUserInfoService,
+		@inject(ClerkClient) private readonly clerkUsers: ClerkClient,
 		@inject(NewsletterSyncService) private readonly sync: NewsletterSyncService,
 		@inject(Logger) private readonly logger: Logger,
 	) {}

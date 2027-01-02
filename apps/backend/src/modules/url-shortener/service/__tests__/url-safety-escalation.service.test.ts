@@ -3,18 +3,14 @@ import { mock } from 'jest-mock-extended';
 import type { Logger } from '@/core/logging';
 import type { UserBanService } from '@/core/auth';
 import type { Mailer } from '@/core/mailer/mailer';
+import type { ClerkClient } from '@/libs/clerk';
+import type { User } from '@clerk/fastify';
 import type UserSafetyStandingRepository from '../../domain/repository/user-safety-standing.repository';
 import type { TUserSafetyStanding } from '../../domain/entities/user-safety-standing.entity';
 import { daysAgo } from '@/core/utils/date';
 
-const mockGetUser = jest.fn();
-jest.mock('@clerk/fastify', () => ({
-	clerkClient: { users: { updateUserMetadata: jest.fn() } },
-	createClerkClient: jest.fn(() => ({ users: { getUser: mockGetUser } })),
-}));
-
 jest.mock('@/core/config/env', () => ({
-	env: { FRONTEND_URL: 'https://test.qrcodly.de', CLERK_SECRET_KEY: 'sk_test' },
+	env: { FRONTEND_URL: 'https://test.qrcodly.de' },
 }));
 
 import { UrlSafetyEscalationService } from '../url-safety-escalation.service';
@@ -38,6 +34,7 @@ describe('UrlSafetyEscalationService', () => {
 	let banService: jest.Mocked<UserBanService>;
 	let mailer: jest.Mocked<Mailer>;
 	let logger: jest.Mocked<Logger>;
+	let clerkClient: jest.Mocked<ClerkClient>;
 
 	const base = {
 		userId: 'user_1',
@@ -50,15 +47,16 @@ describe('UrlSafetyEscalationService', () => {
 		banService = mock<UserBanService>();
 		mailer = mock<Mailer>();
 		logger = mock<Logger>();
+		clerkClient = mock<ClerkClient>();
 
 		mailer.getTemplate.mockResolvedValue(() => '<html></html>');
 		mailer.sendMail.mockResolvedValue(undefined);
-		mockGetUser.mockResolvedValue({
+		clerkClient.getUser.mockResolvedValue({
 			emailAddresses: [{ emailAddress: 'user@example.com' }],
 			firstName: 'Alex',
-		});
+		} as unknown as User);
 
-		service = new UrlSafetyEscalationService(repo, banService, mailer, logger);
+		service = new UrlSafetyEscalationService(repo, banService, mailer, logger, clerkClient);
 	});
 
 	afterEach(() => jest.clearAllMocks());
@@ -200,7 +198,10 @@ describe('UrlSafetyEscalationService', () => {
 
 		it('skips mail when the account has no email address', async () => {
 			repo.findOrCreate.mockResolvedValue(standing());
-			mockGetUser.mockResolvedValue({ emailAddresses: [], firstName: null });
+			clerkClient.getUser.mockResolvedValue({
+				emailAddresses: [],
+				firstName: null,
+			} as unknown as User);
 
 			const result = await service.recordOffence({ ...base, source: 'create' });
 

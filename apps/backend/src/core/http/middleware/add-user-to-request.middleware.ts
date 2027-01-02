@@ -6,11 +6,12 @@ import { Logger } from '@/core/logging';
 import { KeyCache } from '@/core/cache';
 import { AccountBannedError } from '@/core/error/http';
 import { createRequestLogObject, isHealthCheckRequest } from '@/libs/fastify/helpers';
-import { clerkClient, getAuth } from '@clerk/fastify';
+import { ClerkClient } from '@/libs/clerk';
+import { getAuth } from '@clerk/fastify';
 import { type FastifyRequest } from 'fastify';
 import { container } from 'tsyringe';
 import UserSubscriptionRepository from '@/modules/billing/domain/repository/user-subscription.repository';
-import { trackActiveSession, trackExternal } from '@/core/metrics';
+import { trackActiveSession } from '@/core/metrics';
 import { detectApiClient } from '@/modules/integration-usage/utils/detect-api-client';
 import { RecordIntegrationUsageUseCase } from '@/modules/integration-usage/useCase/record-integration-usage.use-case';
 
@@ -33,9 +34,7 @@ async function resolveUserBanStatus(userId: string): Promise<boolean> {
 			return cached === 1 || cached === '1';
 		}
 
-		const user = await trackExternal('clerk', 'users.getUser', () =>
-			clerkClient.users.getUser(userId),
-		);
+		const user = await container.resolve(ClerkClient).getUser(userId);
 		const banned = user.privateMetadata?.banned === true;
 
 		await cache.set(cacheKey, banned ? 1 : 0, USER_BAN_CACHE_TTL);

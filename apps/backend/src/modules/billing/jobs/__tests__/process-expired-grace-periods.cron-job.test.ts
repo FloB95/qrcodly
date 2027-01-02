@@ -19,17 +19,6 @@ jest.mock('tsyringe', () => {
 // Import after mocks are set up
 import { ProcessExpiredGracePeriodsCronJob } from '../process-expired-grace-periods.cron-job';
 
-jest.mock('@clerk/fastify', () => ({
-	createClerkClient: jest.fn().mockReturnValue({
-		users: {
-			getUser: jest.fn().mockResolvedValue({
-				emailAddresses: [{ emailAddress: 'user@example.com' }],
-				firstName: 'Jane',
-			}),
-		},
-	}),
-}));
-
 describe('ProcessExpiredGracePeriodsCronJob', () => {
 	let job: ProcessExpiredGracePeriodsCronJob;
 	let mockLogger: MockProxy<Logger>;
@@ -39,7 +28,7 @@ describe('ProcessExpiredGracePeriodsCronJob', () => {
 	let mockAddonRepository: Record<string, jest.Mock>;
 	let mockEnforceCustomDomainLimit: Record<string, jest.Mock>;
 	let mockSyncAddonWithPro: Record<string, jest.Mock>;
-	let mockClerkUserInfoService: Record<string, jest.Mock>;
+	let mockClerkClient: Record<string, jest.Mock>;
 
 	const mockSubscription = {
 		userId: 'user-123',
@@ -58,7 +47,11 @@ describe('ProcessExpiredGracePeriodsCronJob', () => {
 		};
 		mockEnforceCustomDomainLimit = { execute: jest.fn().mockResolvedValue({ disabled: [] }) };
 		mockSyncAddonWithPro = { cancelAtPeriodEnd: jest.fn(), resume: jest.fn() };
-		mockClerkUserInfoService = {
+		mockClerkClient = {
+			getUser: jest.fn().mockResolvedValue({
+				emailAddresses: [{ emailAddress: 'user@example.com' }],
+				firstName: 'Jane',
+			}),
 			getUserInfo: jest.fn().mockResolvedValue({ email: '', firstName: undefined }),
 		};
 
@@ -79,8 +72,8 @@ describe('ProcessExpiredGracePeriodsCronJob', () => {
 					return mockEnforceCustomDomainLimit;
 				case 'SyncAddonWithProUseCase':
 					return mockSyncAddonWithPro;
-				case 'ClerkUserInfoService':
-					return mockClerkUserInfoService;
+				case 'ClerkClient':
+					return mockClerkClient;
 				default:
 					return {};
 			}
@@ -127,15 +120,7 @@ describe('ProcessExpiredGracePeriodsCronJob', () => {
 	it('should still disable features when user has no email', async () => {
 		mockRepository.findExpiredUnprocessedGracePeriods.mockResolvedValue([mockSubscription]);
 
-		const { createClerkClient } = jest.requireMock('@clerk/fastify');
-		createClerkClient.mockReturnValue({
-			users: {
-				getUser: jest.fn().mockResolvedValue({
-					emailAddresses: [],
-					firstName: null,
-				}),
-			},
-		});
+		mockClerkClient.getUser.mockResolvedValue({ emailAddresses: [], firstName: null });
 
 		await (job as unknown as { execute: () => Promise<void> }).execute();
 
@@ -169,7 +154,7 @@ describe('ProcessExpiredGracePeriodsCronJob', () => {
 		it('should enforce the limit and mark the add-on processed', async () => {
 			mockAddonRepository.findExpiredUnprocessedGracePeriods.mockResolvedValue([expiredAddon]);
 			mockEnforceCustomDomainLimit.execute.mockResolvedValue({ disabled: ['b.example.com'] });
-			mockClerkUserInfoService.getUserInfo.mockResolvedValue({
+			mockClerkClient.getUserInfo.mockResolvedValue({
 				email: 'user@example.com',
 				firstName: 'Jane',
 			});
@@ -186,7 +171,7 @@ describe('ProcessExpiredGracePeriodsCronJob', () => {
 
 		it('should still disable the add-on when the user has no email', async () => {
 			mockAddonRepository.findExpiredUnprocessedGracePeriods.mockResolvedValue([expiredAddon]);
-			mockClerkUserInfoService.getUserInfo.mockResolvedValue({ email: '' });
+			mockClerkClient.getUserInfo.mockResolvedValue({ email: '' });
 
 			await (job as unknown as { execute: () => Promise<void> }).execute();
 
