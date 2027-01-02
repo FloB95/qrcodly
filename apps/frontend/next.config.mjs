@@ -27,7 +27,9 @@ const config = {
 	}),
 	reactStrictMode: true,
 	productionBrowserSourceMaps: true,
+	agentRules: false,
 	experimental: {
+		agentUpgrade: false,
 		optimizePackageImports: [
 			'@heroicons/react',
 			'lucide-react',
