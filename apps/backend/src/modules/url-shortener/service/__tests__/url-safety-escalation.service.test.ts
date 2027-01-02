@@ -73,6 +73,24 @@ describe('UrlSafetyEscalationService', () => {
 			expect(repo.markWarningEmailSent).toHaveBeenCalledWith('user_1');
 		});
 
+		it('mails the primary address, not an older one the account kept', async () => {
+			repo.findOrCreate.mockResolvedValue(standing());
+			clerkClient.getUser.mockResolvedValue({
+				primaryEmailAddress: { emailAddress: 'current@example.com' },
+				emailAddresses: [
+					{ emailAddress: 'replaced@example.com' },
+					{ emailAddress: 'current@example.com' },
+				],
+				firstName: 'Alex',
+			} as unknown as User);
+
+			await service.recordOffence({ ...base, source: 'create' });
+
+			expect(mailer.sendMail).toHaveBeenCalledWith(
+				expect.objectContaining({ to: 'current@example.com' }),
+			);
+		});
+
 		it('stamps warnedAt so the next offence escalates', async () => {
 			repo.findOrCreate.mockResolvedValue(standing());
 

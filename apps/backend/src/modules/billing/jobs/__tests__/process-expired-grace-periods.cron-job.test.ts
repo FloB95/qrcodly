@@ -117,6 +117,25 @@ describe('ProcessExpiredGracePeriodsCronJob', () => {
 		);
 	});
 
+	it('should send the notification to the primary address, not to an older one', async () => {
+		mockRepository.findExpiredUnprocessedGracePeriods.mockResolvedValue([mockSubscription]);
+		mockMailer.getTemplate.mockResolvedValue(jest.fn().mockReturnValue('<html>disabled</html>'));
+		mockClerkClient.getUser.mockResolvedValue({
+			primaryEmailAddress: { emailAddress: 'current@example.com' },
+			emailAddresses: [
+				{ emailAddress: 'replaced@example.com' },
+				{ emailAddress: 'current@example.com' },
+			],
+			firstName: 'Jane',
+		});
+
+		await (job as unknown as { execute: () => Promise<void> }).execute();
+
+		expect(mockMailer.sendMail).toHaveBeenCalledWith(
+			expect.objectContaining({ to: 'current@example.com' }),
+		);
+	});
+
 	it('should still disable features when user has no email', async () => {
 		mockRepository.findExpiredUnprocessedGracePeriods.mockResolvedValue([mockSubscription]);
 

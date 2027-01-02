@@ -1,5 +1,5 @@
 import { inject, singleton } from 'tsyringe';
-import { ClerkClient } from '@/libs/clerk';
+import { ClerkClient, contactEmail } from '@/libs/clerk';
 import { Logger } from '@/core/logging';
 import { UserBanService } from '@/core/auth';
 import { Mailer } from '@/core/mailer/mailer';
@@ -308,7 +308,7 @@ export class UrlSafetyEscalationService {
 		userId: string,
 	): Promise<{ email: string; firstName: string } | null> {
 		const user = await this.clerkClient.getUser(userId);
-		const email = user.emailAddresses[0]?.emailAddress;
+		const email = contactEmail(user);
 
 		if (!email) {
 			this.logger.warn('url_safety.notify_no_email', { userId });

@@ -9,7 +9,7 @@ import { DisableProFeaturesUseCase } from '../useCase/disable-pro-features.use-c
 import { EnforceCustomDomainLimitUseCase } from '../useCase/enforce-custom-domain-limit.use-case';
 import { SyncAddonWithProUseCase } from '../useCase/sync-addon-with-pro.use-case';
 import { Mailer } from '@/core/mailer/mailer';
-import { ClerkClient } from '@/libs/clerk';
+import { ClerkClient, contactEmail } from '@/libs/clerk';
 
 /**
  * Cron job to process expired subscription grace periods.
@@ -54,7 +54,7 @@ export class ProcessExpiredGracePeriodsCronJob extends AbstractCronJob {
 
 				// Fetch user info from Clerk for email notification
 				const user = await clerkClient.getUser(subscription.userId);
-				const email = user.emailAddresses[0]?.emailAddress;
+				const email = contactEmail(user);
 				const firstName = user.firstName;
 
 				if (email) {

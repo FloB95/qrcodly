@@ -109,6 +109,25 @@ describe('CancellationReminderCronJob', () => {
 		expect(mockRepository.markCancellationReminderSent).toHaveBeenCalledWith('user-123');
 	});
 
+	it('should send the reminder to the primary address, not to an older one', async () => {
+		mockRepository.findPendingCancellationReminders.mockResolvedValue([mockSubscription]);
+		mockMailer.getTemplate.mockResolvedValue(jest.fn().mockReturnValue('<html>reminder</html>'));
+		mockClerkClient.getUser.mockResolvedValue({
+			primaryEmailAddress: { emailAddress: 'current@example.com' },
+			emailAddresses: [
+				{ emailAddress: 'replaced@example.com' },
+				{ emailAddress: 'current@example.com' },
+			],
+			firstName: 'Jane',
+		});
+
+		await (job as unknown as { execute: () => Promise<void> }).execute();
+
+		expect(mockMailer.sendMail).toHaveBeenCalledWith(
+			expect.objectContaining({ to: 'current@example.com' }),
+		);
+	});
+
 	it('should skip user without email address', async () => {
 		mockRepository.findPendingCancellationReminders.mockResolvedValue([mockSubscription]);
 

@@ -8,7 +8,7 @@ import UserSubscriptionRepository from '../domain/repository/user-subscription.r
 import UserAddonSubscriptionRepository from '../domain/repository/user-addon-subscription.repository';
 import { EnforceCustomDomainLimitUseCase } from '../useCase/enforce-custom-domain-limit.use-case';
 import { CustomDomainEntitlementService } from '@/core/services/custom-domain-entitlement.service';
-import { ClerkClient } from '@/libs/clerk';
+import { ClerkClient, contactEmail } from '@/libs/clerk';
 import { Mailer } from '@/core/mailer/mailer';
 import { hostedPagesOfflineNotice } from '../service/hosted-pages-offline-notice';
 
@@ -56,7 +56,7 @@ export class CancellationReminderCronJob extends AbstractCronJob {
 		for (const subscription of subscriptions) {
 			try {
 				const user = await clerkClient.getUser(subscription.userId);
-				const email = user.emailAddresses[0]?.emailAddress;
+				const email = contactEmail(user);
 				const firstName = user.firstName;
 
 				if (!email) {

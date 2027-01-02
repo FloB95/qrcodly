@@ -8,6 +8,7 @@ import {
 	type TClerkUserMetadataUpdate,
 	type TClerkUserPage,
 } from './clerk.interface';
+import { contactEmail } from './contact-email';
 
 /** Clerk returns at most this many users per page. */
 const MAX_PAGE_SIZE = 500;
@@ -36,8 +37,7 @@ export class ClerkClient {
 		try {
 			const user = await this.sdk.users.getUser(userId);
 			return {
-				// the primary address is the one the account owner chose to be reached at
-				email: user.primaryEmailAddress?.emailAddress ?? user.emailAddresses[0]?.emailAddress ?? '',
+				email: contactEmail(user) ?? '',
 				firstName: user.firstName ?? undefined,
 			};
 		} catch (error) {

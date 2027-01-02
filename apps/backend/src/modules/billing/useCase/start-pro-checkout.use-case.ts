@@ -3,7 +3,7 @@ import { env } from '@/core/config/env';
 import { Logger } from '@/core/logging';
 import { BadRequestError, ConflictError } from '@/core/error/http';
 import { IBaseUseCase } from '@/core/interface/base-use-case.interface';
-import { ClerkClient } from '@/libs/clerk';
+import { ClerkClient, contactEmail } from '@/libs/clerk';
 import { GoogleAdsConversionReporter } from '@/libs/google-data-manager';
 import UserSubscriptionRepository from '../domain/repository/user-subscription.repository';
 import { type TCreateCheckoutSessionDto } from '../domain/dto/create-checkout-session.dto';
@@ -48,7 +48,7 @@ export class StartProCheckoutUseCase implements IBaseUseCase {
 
 		try {
 			const user = await this.clerkClient.getUser(userId);
-			const email = user.emailAddresses[0]?.emailAddress ?? '';
+			const email = contactEmail(user) ?? '';
 			const name = [user.firstName, user.lastName].filter(Boolean).join(' ') || undefined;
 
 			const customer = await this.stripeService.findOrCreateCustomer(userId, email, name);
