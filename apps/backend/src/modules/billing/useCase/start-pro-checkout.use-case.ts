@@ -4,9 +4,11 @@ import { env } from '@/core/config/env';
 import { Logger } from '@/core/logging';
 import { BadRequestError, ConflictError } from '@/core/error/http';
 import { IBaseUseCase } from '@/core/interface/base-use-case.interface';
+import { GoogleAdsConversionReporter } from '@/libs/google-data-manager';
 import UserSubscriptionRepository from '../domain/repository/user-subscription.repository';
 import { type TCreateCheckoutSessionDto } from '../domain/dto/create-checkout-session.dto';
 import { StripeService } from '../service/stripe.service';
+import { adClickMetadata } from '../service/ad-click-metadata';
 import { PRO_PRICE_IDS } from '../config/stripe-prices';
 import { isAllowedRedirect } from '../http/redirect-guard';
 
@@ -23,12 +25,14 @@ export class StartProCheckoutUseCase implements IBaseUseCase {
 		@inject(UserSubscriptionRepository)
 		private readonly userSubscriptionRepository: UserSubscriptionRepository,
 		@inject(Logger) private readonly logger: Logger,
+		@inject(GoogleAdsConversionReporter)
+		private readonly adConversionReporter: GoogleAdsConversionReporter,
 	) {
 		this.clerkClient = createClerkClient({ secretKey: env.CLERK_SECRET_KEY });
 	}
 
 	async execute(userId: string, dto: TCreateCheckoutSessionDto): Promise<{ url: string }> {
-		const { priceId, locale, successUrl, cancelUrl } = dto;
+		const { priceId, locale, successUrl, cancelUrl, adClick } = dto;
 
 		if (!priceId || !PRO_PRICE_IDS.has(priceId)) {
 			throw new BadRequestError('Invalid price ID');
@@ -60,6 +64,11 @@ export class StartProCheckoutUseCase implements IBaseUseCase {
 				cancelUrl: cancelUrl || `${env.FRONTEND_URL}/plans`,
 				userId,
 				locale,
+				sessionMetadata:
+					adClick &&
+					this.adConversionReporter.isEnabled(env.GOOGLE_ADS_PURCHASE_CONVERSION_ACTION_ID)
+						? adClickMetadata(adClick)
+						: undefined,
 			});
 
 			return { url: session.url! };

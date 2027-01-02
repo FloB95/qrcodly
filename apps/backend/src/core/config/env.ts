@@ -101,6 +101,18 @@ const server = z
 		LISTMONK_API_USER: z.string().optional(),
 		LISTMONK_API_TOKEN: z.string().optional(),
 		LISTMONK_LIST_ID: z.coerce.number().int().positive().optional(),
+		GOOGLE_ADS_CUSTOMER_ID: z
+			.string()
+			.regex(/^\d{10}$/, 'Ten digits, without hyphens')
+			.optional(),
+		// ids of conversion actions of the type "import from clicks"; each report is off without its id
+		GOOGLE_ADS_PURCHASE_CONVERSION_ACTION_ID: z.string().regex(/^\d+$/).optional(),
+		GOOGLE_ADS_SIGNUP_CONVERSION_ACTION_ID: z.string().regex(/^\d+$/).optional(),
+		// JSON key of a service account with Standard access to the Google Ads account
+		GOOGLE_ADS_SERVICE_ACCOUNT_KEY: z.string().optional(),
+		// what Google is told about the visitor's consent to ad measurement; unset sends no statement,
+		// and Google may then not attribute conversions of visitors from the EEA
+		GOOGLE_ADS_AD_USER_DATA_CONSENT: z.enum(['granted', 'denied']).optional(),
 	})
 	.refine((values) => values.S3_PRIVATE_BUCKET_NAME !== values.S3_BUCKET_NAME, {
 		message: 'Must be a bucket of its own: the public bucket is served by the CDN',

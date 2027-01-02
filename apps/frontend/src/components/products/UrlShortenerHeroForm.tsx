@@ -11,7 +11,8 @@ import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { toast } from '@/components/ui/use-toast';
 import { useCreateShortUrlMutation } from '@/lib/api/url-shortener';
-import { createLinkFromShortUrl } from '@/lib/utils';
+import { signUpMetadata } from '@/lib/ad-click';
+import { createLinkFromShortUrl, safeLocalStorage } from '@/lib/utils';
 import { ArrowRightIcon, ClipboardIcon, CheckIcon } from '@heroicons/react/24/outline';
 import { useLocale } from 'next-intl';
 import posthog from 'posthog-js';
@@ -47,7 +48,7 @@ export function UrlShortenerHeroForm() {
 		if (!isSignedIn) {
 			clerk.openSignIn({
 				forceRedirectUrl: `/${locale}/dashboard/short-urls`,
-				unsafeMetadata: { locale },
+				unsafeMetadata: signUpMetadata(locale, safeLocalStorage),
 			});
 			return;
 		}

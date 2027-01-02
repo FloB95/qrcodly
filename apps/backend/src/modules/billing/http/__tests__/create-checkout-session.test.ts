@@ -96,6 +96,24 @@ describe('POST /billing/checkout-session', () => {
 		expect(data.url).toContain('stripe.com');
 	});
 
+	it.each([
+		['a well-formed', { type: 'gclid', id: 'Cj0KCQiA_example-gclid_1234567890' }],
+		['a malformed', { type: 'gclid', id: '<script>' }],
+		['an unknown kind of', { type: 'fbclid', id: 'Cj0KCQiA_example-gclid_1234567890' }],
+	])('should create checkout session when %s ad click comes along', async (_, adClick) => {
+		const response = await ctx.testServer.inject({
+			method: 'POST',
+			url: `${BILLING_API_PATH}/checkout-session`,
+			headers: {
+				'Content-Type': 'application/json',
+				Authorization: `Bearer ${ctx.accessTokenPro}`,
+			},
+			payload: { priceId: env.STRIPE_PRO_PRICE_ID_MONTHLY, adClick },
+		});
+
+		expect(response).toHaveStatusCode(200);
+	});
+
 	it.each(['active', 'past_due'])(
 		'should return 409 when the user already has a %s Pro subscription',
 		async (status) => {

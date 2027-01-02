@@ -1,10 +1,9 @@
 import { inject, singleton } from 'tsyringe';
-import { clerkClient } from '@clerk/fastify';
 import { KeyCache } from '@/core/cache';
 import { EventEmitter } from '@/core/event';
 import { UserBannedEvent } from '@/core/event/user-banned.event';
 import { Logger } from '@/core/logging';
-import { trackExternal } from '@/core/metrics';
+import { ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
 
 const USER_BAN_CACHE_TTL = 60;
 const banCacheKey = (userId: string) => `user_ban:${userId}`;
@@ -21,22 +20,21 @@ export class UserBanService {
 		@inject(KeyCache) private readonly cache: KeyCache,
 		@inject(Logger) private readonly logger: Logger,
 		@inject(EventEmitter) private readonly eventEmitter: EventEmitter,
+		@inject(ClerkUserInfoService) private readonly clerkUsers: ClerkUserInfoService,
 	) {}
 
 	async ban(userId: string, params: BanUserParams): Promise<void> {
 		const bannedAt = new Date().toISOString();
 
-		await trackExternal('clerk', 'users.updateUserMetadata', () =>
-			clerkClient.users.updateUserMetadata(userId, {
-				privateMetadata: {
-					banned: true,
-					bannedAt,
-					bannedReason: params.reason,
-					bannedBy: params.source,
-					banDetails: params.details ?? null,
-				},
-			}),
-		);
+		await this.clerkUsers.updateUserMetadata(userId, {
+			privateMetadata: {
+				banned: true,
+				bannedAt,
+				bannedReason: params.reason,
+				bannedBy: params.source,
+				banDetails: params.details ?? null,
+			},
+		});
 
 		await this.cache.set(banCacheKey(userId), 1, USER_BAN_CACHE_TTL);
 		this.eventEmitter.emit(new UserBannedEvent({ id: userId }));
@@ -51,17 +49,15 @@ export class UserBanService {
 	}
 
 	async unban(userId: string): Promise<void> {
-		await trackExternal('clerk', 'users.updateUserMetadata', () =>
-			clerkClient.users.updateUserMetadata(userId, {
-				privateMetadata: {
-					banned: false,
-					bannedReason: null,
-					bannedAt: null,
-					bannedBy: null,
-					banDetails: null,
-				},
-			}),
-		);
+		await this.clerkUsers.updateUserMetadata(userId, {
+			privateMetadata: {
+				banned: false,
+				bannedReason: null,
+				bannedAt: null,
+				bannedBy: null,
+				banDetails: null,
+			},
+		});
 
 		await this.cache.del(banCacheKey(userId));
 

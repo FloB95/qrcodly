@@ -2,7 +2,8 @@
 
 import { useAuth } from '@clerk/nextjs';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { apiRequest, openDeferredWindow, type DeferredWindow } from '@/lib/utils';
+import { apiRequest, openDeferredWindow, safeLocalStorage, type DeferredWindow } from '@/lib/utils';
+import { getRememberedAdClick } from '@/lib/ad-click';
 
 export const billingQueryKeys = {
 	subscription: ['subscription'] as const,
@@ -58,7 +59,10 @@ export function useCreateCheckoutSession() {
 			}
 			return apiRequest<{ url: string }>('/billing/checkout-session', {
 				method: 'POST',
-				body: JSON.stringify(params),
+				body: JSON.stringify({
+					...params,
+					adClick: getRememberedAdClick(safeLocalStorage) ?? undefined,
+				}),
 				headers: {
 					'Content-Type': 'application/json',
 					Authorization: `Bearer ${token}`,

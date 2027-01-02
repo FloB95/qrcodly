@@ -10,7 +10,8 @@ export type ExternalProvider =
 	| 'screenshot'
 	| 'google_analytics'
 	| 'matomo'
-	| 'listmonk';
+	| 'listmonk'
+	| 'google_data_manager';
 
 /**
  * Times an outbound third-party call and records its outcome.

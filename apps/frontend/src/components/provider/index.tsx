@@ -4,6 +4,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import type * as React from 'react';
 import { TooltipProvider } from '../ui/tooltip';
 import { PostHogProvider } from './PostHogProvider';
+import { AdClickCapture } from './AdClickCapture';
 import { ClerkProvider } from '@clerk/nextjs';
 import { signInPath, signUpPath, type SupportedLanguages } from '@/i18n/routing';
 import { getClerkLocalization } from '@/lib/clerk-localization';
@@ -33,6 +34,7 @@ export default function Providers({
 		>
 			<QueryClientProvider client={queryClient}>
 				<PostHogProvider>
+					<AdClickCapture />
 					<TooltipProvider>{children}</TooltipProvider>
 				</PostHogProvider>
 			</QueryClientProvider>

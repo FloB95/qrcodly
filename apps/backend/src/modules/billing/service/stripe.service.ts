@@ -137,6 +137,8 @@ export class StripeService {
 		 * the webhook tell a Pro subscription from an add-on before it touches a table.
 		 */
 		metadata?: Record<string, string>;
+		/** Only on the session, for values that must not stay on the subscription. */
+		sessionMetadata?: Record<string, string>;
 	}): Promise<Stripe.Checkout.Session> {
 		const metadata = { clerkUserId: params.userId, ...params.metadata };
 
@@ -147,7 +149,7 @@ export class StripeService {
 				line_items: [{ price: params.priceId, quantity: params.quantity ?? 1 }],
 				success_url: params.successUrl,
 				cancel_url: params.cancelUrl,
-				metadata,
+				metadata: { ...metadata, ...params.sessionMetadata },
 				locale: params.locale || 'auto',
 				billing_address_collection: 'auto',
 				subscription_data: { metadata },
@@ -532,5 +534,30 @@ export class StripeService {
 			}
 			return sessions;
 		});
+	}
+
+	/** Checkout sessions of every status created since then, with their subscription. */
+	async listCheckoutSessionsSince(createdAfter: number): Promise<Stripe.Checkout.Session[]> {
+		return trackExternal('stripe', 'checkout.sessions.list', async () => {
+			const sessions: Stripe.Checkout.Session[] = [];
+			for await (const session of this.stripe.checkout.sessions.list({
+				created: { gte: createdAfter },
+				expand: ['data.subscription'],
+				limit: 100,
+			})) {
+				sessions.push(session);
+			}
+			return sessions;
+		});
+	}
+
+	/** Merges into the session's metadata; an empty value removes its key. */
+	async updateCheckoutSessionMetadata(
+		sessionId: string,
+		metadata: Record<string, string>,
+	): Promise<void> {
+		await trackExternal('stripe', 'checkout.sessions.update', () =>
+			this.stripe.checkout.sessions.update(sessionId, { metadata }),
+		);
 	}
 }

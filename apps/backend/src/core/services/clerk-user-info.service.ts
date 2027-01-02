@@ -1,16 +1,23 @@
 import { inject, singleton } from 'tsyringe';
 import { createClerkClient, type User } from '@clerk/fastify';
 import { env } from '../config/env';
-import { type TClerkUserInfo, type TClerkUserPage } from '../interface/clerk-user-info.interface';
+import {
+	type TClerkUserInfo,
+	type TClerkUserMetadataUpdate,
+	type TClerkUserPage,
+} from '../interface/clerk-user-info.interface';
 import { Logger } from '../logging';
 import { trackExternal } from '../metrics';
 
+/** Clerk returns at most this many users per page. */
+const MAX_PAGE_SIZE = 500;
+
 /**
- * Reads users from Clerk.
+ * Reads users from Clerk and updates their metadata.
  *
  * `getUserInfo` looks up the contact details needed to send a user an email and fails soft: a
  * Clerk outage must not stop a subscription transition from being recorded, so a failed lookup
- * yields an empty address and the caller simply sends no mail. `getUser` and `listUsers` throw.
+ * yields an empty address and the caller simply sends no mail. Every other method throws.
  */
 @singleton()
 export class ClerkUserInfoService {
@@ -48,5 +55,28 @@ export class ClerkUserInfoService {
 			this.clerkClient.users.getUserList({ limit, offset, orderBy: '+created_at' }),
 		);
 		return page.data;
+	}
+
+	/** Every user created since then, oldest first */
+	async listUsersCreatedSince(since: Date): Promise<User[]> {
+		const users: User[] = [];
+		for (let offset = 0; ; offset += MAX_PAGE_SIZE) {
+			const page = await trackExternal('clerk', 'users.getUserList', () =>
+				this.clerkClient.users.getUserList({
+					createdAtAfter: since.getTime(),
+					limit: MAX_PAGE_SIZE,
+					offset,
+					orderBy: '+created_at',
+				}),
+			);
+			users.push(...page.data);
+			if (page.data.length < MAX_PAGE_SIZE) return users;
+		}
+	}
+
+	async updateUserMetadata(userId: string, metadata: TClerkUserMetadataUpdate): Promise<void> {
+		await trackExternal('clerk', 'users.updateUserMetadata', () =>
+			this.clerkClient.users.updateUserMetadata(userId, metadata),
+		);
 	}
 }

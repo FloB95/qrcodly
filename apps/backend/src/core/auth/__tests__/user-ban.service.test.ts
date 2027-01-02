@@ -4,25 +4,24 @@ import type { KeyCache } from '@/core/cache';
 import type { Logger } from '@/core/logging';
 import type { EventEmitter } from '@/core/event';
 import { UserBannedEvent } from '@/core/event/user-banned.event';
+import type { ClerkUserInfoService } from '@/core/services/clerk-user-info.service';
 import { mock } from 'jest-mock-extended';
-import { clerkClient } from '@clerk/fastify';
-
-jest.mock('@clerk/fastify', () => ({
-	clerkClient: { users: { updateUserMetadata: jest.fn().mockResolvedValue({}) } },
-}));
 
 describe('UserBanService', () => {
 	let service: UserBanService;
 	let mockCache: jest.Mocked<KeyCache>;
 	let mockLogger: jest.Mocked<Logger>;
 	let mockEventEmitter: jest.Mocked<EventEmitter>;
+	let mockClerkUsers: jest.Mocked<ClerkUserInfoService>;
 
 	beforeEach(() => {
 		mockCache = mock<KeyCache>();
 		mockCache.set.mockResolvedValue();
 		mockLogger = mock<Logger>();
 		mockEventEmitter = mock<EventEmitter>();
-		service = new UserBanService(mockCache, mockLogger, mockEventEmitter);
+		mockClerkUsers = mock<ClerkUserInfoService>();
+		mockClerkUsers.updateUserMetadata.mockResolvedValue();
+		service = new UserBanService(mockCache, mockLogger, mockEventEmitter, mockClerkUsers);
 	});
 
 	afterEach(() => jest.clearAllMocks());
@@ -34,7 +33,7 @@ describe('UserBanService', () => {
 			details: { violationCount: 3 },
 		});
 
-		expect(clerkClient.users.updateUserMetadata).toHaveBeenCalledWith('user_123', {
+		expect(mockClerkUsers.updateUserMetadata).toHaveBeenCalledWith('user_123', {
 			privateMetadata: expect.objectContaining({
 				banned: true,
 				bannedReason: 'repeated-malicious-destination-urls',
@@ -54,12 +53,12 @@ describe('UserBanService', () => {
 
 		expect(mockEventEmitter.emit).toHaveBeenCalledWith(new UserBannedEvent({ id: 'user_123' }));
 		expect(mockEventEmitter.emit.mock.invocationCallOrder[0]).toBeGreaterThan(
-			(clerkClient.users.updateUserMetadata as jest.Mock).mock.invocationCallOrder[0],
+			mockClerkUsers.updateUserMetadata.mock.invocationCallOrder[0],
 		);
 	});
 
 	it('emits nothing when Clerk rejects the ban', async () => {
-		(clerkClient.users.updateUserMetadata as jest.Mock).mockRejectedValueOnce(new Error('down'));
+		mockClerkUsers.updateUserMetadata.mockRejectedValueOnce(new Error('down'));
 
 		await expect(service.ban('user_123', { reason: 'r', source: 's' })).rejects.toThrow('down');
 
@@ -92,7 +91,7 @@ describe('UserBanService', () => {
 	it('unban clears the Clerk ban flag, drops the cache, and logs the unban', async () => {
 		await service.unban('user_123');
 
-		expect(clerkClient.users.updateUserMetadata).toHaveBeenCalledWith('user_123', {
+		expect(mockClerkUsers.updateUserMetadata).toHaveBeenCalledWith('user_123', {
 			privateMetadata: expect.objectContaining({ banned: false }),
 		});
 		expect(mockCache.del).toHaveBeenCalledWith('user_ban:user_123');

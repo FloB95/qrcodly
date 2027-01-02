@@ -96,6 +96,7 @@
 		"drizzle-zod": "^0.8.3",
 		"fastify": "catalog:",
 		"file-type": "^22.3.0",
+		"google-auth-library": "^11.4.1",
 		"handlebars": "^4.7.10",
 		"ioredis": "^5.11.1",
 		"ipaddr.js": "^2.4.0",

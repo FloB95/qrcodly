@@ -37,6 +37,8 @@ export const env = createEnv({
 		NEXT_PUBLIC_GOOGLE_API_KEY: z.string(),
 		NEXT_PUBLIC_CLERK_JS_URL: z.string(),
 		NEXT_PUBLIC_CLERK_UI_URL: z.string(),
+		// "true" remembers the Google Ads click of a visitor for the conversion reports of the backend
+		NEXT_PUBLIC_GOOGLE_ADS_CLICK_TRACKING: z.string().optional(),
 	},
 
 	/**
@@ -70,6 +72,7 @@ export const env = createEnv({
 		NEXT_PUBLIC_GOOGLE_API_KEY: process.env.NEXT_PUBLIC_GOOGLE_API_KEY,
 		NEXT_PUBLIC_CLERK_JS_URL: process.env.NEXT_PUBLIC_CLERK_JS_URL,
 		NEXT_PUBLIC_CLERK_UI_URL: process.env.NEXT_PUBLIC_CLERK_UI_URL,
+		NEXT_PUBLIC_GOOGLE_ADS_CLICK_TRACKING: process.env.NEXT_PUBLIC_GOOGLE_ADS_CLICK_TRACKING,
 	},
 	/**
 	 * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially
